@@ -1,9 +1,52 @@
 (() => {
  'use strict'
  const by=id=>document.getElementById(id)
- // The desk uses the existing same-origin network client, with separate administrator authentication.
- if(window!==window.top && new URLSearchParams(location.search).get('channel')==='desk')return
- const transport=window.callApi
+ // Share island.js's gateway, timeout handling and host selection with the desk.
+ // Only listed reads are safe to replay. A failed POST may already have committed.
+ const reads=new Set(['/guest/health','/guest/session','/guest/gallery','/guest/photo',
+  '/guest/recall','/desk/data','/desk/gallery','/desk/photo'])
+ const transient=e=>(e.status===0&&e.unavailable)||(e.status>=500&&e.status<=599)
+ const appBusy=e=>!e.gateway&&e.status===503
+ async function transport(path,fields={},policy='origin'){
+  const probe=path==='/guest/health'
+  const read=reads.has(path)||(path==='/guest/messages'&&fields.key===undefined)
+  // On a cold login, choose the reachable host with an anonymous read first.
+  // Regular reads go directly to their endpoint without a blocking health check.
+  if(!read&&!connected&&path!=='/desk/logout'){
+   if(!checking)checking=transport('/guest/health').catch(e=>{
+    // A feature-specific outage can make health fail even when login works.
+    // A valid application 503 proves the gateway reached the function.
+    if(!appBusy(e))throw e
+   }).finally(()=>{checking=null})
+   await checking
+  }
+  const first=activeHost
+  for(let attempt=0;attempt<2;attempt++){
+   const index=attempt?1-first:first
+   try{
+    const result=await sendRequest(weddingApiHosts[index],path,fields,policy,probe?7800:read?10000:20000)
+    if(probe&&(!result.ok||result.database!==true||result.app!=='CH0301')){
+     throw Object.assign(Error('未能确认数据库连接。'),{status:502})
+    }
+    // A late response from an earlier request must not undo a successful switch.
+    if(index===activeHost||attempt){activeHost=index;connected=true}
+    return result
+   }catch(e){
+    if(probe&&appBusy(e)){
+     if(attempt)activeHost=index
+     throw e
+    }
+    if(!transient(e))throw e
+    if(index===activeHost)connected=false
+    if(!read||attempt)throw e
+   }
+  }
+ }
+ window.callApi=transport
+ if(window!==window.top && new URLSearchParams(location.search).get('channel')==='desk'){
+  window.deskTransport=transport
+  return
+ }
  const entrance=by('arrival'),shell=by('wedding'),entry=by('entry'),code=by('invite'),info=by('entry-info'),go=by('go-island')
  const sessionKey='ch.guest.v1'
  let ticket=''
@@ -61,15 +104,17 @@
    if(response.ok){open(cached);return}
    forget();wait(false)
   }catch(e){
-   if(e.status===401)forget()
-   wait(false,e.status===401?'邀请已过期，请重新输入邀请码。':e.message,true)
+   const expired=e.status===401&&!e.gateway
+   if(expired)forget()
+   wait(false,expired?'邀请已过期，请重新输入邀请码。':e.message,true)
   }
  }
  async function guest(path,fields={},policy){
   if(path==='/guest/health')return transport(path,{},policy)
   if(!ticket||!path.startsWith('/guest/'))throw Error('请先输入邀请码。')
-  try{return await transport(path,{...fields,ticket},policy)}
-  catch(e){if(e.status===401&&!e.gateway)close();throw e}
+  const current=ticket
+  try{return await transport(path,{...fields,ticket:current},policy)}
+  catch(e){if(ticket===current&&e.status===401&&!e.gateway)close();throw e}
  }
  window.weddingRequest=guest
 
@@ -135,6 +180,9 @@
   try{
    const result=await guest(path,{...fields,removePortrait:remove&&!photoJob},policy)
    if(!result.ok)return result
+   // Save the edit key before a slow photo conversion or upload can be interrupted.
+   // island.js also checks storage when it renders the receipt.
+   try{localStorage.setItem(keyname,fields.key)}catch{}
    say(receipt,'')
    if(photoJob){
     say(by('rsvp-status'),'回执已收到，正在提交个人照…')

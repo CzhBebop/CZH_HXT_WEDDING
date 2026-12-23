@@ -26,6 +26,11 @@
  }
  const errorText = (error, fallback) => /[\u3400-\u9fff]/.test(error?.message || '') ? error.message.slice(0,130) : fallback
  let active = false, session = 0, listing = 0, looking = 0, busy = false
+ let observer = null
+ function stopObserving() {
+  observer?.disconnect()
+  observer = null
+ }
  let page = 1, pages = 1, items = [], total = 0, index = 0
  const grid = id('grid')
  function paging() {
@@ -62,6 +67,7 @@
  }
  async function list(n, mode = '') {
   if (!active || busy) return
+  stopObserving()
   const ticket = ++listing
   busy = true
   paging()
@@ -261,13 +267,25 @@
   say('progress',left ? done + ' 张已送审，' + left + ' 张未成功。可单独重试未成功的照片。' : '收到 ' + done + ' 张照片啦！等新人审核通过，就会出现在展板上。',!!left)
   controls()
  }
- window.addEventListener('island:open', () => {
+ function activate() {
   if (active) return
   active = true
   controls()
-  list(1)
- })
+  paging()
+  if (location.hash === '#board' || !window.IntersectionObserver) {
+   list(1)
+   return
+  }
+  observer = new IntersectionObserver((entries, source) => {
+   if (source === observer && entries.some(entry => entry.isIntersecting)) list(1)
+  }, {rootMargin:'500px'})
+  observer.observe(frame)
+ }
+ window.addEventListener('island:open', activate)
+ // A cached guest session may already be open by the time this script arrives.
+ if (window.weddingRequest && !document.getElementById('wedding').hidden) activate()
  window.addEventListener('island:close', () => {
+  stopObserving()
   active = busy = false
   ++session
   ++listing

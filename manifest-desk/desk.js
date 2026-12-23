@@ -8,7 +8,11 @@ async function callApi(path, fields) {
  const deadline=Date.now()+15000
  while(Date.now()<deadline) {
    const api=wire.contentWindow
-   if(api?.location.origin===location.origin && typeof api.callApi==='function') return api.callApi(path,fields)
+   if(api?.location.origin===location.origin){
+    if(typeof api.deskTransport==='function')return api.deskTransport(path,fields)
+    // Compatibility while a cached copy of the invitation is being replaced.
+    if(api.document.readyState==='complete'&&typeof api.callApi==='function')return api.callApi(path,fields)
+   }
    await new Promise(resolve=>setTimeout(resolve,120))
  }
  throw Error('婚礼服务尚未就绪，请刷新后重试。')
@@ -32,6 +36,18 @@ const text=r=>[r.name,r.companions.join('、'),{yes:'确定',no:'无法参加',m
 heads.forEach(k=>el('labels').append(node('th',k)))
 let forms=[],posts=[]
 const people=list=>list.reduce((n,r)=>n+1+r.companions.length,0)
+function capacity(storage){
+ const box=el('capacity')
+ box.hidden=true
+ box.replaceChildren()
+ if(!storage)return
+ const {usedMB,photoMB,limitMB,paused}=storage
+ if(![usedMB,photoMB,limitMB].every(n=>Number.isFinite(n)&&n>=0)||!limitMB)return
+ box.append(node('small','数据库已用 '+usedMB.toFixed(1)+' / '+limitMB+' MB，其中照片约 '+photoMB.toFixed(1)+' MB。'))
+ if(paused)box.append(node('strong',' 已暂停接收新照片，回执仍可提交。'))
+ else if(usedMB>=limitMB*.8)box.append(node('strong',' 容量接近上限，请及时检查存储用量。'))
+ box.hidden=false
+}
 function stats(){
  let list=el('stats');list.replaceChildren()
  for(const [label,n] of [['回执 / 份',forms.length],['确定出席 / 人',people(forms.filter(r=>r.attendance==='yes'))],['出席待定 / 人',people(forms.filter(r=>r.attendance==='maybe'))],['无法出席 / 份',forms.filter(r=>r.attendance==='no').length],['可请假同行 / 组',forms.filter(r=>r.leave==='yes').length],['请假待定 / 组',forms.filter(r=>r.leave==='maybe').length]]){
@@ -87,6 +103,8 @@ function clearSession(reason=''){
  for(const url of blobs)URL.revokeObjectURL(url);
  blobs.clear();
  el('dashboard').hidden=true;
+ el('dashboard-content').hidden=true;
+ capacity();
  for(const id of ['stats','places','picks','posts','records','status','count','mod-status'])el(id).replaceChildren();
  for(const id of ['find','trip','att','username','password'])el(id).value='';
  el('export').disabled=true;
@@ -113,7 +131,7 @@ function scheduleExpiration(){
  expiryTimer=setTimeout(scheduleExpiration,Math.min(2147483600,Math.max(1,expires-Date.now())));
 }
 function unauthorized(err){
- if(err&&(err.status===401||err.status===403)){
+ if(err&&!err.gateway&&(err.status===401||err.status===403)){
   clearSession('登录已失效，请重新登录。');
   return true;
  }
@@ -130,21 +148,21 @@ async function load(){
   if(!active(current)||version!==loadVersion)return;
   if(!Array.isArray(data.forms)||!Array.isArray(data.posts))throw Error();
   forms=data.forms;posts=data.posts;
-  stats();charts();rows();board();
+  stats();charts();rows();board();capacity(data.storage);
   el('unlock').hidden=true;
   el('dashboard').hidden=false;
+  el('dashboard-content').hidden=false;
   window.dispatchEvent(new Event('desk:ready'));
   el('status').textContent='更新于 '+when(Date.now());
   el('mod-status').textContent='';
   el('export').disabled=!forms.length;
  }catch(err){
   if(!active(current)||version!==loadVersion||unauthorized(err))return;
-  if(el('dashboard').hidden){
-   revoke(clearSession('暂时无法读取回执，请检查网络后重新登录。'));
-  }else{
-   el('status').classList.add('error');
-   el('status').textContent='更新失败，当前为上次读取的结果，请稍后刷新。';
-  }
+  el('unlock').hidden=true;
+  el('dashboard').hidden=false;
+  el('status').classList.add('error');
+  el('status').textContent=el('dashboard-content').hidden?
+   '暂时无法读取回执，请检查网络后点击「刷新」。':'更新失败，当前为上次读取的结果，请稍后刷新。';
  }finally{
   if(current===session&&version===loadVersion)el('reload').disabled=false;
  }
@@ -185,7 +203,7 @@ el('logout').onclick=async()=>{
  try{
   await callApi('/desk/logout',{token:oldToken});
  }catch(err){
-  if(current===session&&err.status!==401&&err.status!==403)el('problem').textContent='本页数据已清除，服务器未确认退出。';
+  if(current===session&&(err.gateway||err.status!==401&&err.status!==403))el('problem').textContent='本页数据已清除，服务器未确认退出。';
  }
 };
 window.addEventListener('pagehide',leave);
