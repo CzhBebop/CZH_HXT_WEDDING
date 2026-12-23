@@ -193,7 +193,8 @@ async function openPhoto(i){
     if(state==='private'){
       const save=element('a','保存回执照片');
       save.href=src;
-      save.download='CH0301-回执照片-'+String(item.id).replace(/[^a-z0-9-]/ig,'')+'.jpg';
+      const label=(data.name||item.name||'宾客').replace(/[^\p{L}\p{N} _-]/gu,'_').trim()||'宾客';
+      save.download='CH0301-回执照片-'+label+'-'+String(item.id).replace(/[^a-z0-9-]/ig,'')+'.jpg';
       by('one').prepend(save);
     }
   }catch{

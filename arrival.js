@@ -118,90 +118,187 @@
  }
  window.weddingRequest=guest
 
- // Portrait files are never form fields. Submit the text first and let the guest retry just the photo.
- const box=by('portrait'),source=by('portrait-file'),pick=by('portrait-pick'),clear=by('portrait-clear')
- const preview=by('portrait-preview'),note=by('portrait-info'),receipt=by('portrait-result'),reply=by('reply')
- let saved=false,remove=false,job=null,generation=0
+ // Portrait files are never form fields. Save the RSVP before sending each private portrait.
+ const box=by('portrait'),list=by('portrait-list'),reply=by('reply'),receipt=by('portrait-result')
+ const warning=by('portrait-warn'),hint=by('portrait-hint'),status=by('rsvp-status')
+ let pool=[],active=[],queue=Promise.resolve()
+ const names=()=>reply.elements.friends.value.split(/[、,，;；/\n]/).map(s=>s.trim()).filter(Boolean)
+ const alias=p=>p.label.value.trim()
+ const caption=p=>alias(p)&&alias(p)!==p.name?p.name+'（'+alias(p)+'）':p.name+(p.ordinal>1?'（第 '+p.ordinal+' 位）':'')
+ function draw(p){
+  const selected=!!p.job
+  p.edit.hidden=!selected&&!p.saved
+  p.label.disabled=p.remove
+  p.clear.textContent=selected?'取消选择':p.remove?'撤销移除':'移除'
+  p.pick.textContent=selected||p.saved&&!p.remove?'换一张':'＋ 选照片'
+  if(!selected){
+   p.preview.hidden=true
+   p.preview.removeAttribute('src')
+   say(p.info,!p.saved?'':p.remove?'更新回执后会移除这张照片。':'已收到，保留这张就好。')
+  }
+ }
+ function person(id,name,stored){
+  const row=by('portrait-template').content.firstElementChild.cloneNode(true)
+  row.dataset.id=id
+  const p={id,name,row,original:name,saved:!!stored?.hasPortrait,stored:!!stored,job:null,remove:false}
+  for(const key of ['file','pick','preview','clear','info','label','edit']){
+   p[key]=row.querySelector('.portrait-'+key)
+   if(id==='self')p[key].id='portrait-'+key
+  }
+  p.label.value=stored?.label||name
+  p.pick.onclick=()=>p.file.click()
+  p.clear.onclick=()=>{
+   if(p.job)p.job=null
+   else p.remove=!p.remove
+   draw(p)
+   warn()
+  }
+  p.file.onchange=()=>{
+   const file=p.file.files[0]
+   if(!file)return
+   p.file.value=''
+   p.remove=false
+   p.preview.hidden=true
+   p.preview.removeAttribute('src')
+   say(p.info,'正在处理照片，可以先提交回执。')
+   // Serialize decodes so that large phone photos never compete for the same canvas memory.
+   const job=queue.then(async()=>{
+    if(p.job!==job)return null
+    try{
+     const picture=await window.prepareIslandPhoto(file,'portrait')
+     if(p.job!==job)return null
+     p.preview.src='data:image/jpeg;base64,'+picture.thumb
+     p.preview.hidden=false
+     say(p.info,p.saved?'更新回执后换成这张。':'选好了，随回执一起提交。')
+     return picture
+    }catch(e){
+     if(p.job===job)say(p.info,e.message+' 仍可直接提交回执。',true)
+     return null
+    }
+   })
+   queue=job.then(()=>{})
+   p.job=job
+   draw(p)
+   warn()
+  }
+  draw(p)
+  return p
+ }
+ // Match by exact name and occurrence, never by row number. Keep removed entries until
+ // submission so that cutting, reordering and retyping names does not lose an upload.
  function sync(){
   const coming=reply.elements.attendance.value==='yes'
   box.disabled=box.hidden=!coming
-  by('portrait-warn').hidden=coming||!saved
-  clear.hidden=!job&&!saved
-  pick.textContent=job||saved&&!remove?'换一张照片':'＋　选择一张照片'
-  clear.textContent=job?'取消选择':remove?'撤销移除':'移除'
-  if(!job)say(note,saved?(remove?'更新回执后，将移除之前的个人照。':'已收到你的个人照。无需重复上传。'):'')
- }
- function reset(hasPhoto=false){
-  ++generation
-  saved=hasPhoto
-  job=null
-  remove=false
-  source.value=''
-  preview.hidden=true
-  preview.removeAttribute('src')
-  sync()
- }
- pick.onclick=()=>source.click()
- clear.onclick=()=>{
-  if(job)reset(saved)
-  else{remove=!remove;sync()}
- }
- source.onchange=()=>{
-  const file=source.files[0]
-  if(!file)return
-  reset(saved)
-  const current=generation
-  say(note,'正在处理照片，可以先提交回执。')
-  job=Promise.resolve().then(()=>window.prepareIslandPhoto(file,'portrait')).then(data=>{
-   if(current===generation){
-    preview.src='data:image/jpeg;base64,'+data.thumb
-    preview.hidden=false
-    say(note,'已选好，将随回执一起提交。')
+  const friends=names()
+  const next=[reply.elements.guest.value.trim(),...friends.slice(0,10)].map((name,index,all)=>{
+   const ordinal=index?all.slice(1,index+1).filter(n=>n===name).length:1
+   let p=pool.find(x=>index?x.id!=='self'&&x.name===name&&x.ordinal===ordinal:x.id==='self')
+   if(!p){
+    p=person(index?newKey().slice(0,32):'self',name)
+    pool.push(p)
    }
-   return data
-  }).catch(e=>{
-   if(current===generation)say(note,e.message+' 仍可直接提交回执。',true)
-   return null
+   if(!alias(p)||alias(p)===p.name)p.label.value=name
+   p.name=name
+   p.ordinal=ordinal
+   const role=index?'同伴 '+String(index).padStart(2,'0'):'本人'
+   p.row.querySelector('small').textContent=role
+   p.row.querySelector('strong').textContent=name||'你的照片'
+   p.row.setAttribute('aria-label',role+' '+name+' 的照片')
+   p.file.setAttribute('aria-label','选择'+(name||'你')+'的照片')
+   p.pick.setAttribute('aria-label',role+' '+(name||'你')+'，选择或更换照片')
+   p.label.setAttribute('aria-label',role+' '+(name||'你')+'的照片名')
+   p.preview.alt=(name||'你')+'的照片预览'
+   return p
   })
-  sync()
+  if(next.length!==active.length||next.some((p,i)=>p!==active[i]))list.replaceChildren(...next.map(p=>p.row))
+  active=next
+  pool=pool.filter(p=>active.includes(p)||p.stored||p.job||alias(p)!==p.name)
+  const repeated=new Set(next.map(p=>p.name)).size<next.length
+  say(hint,friends.length>10?'一份回执最多填写 10 位同伴。':repeated?'重名的朋友按填写顺序排列，记得给照片取不同的名字。':'',friends.length>10)
+  warn()
  }
- reply.addEventListener('change',sync)
- reply.addEventListener('reset',()=>{reset();setTimeout(sync,0)})
- const request=async(path,fields,policy)=>{
+ function removed(){
+  return pool.filter(p=>p.saved&&(box.hidden||!active.includes(p)||p.remove))
+ }
+ function warn(){
+  const deleting=removed()
+  warning.hidden=!deleting.length
+  say(warning,deleting.length?'提交后会移除这些朋友的照片（'+deleting.map(caption).join('、')+'）。':'')
+ }
+ function reset(data={}){
+  for(const p of pool)p.job=null
+  active=[]
+  pool=[]
+  const form=data.form
+  if(form?.attendance==='yes'){
+   const records=data.people||[{id:'self',name:form.name,hasPortrait:data.hasPortrait}]
+   for(const record of records){
+    const p=person(record.id,record.name,record)
+    p.ordinal=1+pool.filter(x=>x.id!=='self'&&x.name===p.name).length
+    pool.push(p)
+   }
+  }
+  // island.js fills (or resets) the text inputs immediately after this handler.
+  setTimeout(sync,0)
+ }
+ reply.addEventListener('input',e=>{
+  if(e.target.name==='friends'||e.target.name==='guest')sync()
+  else if(e.target.matches('.portrait-label'))warn()
+ })
+ reply.addEventListener('change',e=>{if(['friends','guest','attendance'].includes(e.target.name))sync()})
+ reply.addEventListener('reset',()=>reset())
+ async function upload(fields,rows,result,deleting){
+  const sent=[],kept=[],failed=[],selected=rows.filter(p=>p.job)
+  for(const p of rows)if(p.saved&&!p.remove&&!p.job)kept.push(caption(p))
+  for(const [i,p] of selected.entries()){
+   say(status,'回执已收到，正在提交'+caption(p)+'的照片（'+(i+1)+' / '+selected.length+'），请先别关闭页面。')
+   try{
+    const picture=await p.job
+    if(!picture)throw Error()
+    // A server without per-person support can only receive the primary guest's photo.
+    if(result.people?!result.people.some(x=>x.id===p.id&&x.name===p.name):p.id!=='self')throw Error()
+    const response=await guest('/guest/portrait',{key:fields.key,personId:p.id,personName:p.name,photo:picture.photo,thumb:picture.thumb})
+    if(!response.ok)throw Error()
+    sent.push(caption(p))
+   }catch{failed.push(caption(p))}
+  }
+  const lines=[]
+  if(failed.length)lines.push('回执已保存。')
+  if(sent.length)lines.push(sent.join('、')+'的个人照也收到了。')
+  if(kept.length)lines.push('已保留'+kept.join('、')+'的照片。')
+  if(deleting.length)lines.push('已移除'+deleting.map(caption).join('、')+'的照片。')
+  if(failed.length)lines.push(failed.join('、')+'的照片未确认收到，请点「修改回执」查看或补传。')
+  say(receipt,lines.join(''),!!failed.length)
+  say(status,'')
+ }
+ window.callApi=async(path,fields,policy)=>{
   if(path==='/guest/recall'){
    const data=await guest(path,fields,policy)
-   reset(data.hasPortrait===true)
-   setTimeout(sync,0)
+   if(data.form)reset(data)
    return data
   }
   if(path!=='/guest/reply')return guest(path,fields,policy)
-  const photoJob=fields.attendance==='yes'?job:null
-  pick.disabled=clear.disabled=true
+  sync()
+  const rows=fields.attendance==='yes'?active:[]
+  const deleting=removed()
+  const dropped=pool.filter(p=>p.job&&!rows.includes(p))
+  const check=[]
+  if(deleting.length)check.push('将移除'+deleting.map(caption).join('、')+'已上传的照片。')
+  if(dropped.length)check.push(dropped.map(caption).join('、')+'新选的照片不会提交。')
+  if(rows.length&&rows[0].saved&&rows[0].name!==rows[0].original&&!rows[0].remove&&!rows[0].job)
+   check.push('将把'+rows[0].original+'的照片保留给'+rows[0].name+'。')
+  if(check.length&&!confirm(check.join('\n')+'\n确定更新回执吗？'))throw Error('已取消更新，原回执和照片都还在。')
+  const data={...fields,removePortrait:!!rows[0]?.remove}
+  if(rows.length)data.people=rows.map(p=>({id:p.id,name:p.name,label:alias(p)===p.name?'':alias(p),remove:p.remove}))
+  reply.setAttribute('inert','')
   try{
-   const result=await guest(path,{...fields,removePortrait:remove&&!photoJob},policy)
+   const result=await guest(path,data,policy)
    if(!result.ok)return result
-   // Save the edit key before a slow photo conversion or upload can be interrupted.
-   // island.js also checks storage when it renders the receipt.
    try{localStorage.setItem(keyname,fields.key)}catch{}
-   say(receipt,'')
-   if(photoJob){
-    say(by('rsvp-status'),'回执已收到，正在提交个人照…')
-    try{
-     const picture=await photoJob
-     if(!picture)throw Error('照片未能读取。')
-     const response=await guest('/guest/portrait',{key:fields.key,...picture})
-     if(!response.ok)throw Error('未收到照片确认。')
-     say(receipt,'个人照也收到了，惊喜留到婚礼当天。')
-    }catch(e){
-     say(receipt,'回执已保存。'+e.message+' 这次的个人照未确认收到，稍后可点「修改回执」补传。',true)
-    }
-    say(by('rsvp-status'),'')
-   }else if(result.hasPortrait)say(receipt,'已保留之前提交的个人照。')
-   else if(saved)say(receipt,'之前的个人照已移除。')
+   await upload(fields,rows,result,deleting)
    return result
-  }finally{pick.disabled=clear.disabled=false}
+  }finally{reply.removeAttribute('inert')}
  }
- window.callApi=request
  sync()
  resume()
 })()

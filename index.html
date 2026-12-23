@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#154452">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; connect-src 'self' https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.cn; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; media-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; connect-src 'self' https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.cn; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>海南见 · 陈子豪和黄馨恬的海岛婚礼</title>
@@ -15,12 +15,14 @@
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
 <link rel="stylesheet" href="board.css?v=cos-1">
-<link rel="stylesheet" href="arrival.css?v=1">
+<link rel="stylesheet" href="arrival.css?v=party-1">
+<link rel="stylesheet" href="music.css?v=party-1">
 <script src="island.js?v=live-3" defer></script>
-<script src="arrival.js?v=ops-1" defer></script>
+<script src="arrival.js?v=party-1" defer></script>
 <script src="images.js?v=1" defer></script>
 <script src="board.js?v=cos-1" defer></script>
 <script src="album.js?v=1" defer></script>
+<script src="music.js?v=party-1" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -226,17 +228,27 @@
     <fieldset class="row"><legend>婚后能请到年假，一起玩海南吗？</legend>
     <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
     <fieldset id="portrait" class="row" hidden disabled>
-     <legend>愿意给我们一张你的照片吗？ <small>选填</small></legend>
+     <legend>每人留一张照片，好吗？ <small>选填</small></legend>
      <p>最好是全身照，婚礼当天会用到。至于做什么，先让我们保个密。</p>
-     <p class="note">只交给我们，不上展板。不传照片也能提交回执。</p>
-     <div class="portrait-controls">
-      <img id="portrait-preview" alt="你选的个人照" width="60" height="74" hidden>
-      <input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
-      <button type="button" id="portrait-pick">＋　选择一张照片</button>
-      <button type="button" id="portrait-clear" class="link" hidden>移除</button>
-     </div>
-     <p class="note">JPG、PNG、WebP、HEIC 或 HEIF，限 20 MB。</p>
-     <p id="portrait-info" role="status"></p>
+     <p class="note">照片只给我们看，不上展板。可以先交回执，以后再补。</p>
+     <div id="portrait-list"></div>
+     <template id="portrait-template">
+      <div class="portrait-person" role="group">
+       <div class="portrait-controls">
+        <img class="portrait-preview" width="56" height="72" alt="" hidden>
+        <span class="portrait-who"><small></small><strong></strong></span>
+        <input class="portrait-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+        <button type="button" class="portrait-pick">＋ 选照片</button>
+       </div>
+       <div class="portrait-edit" hidden>
+        <label>照片名<input type="text" class="portrait-label" autocomplete="off" maxlength="32" placeholder="默认使用姓名"></label>
+        <button type="button" class="portrait-clear link">取消选择</button>
+       </div>
+       <p class="portrait-info" role="status"></p>
+      </div>
+     </template>
+     <p class="note" id="portrait-hint"></p>
+     <p class="note">JPG、PNG、WebP、HEIC、HEIF · 每张 ≤&nbsp;20&nbsp;MB</p>
     </fieldset>
 
     <fieldset id="vacation" hidden disabled>
@@ -245,7 +257,7 @@
       <input name="ideas" maxlength="100" aria-label="其他想玩的项目" placeholder="还有什么想试的？" hidden disabled required></fieldset>
     </fieldset>
    </fieldset>
-   <p class="note" id="portrait-warn" hidden>改为待定或不出席并提交后，将移除之前的个人照。</p>
+   <p class="note" id="portrait-warn" hidden>改为待定或不出席并提交后，将移除这份回执中所有人的照片。</p>
    <p class="note">回执仅供我们安排接待和行程，姓名及行程不会出现在留言板。可用同一浏览器查看或修改，请使用个人设备。</p>
    <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
    <button class="solid" type="submit" disabled>提交回执</button>
