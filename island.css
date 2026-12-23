@@ -16,7 +16,7 @@ button:disabled{cursor:wait;opacity:.55}
 img,svg{display:block}img{max-width:100%;object-fit:cover}svg{fill:none}
 .honey{position:absolute!important;left:-200vw;width:1px;height:1px;overflow:hidden}
 header{position:absolute;color:#fff;z-index:3;left:0;top:0;width:100%;text-shadow:0 1px 12px #163b4d44}
-.mast,.brand,nav,.hero-bottom,.scene-picker,.slides,.letter-link,.strip,.wall-nav,.notehead,.km,.base,.links,.my-reply,.swatches{display:flex;align-items:center}
+.mast,.brand,nav,.hero-bottom,.scene-picker,.letter-link,.strip,.wall-nav,.notehead,.km,.base,.links,.my-reply,.swatches{display:flex;align-items:center}
 .mast{width:100%;justify-content:space-between;padding:clamp(22px,3vw,48px) var(--pad)}
 .brand{font:2rem/1 var(--serif);letter-spacing:-.04em}
 .brand span{font:italic .73em var(--serif);margin:0 .09em}
@@ -35,7 +35,7 @@ nav a,.outline,.letter-link{font-size:.96rem}
 .scenery picture{opacity:0;transition:opacity .85s}
 .scenery picture.on{opacity:1}
 .scenery img{object-position:50% 57%}
-.scenery picture:nth-child(2) img{object-position:50% 72%}
+
 .scenery:after{content:"";background:linear-gradient(180deg,#062d4270,transparent 27%,#09344619 56%,#0b293a61 69%,#0b293a67 90%,#0827318a),#05253317}
 .hero-title{width:100%;position:relative;margin-top:3vh;text-shadow:0 2px 22px #0c35422e}
 h1{font:clamp(138px,min(21.7vw,34vh),380px)/1 var(--serif);letter-spacing:-.067em;padding-right:.065em;position:relative;width:max-content;margin:0 auto;color:#fffdf5}
@@ -49,10 +49,10 @@ h1 em{font:normal .407em/.95 var(--script);letter-spacing:0;color:var(--lemon);d
 .letter-link{gap:12px;letter-spacing:.13em;min-height:44px}
 .letter-link svg{height:26px;width:26px;transition:.3s}
 .letter-link:hover svg{transform:rotate(-10deg) scale(1.15);color:var(--lemon)}
-.scene-picker{font-size:14px;letter-spacing:.11em;gap:18px}
-.slides button{width:44px;height:44px;padding:0 4px}
-.slides button:after{content:'';display:block;background:#ffffff66;height:2px}
-.slides button[aria-pressed="true"]:after{background:var(--lemon);height:3px}
+.scene-picker{font-size:14px}
+
+
+
 .frame{width:min(86%,1290px);margin:auto}
 .stay,.rsvp,.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:var(--space) 0}
 .stay{align-items:center}
@@ -170,9 +170,9 @@ dd{font-size:1rem}.rsvp{grid-template-columns:4fr 5fr}
 h1 em{font-size:.56em;top:-.62em;left:.02em}.couple{font-size:clamp(21px,5.3vw,26px);margin-top:30px}
 .hero-title p{font-size:14px;gap:12px;letter-spacing:.105em;margin-top:12px}
 .hero-bottom{align-items:end;padding:0 6% max(30px,env(safe-area-inset-bottom))}
-.scene-picker{flex-direction:column;gap:0;font-size:13px;align-items:end}.slides{margin:0 -3px -7px 0}.slides button{width:33px;height:32px;padding:0 3px}
+
 .letter-link{font-size:14px;gap:9px}.letter-link svg{width:22px}
-.scenery picture:first-child img{object-position:48% 60%}.scenery picture:nth-child(2) img{object-position:61% 50%}
+.scenery picture:first-child img{object-position:48% 60%}
 .scenery:after{background:linear-gradient(#0b273966,transparent 24%,#0929342b 52%,#0f2c3c26 67%,#08223399),#001c2524}
 h2{font-size:clamp(25px,7.15vw,35px)}
 .base{font-size:12px;letter-spacing:.02em;width:88%}.base button{font-size:13px}
@@ -189,3 +189,93 @@ h3{font-size:22px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 
 #forget{display:block;font-size:14px;color:var(--dim);margin:20px 0 0}.my-reply{flex-wrap:wrap}
+
+.visually-hidden{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+/* Full-bleed photo album, with a smaller byline over the couple's own photographs. */
+.hero{touch-action:pan-y pinch-zoom}
+.scenery .aquarium img{object-position:51% 83%}
+.scenery .pitaya img{object-position:42% 59%}
+.scenery .lian-sunset img{object-position:center bottom}
+.scenery .westin img{object-position:45% 56%}
+.scenery .fenjie img{object-position:50% 60%}
+.scenery .silver-beach img{object-position:52% 24%}
+.scenery .palms img{object-position:50% 72%}
+.scenery:after{transition:opacity .65s}
+.hero-title,.album-name{transition:opacity .5s}
+.hero.is-memory .hero-title{opacity:0;pointer-events:none}
+.hero.is-memory .scenery:after{opacity:.44}
+.hero.is-memory .scenery:before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(#021b2c78,transparent 30%,transparent 70%,#011c2b82)}
+.album-name{position:absolute;top:clamp(103px,9vw,158px);left:var(--pad);opacity:0;text-shadow:0 1px 9px #061c2db3;text-align:left;font:400 clamp(20px,1.85vw,31px)/1.45 var(--song);letter-spacing:.12em}
+.album-name i{font:italic 1em var(--serif);color:var(--lemon)}
+.album-name small{display:block;margin-top:6px;font:500 12px/1.6 Arial,sans-serif;letter-spacing:.13em}
+.is-memory .album-name{opacity:1;transition-delay:.35s}
+.hero-bottom{text-shadow:0 1px 8px #082b3db3}
+.letter-link,.scene-picker button{text-shadow:inherit}
+.scene-picker{gap:12px;letter-spacing:.07em}
+#scene-title{white-space:nowrap}
+.scene-controls{display:flex;align-items:center;gap:8px}
+.scene-controls button{width:38px;height:44px;display:grid;align-items:center;justify-items:center}
+.scene-controls svg{width:23px;height:20px;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #0929394d)}
+.scene-controls button:hover,.scene-controls button:focus-visible{color:var(--lemon)}
+#play-scenes svg{width:15px;height:18px;stroke-width:2}
+#play-scenes[data-state="play"] .pause-symbol,#play-scenes[data-state="pause"] .play-symbol{display:none}
+#scene-index{font:400 13px/1.35 Arial,sans-serif;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+#scene-index b{font-weight:500;color:var(--lemon)}
+#scene-index i{margin:0 6px;opacity:.72;font-style:normal}
+.gallery .tide img{object-position:68% 61%}
+
+#letter{width:min(482px,92vw);padding:38px 43px 29px}
+#letter>svg{width:50px;height:48px}
+#letter p{text-align:justify;line-height:2.05;margin:1.15em 0;letter-spacing:.035em}
+#letter p:last-of-type{text-align:center;letter-spacing:.13em;margin:1.45em 0 0}
+#letter img{width:197px;max-width:86%;margin:17px auto 5px}
+#credits>p{align-items:baseline;flex-wrap:wrap}
+@media(max-width:790px){
+ .scene-picker{flex-direction:column;align-items:flex-end;gap:0;font-size:13px}
+ .scene-controls{gap:2px;margin:0 -8px -9px 0}
+ .scene-controls button{width:34px;height:40px}
+ .scene-controls svg{width:20px}
+ .hero-bottom{align-items:flex-end;padding-inline:6%}
+ .album-name{top:96px;left:6%;font-size:19px}
+ .album-name small{font-size:11px}
+ .scenery .aquarium img{object-position:55% 83%}
+ .scenery .lian-sunset img{object-position:53% 100%}
+ .scenery .westin img{object-position:47% 55%}
+ .scenery .fenjie img{object-position:52% 56%}
+ .scenery .silver-beach img{object-position:46% 22%}
+ .gallery .tide img{object-position:79% 61%}
+}
+@media(max-width:520px){
+ #letter{font-size:clamp(15px,4vw,16px);padding:30px 7vw 25px}
+ #letter p{line-height:1.94;letter-spacing:.025em;margin:1.02em 0}
+ #letter img{width:180px}
+ .scene-picker{letter-spacing:.035em}
+ .scene-controls{gap:0}
+}
+@media(max-width:365px){
+ .scene-picker{font-size:12px;letter-spacing:0}
+ #scene-index{font-size:12px}
+ .letter-link{font-size:13px;letter-spacing:.07em;gap:5px}
+ .scene-controls button{width:31px}
+}
+@media(max-height:550px){.album-name{top:85px;font-size:17px}}
+.gallery .wave img{object-position:49% center}
+@media(max-width:365px),(max-height:610px){
+ #letter{padding-block:22px 17px}
+ #letter>svg{width:40px;height:38px}
+ #letter p{margin:.9em 0;line-height:1.87}
+ #letter img{margin:12px auto 4px;width:164px}
+}
+#credits>p a{overflow-wrap:anywhere;text-underline-offset:3px}
+#credits>p:last-child span{flex-basis:100%}
+.scenery picture:last-of-type:after{content:'';position:absolute;inset:0;background:#05293b30}
+.hero.is-memory:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 410px 230px at 7% 13%,#051d2d65,transparent)}
+.scene-controls .slides{display:none}
+@media(min-width:1100px){
+ .scene-controls .slides{display:flex}
+ .scene-controls .slides button{width:26px;height:44px;padding:0 3px}
+ .scene-controls .slides button:after{content:"";width:100%;height:2px;background:#ffffff87}
+ .scene-controls .slides button[aria-pressed="true"]:after{background:var(--lemon);height:3px}
+ .scene-controls .slides button:hover:after{background:white}
+ #scene-index{display:none}
+}
