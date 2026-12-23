@@ -48,26 +48,30 @@ function gatewayCode(payload){
  const k=payload?.error?.code||payload?.error?.Code||payload?.code||payload?.errCode||payload?.errcode||payload?.Error?.Code||payload?.Response?.Error?.Code||payload?.error
  return (typeof k==='string'||typeof k==='number')&&/^[A-Za-z0-9_.-]{1,56}$/.test(String(k))?String(k):''
 }
-async function callApi(path,fields={},policy='origin'){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000)
+async function sendRequest(endpoint,path,fields,policy,timeout){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout)
  const error=(status,msg)=>Object.assign(new Error(msg),{status})
  try{
   let res,payload
   try{
-   res=await fetch('https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com/v1/functions/ch0301-live',{
+   res=await fetch(endpoint,{
     credentials:'omit',mode:'cors',method:'POST',cache:'no-store',redirect:'error',
     signal:ctrl.signal,referrerPolicy:policy,keepalive:path==='/desk/logout',
     headers:{'Content-Type':'application/json',Authorization:'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjkyZWM4YmY4LWNhMDMtNGJjYS1iODE3LTM5MzdmYjYwNTA1MCJ9.eyJpc3MiOiJodHRwczovL3BsYW5uZWQtd2FsbGFieS1kNGY2Nnp1azZkMWU5MDhjLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsImV4cCI6NDEwMTY5MDIxNSwiaWF0IjoxNzk4MDA3MDE1LCJub25jZSI6IkdXVTFjWnVlUmptV3JDdUFYRkNlRXciLCJhdF9oYXNoIjoiR1dVMWNadWVSam1XckN1QVhGQ2VFdyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.JECzzPLD7gLCxqBZTU3h4qzhvR8PaB3d7xgwiZAMsE9IcIv84StIFpZKXUKb7P8_uRpxNYhn_BAoIZW_DWQQsbLD9wQqPvwcehLiopndMM6iEnUtihcXjhAALIjhWyf8gfPq68nh3QJ1saQjCEtMZIjq84PhJh7Qx1Rc_u3ZCi3SDgZ8kDW3pzN_nU87t7wNY5Cu-G008n2EShucVPbdMraHClTtmGDHuMLPrbSTk4RJE1MMp9O7X90rcKh3fAqFZuYqZZO8tjSH9Lr5BNRXVQAzvB4z_DUFWc0OtYXtQn3RXjHSN8DjA9jr7bcuuelG-NhwZPq-Q2AAB34lvqzBV2VSrb--N12JPhQM70wBPYgVVLnc5ZuKaG4vJIw9ZvUuY0LqDx0MDOYOHLrxaO5VQk7g6Poh590DkZR1105kJc4r9uiN19Qodb5JVN9o_CNC-vwtFzsrYtdmCLSBy2rWyuc_Dp5YDNO5X5BQvcdSyWiL4REGkiYnJHHzcazztau3LcmShpyYpbELFJhoiT78-p5h76pQm1T_xOam3gY_ECbm_pGIVSDkTxtqh4sVldE7JZg0FeluqzeO0rfPl_u9xoGsfMLTc8Cx1drNwPkvXeInqjZMNrinPckSq16GRRTeGZRHgtmGPqQEngrRekFe0V8K8GG6N_zwepFHpW4dwHs'},
     body:JSON.stringify({path,fields})
    })
-   payload=await res.json()
+   payload=await res.json().catch(()=>null)
   }catch{
-   throw error(0,ctrl.signal.aborted?'连接超时，请稍后重试。':'暂时无法连接海岛，请检查网络后重试。')
+   throw Object.assign(error(0,ctrl.signal.aborted?'连接超时，请稍后重试。':'暂时无法连接海岛，请检查网络后重试。'),{unavailable:true})
   }
   if(!res.ok){
    const code=gatewayCode(payload),tag='HTTP '+res.status+(code?' · '+code:'')
-   const e=error(res.status,'服务暂时无法处理请求，请稍后重试。（'+tag+'）')
-   e.diagnostic=tag;e.gateway=true;throw e
+   const message=res.status===403?'服务暂未允许这次访问，请联系新人。':res.status===429?'请求太频繁，请稍后再试。':'服务暂时无法处理请求，请稍后重试。'
+   const e=error(res.status,message+'（'+tag+'）')
+   const trace=payload?.requestId||payload?.request_id||payload?.error?.requestId||payload?.error?.request_id||payload?.RequestId||res.headers?.get('x-request-id')
+   e.diagnostic=tag;e.gateway=true;
+   if(typeof trace==='string'&&/^[0-9a-f-]{16,44}$/i.test(trace))e.trace=trace
+   e.unavailable=[404,502,503,504].includes(res.status);throw e
   }
   let out=payload
   for(let n=0;n<4&&out?.ch0301!==1;n++){
@@ -78,6 +82,45 @@ async function callApi(path,fields={},policy='origin'){
   if(out.status!==200)throw error(out.status,typeof out.data.error==='string'?out.data.error:'暂时无法完成请求，请稍后重试。')
   return out.data
  }finally{clearTimeout(timer)}
+}
+const weddingApiHosts=['https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com/v1/functions/ch0301-live','https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.cn/v1/functions/ch0301-live']
+let activeHost=0,checking,connected=false
+async function checkHost(n,policy='origin'){
+ const health=await sendRequest(weddingApiHosts[n],'/guest/health',{},policy,8000)
+ if(!health.ok||health.database!==true||health.app!=='CH0301')throw Error('未能确认数据库连接。')
+ return health
+}
+async function ensureHost(){
+ if(connected)return activeHost
+ if(!checking){
+  const original=activeHost
+  checking=checkHost(original).catch(async err=>{
+   if(!err.unavailable)throw err
+   const next=1-original
+   await checkHost(next)
+   activeHost=next
+  }).then(()=>{connected=true}).finally(()=>{checking=null})
+ }
+ await checking
+ return activeHost
+}
+async function callApi(path,fields={},policy='origin'){
+ if(path==='/guest/health')return checkHost(0,policy)
+ const read=path==='/guest/messages'&&!fields.key
+ const index=read||path==='/desk/logout'?activeHost:await ensureHost()
+ try{
+  const value=await sendRequest(weddingApiHosts[index],path,fields,policy,read?9000:20000)
+  if(read&&Array.isArray(value.posts)&&index===activeHost)connected=true
+  return value
+ }catch(err){
+  if(!err.unavailable)throw err
+  if(index===activeHost)connected=false
+  if(!read)throw err
+  const next=1-index
+  const value=await sendRequest(weddingApiHosts[next],path,fields,policy,9000)
+  if(Array.isArray(value.posts)){activeHost=next;connected=true}
+  return value
+ }
 }
 
 async function api(url,data){
@@ -196,16 +239,27 @@ if(new URLSearchParams(location.search).has('check')){
  test.onclick=async()=>{
   if(test.disabled)return
   test.disabled=true
-  const lines=[]
-  for(const [label,route,policy] of [['连接','/guest/health','origin'],['对照','/guest/health','no-referrer']]){
-   result.textContent=lines.concat([label+'检测中…']).join('　')
+  const lines=[];let trace='',tryBackup=false
+  const probe=async(label,index,policy)=>{
+   lines.push(label+'检测中…')
+   const i=lines.length-1
+   result.textContent=lines.join('　')
    try{
-    const value=await callApi(route,{},policy)
-    if(route==='/guest/health'&&value.database!==true||route==='/guest/messages'&&!Array.isArray(value.posts))throw Error('返回内容异常')
-    lines.push(label+'正常')
-   }catch(e){lines.push(label+' '+(e.diagnostic||e.message))}
+    await checkHost(index,policy)
+    lines[i]=label+'正常'
+    return true
+    }catch(e){
+    if(index===0&&policy==='origin'){trace=e.trace||'';tryBackup=!!e.unavailable}
+    lines[i]=label+' '+(e.diagnostic||e.message)
+    return false
+   }
+   finally{result.textContent=lines.join('　')}
   }
-  result.textContent=lines.join('　');test.disabled=false
+  try{
+   const [ok]=await Promise.all([probe('连接',0,'origin'),probe('对照',0,'no-referrer')])
+   if(!ok&&tryBackup)await probe('备用',1,'origin')
+   if(trace){result.style.overflowWrap='anywhere';result.textContent+='　请求编号 '+trace}
+  }finally{test.disabled=false}
  }
  test.onclick()
 }
