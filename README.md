@@ -1,6 +1,12 @@
+<h1 align="center">海南见 · 陈子豪 &amp; 黄馨恬</h1>
+
 <p align="center">
-  <a href="https://czhbebop.github.io/CZH_HXT_WEDDING/"><img src="./assets/haitang-bay.webp" width="480" alt="陈子豪与黄馨恬的婚礼请柬，2027 年 3 月 1 日，三亚海棠湾。海边有一只寄给你的漂流瓶。"></a>
-  <br><a href="https://czhbebop.github.io/CZH_HXT_WEDDING/"><strong>打开婚礼请柬</strong></a>
+  <a href="https://czhbebop.github.io/CZH_HXT_WEDDING/"><strong>打开海岛主页</strong></a>　·　<a href="https://czhbebop.github.io/CZH_HXT_WEDDING/#rsvp">填写回执与活动投票</a>　·　<a href="https://czhbebop.github.io/CZH_HXT_WEDDING/#notes">海边留言板</a>
+</p>
+
+<p align="center">
+  <a href="https://czhbebop.github.io/CZH_HXT_WEDDING/"><img src="./assets/horizon.webp" width="800" alt="三亚海岸"></a><br>
+  <sub>三亚　/　摄影 <a href="https://unsplash.com/photos/a-beach-with-a-boat-in-the-distance-7E1vj3kMSGI">krzhck</a></sub>
 </p>
 
 <div align="center">
@@ -25,7 +31,9 @@
 <p align="center">
   <br>
   <strong>陈子豪　&amp;　黄馨恬</strong><br>
-  2027 年 3 月 1 日　星期一<br>
+  酒店入住　2027 年 2 月 28 日　星期日<br>
+  婚礼当天　2027 年 3 月 1 日　星期一<br>
+  婚礼穿搭　浅色系，浅蓝色最佳<br>
   三亚海棠湾民生威斯汀度假酒店<br>
   <sub>海南省三亚市海棠湾镇海棠北路 116 号</sub>
 </p>

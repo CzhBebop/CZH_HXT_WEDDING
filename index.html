@@ -3,130 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ebf4f8">
+<meta name="theme-color" content="#154452">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'self' https://ch0301-haitang-bay.miniaturewaterbuck17.chatgpt.site; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="陈子豪和黄馨恬邀你于 2027 年 3 月 1 日，在三亚海棠湾见证我们的婚礼。">
-<title>海棠湾见 · 陈子豪与黄馨恬的婚礼</title>
-<style>
-:root{--blue:#113954;--mist:#526f81;--paper:#fffefa;--line:#cedce1;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;--hei:"PingFang SC","Noto Sans CJK SC","Microsoft Yahei",sans-serif}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;padding:36px 22px;display:grid;place-items:center;color:var(--blue);background:radial-gradient(ellipse at 14% 8%,#fcfaf2,transparent 55%),linear-gradient(142deg,#e7f4f9,#cee6f2 62%,#eef4f0);font:16px/1.65 var(--hei);-webkit-text-size-adjust:100%}
-a,button{color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{appearance:none;border:0;cursor:pointer;background:none;padding:0;font:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid #c97656;outline-offset:4px}
-svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:1.3em;height:1.3em;display:block;flex:none}
-.ticket{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(968px,100%);filter:drop-shadow(0 19px 26px #1c587b1e) drop-shadow(0 2px 3px #1338560c)}
-.cover,.stub{background:var(--paper)}
-.cover{display:flex;overflow:hidden;position:relative;align-items:stretch}
-.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:1122/1402}
-.cover:focus-visible{outline-offset:-6px}
-.stub{position:relative;padding:clamp(30px,4.6vw,56px) clamp(32px,4.7vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;isolation:isolate}
-.ticket{mask:radial-gradient(11px at 50% 0, transparent 95%,#000) top /100% 51% no-repeat,radial-gradient(11px at 50% 100%,transparent 95%,#000) bottom /100% 50% no-repeat}
-.stub:before{position:absolute;content:"";inset:0 auto 0 0;width:1px;background:repeating-linear-gradient(0deg,#abc1cb 0 6px,transparent 6px 12px)}
-.route{display:flex;align-items:center;gap:13px;color:#375e76;font:bold 13px/1.4 Arial,sans-serif;letter-spacing:2px}
-.route i{display:flex;align-items:center;flex:1;gap:9px}
-.route i:before,.route i:after{content:"";flex:1;border-bottom:1px dashed #9bb3bf}
-.route svg{width:21px;height:21px;stroke:none;fill:#376783}
-h1{font:500 clamp(28px,3.05vw,39px)/1.48 var(--song);letter-spacing:.09em;margin:0 0 12px}
-.greeting p{margin:0;color:var(--mist);font:16px/1.85 var(--song);letter-spacing:.045em}
-.schedule{display:grid;gap:17px;padding:22px 0;border-block:1px solid var(--line)}
-.row{display:flex;gap:14px;align-items:start}
-.row svg{margin-top:3px;color:#486c80}
-.row div{display:grid;gap:3px;min-width:0}
-.row strong,.row time{font-size:16px;font-weight:500;letter-spacing:.02em}
-.row small,.row address{color:var(--mist);font-style:normal;font-size:13px;line-height:1.6}
-.action{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;width:100%;background:var(--blue);color:white;letter-spacing:.15em;font:16px/1.5 var(--song);transition:background .2s}
-.action:hover{background:#215577}
-.links{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-.links a{font-size:14px;text-decoration:none;padding:6px 3px;border-bottom:1px solid #adc0c7;line-height:1.45}
-.links a:hover{border-color:var(--blue)}
-.links span{font-size:14px;color:#a1b7c1}
-dialog{position:fixed;width:min(440px,calc(100% - 32px));max-height:90vh;max-height:90svh;padding:36px 24px 29px;border:none;color:var(--blue);background:var(--paper);box-shadow:0 17px 58px #132c3f45;overflow:auto;overscroll-behavior:contain;text-align:center;font-family:var(--song);scrollbar-width:thin}
-dialog::backdrop{background:#0f344b92;backdrop-filter:blur(5px)}
-dialog[open]{animation:rise .36s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(13px) rotate(-1deg)}to{opacity:1;transform:translateY(0)}}
-.close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;color:#547587}
-dialog .postmark{font:italic bolder 14px/1.5 Arial,sans-serif;letter-spacing:.12em;color:#547587;display:inline-flex;gap:8px;align-items:center}
-dialog p{font-size:clamp(14px,3.9vw,16px);letter-spacing:.045em;line-height:1.95;margin:1.2em 0}
-dialog .signed{font-size:17px;letter-spacing:.14em;margin:1.3em auto .3em}
-dialog .signed:before{content:"";display:block;border-top:1px solid #99b4c3;width:36px;margin:0 auto 16px}
-@media(min-width:761px) and (max-width:930px){.stub{gap:20px;padding:28px}.greeting p{font-size:15px}.schedule{padding:16px 0;gap:11px}}
-@media(max-width:760px){
- body{padding:18px 12px max(26px,env(safe-area-inset-bottom))}
- .ticket{width:min(100%,495px);display:block;mask:none;background:none}
- .cover,.stub{mask:radial-gradient(10px at 0 100%, transparent 94%,#000) left /51% 100% no-repeat,radial-gradient(10px at 100% 100%,transparent 94%,#000) right /50% 100% no-repeat}
- .cover{width:100%}.cover img{height:auto}
- .stub{padding:26px clamp(22px,7vw,40px) 30px;gap:23px;mask:radial-gradient(10px at 0 0,transparent 94%,#000) left /51% 100% no-repeat,radial-gradient(10px at 100% 0,transparent 94%,#000) right /50% 100% no-repeat}
- .stub:before{inset:0 0 auto;height:1px;width:auto;background:repeating-linear-gradient(90deg,#9eb8c5 0 6px,transparent 6px 12px)}
- .schedule{padding:18px 0;gap:13px}
- .greeting h1{margin-bottom:8px}.greeting p{font-size:15px}
- .row{gap:10px}.row time,.row strong{font-size:clamp(14px,4.25vw,16px)}
- .route{font-size:12px}.links{gap:10px}
-}
-@media (max-width:362px){.row svg{display:none}.greeting p{font-size:14px}.links{gap:6px}.links a{font-size:13px}dialog{padding:35px 10px 22px}}
-@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
-@media print{body{padding:0;background:white}.ticket{mask:none;display:grid;width:100%}.action,.links,dialog{display:none!important}.stub{justify-content:center}}
-</style>
+<meta name="referrer" content="no-referrer">
+<title>海南见 · 陈子豪和黄馨恬的海岛婚礼</title>
+<meta name="description" content="我们要去海边结婚了。2027 年 2 月 28 日入住，3 月 1 日，三亚海棠湾见。">
+<meta property="og:image" content="https://czhbebop.github.io/CZH_HXT_WEDDING/assets/horizon.webp">
+<link rel="icon" href="sun.svg" type="image/svg+xml">
+<link rel="preload" href="assets/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="island.css">
+<script src="island.js" defer></script>
 </head>
 <body>
-<main class="ticket">
-  <button class="cover" data-open aria-haspopup="dialog" aria-label="陈子豪与黄馨恬的婚礼请柬，轻点画面拆开瓶中信">
-    <img src="assets/haitang-bay.webp" width="1122" height="1402" alt="陈子豪与黄馨恬诚邀您见证我们的婚礼，2027 年 3 月 1 日">
-  </button>
-  <section class="stub" aria-label="婚礼信息">
-    <div class="route"><span>CH0301</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12c0-.93-1.6-1.56-2.7-1.56h-5.46L7.31 2.28H5.19l3.9 8.16H4.57L2.52 8.2H1l1.03 3.8L1 15.8h1.52l2.05-2.24h4.52l-3.9 8.16h2.12l6.53-8.16h5.46c1.1 0 2.7-.63 2.7-1.56Z"/></svg></i><span>SYX · SANYA</span></div>
-    <div class="greeting">
-      <h1>三月，海棠湾见</h1>
-      <p>想请你来海边，吹吹风，叙叙旧，<br>也听我们说一句「我愿意」。</p>
-    </div>
-    <div class="schedule">
-      <div class="row">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M7 17h2M12 14h2"/></svg>
-        <div><time datetime="2027-03-01">2027 年 3 月 1 日　星期一</time><small id="days">陈子豪与黄馨恬的婚礼</small></div>
-      </div>
-      <div class="row">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <div><strong>三亚海棠湾民生威斯汀度假酒店</strong><address>海南省三亚市海棠湾镇海棠北路 116 号</address></div>
-      </div>
-    </div>
-    <div>
-      <button class="action" data-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1.5"/><path d="m3 6 9 7 9-7M3 18l6.5-6.5M21 18l-6.5-6.5"/></svg>拆开瓶中信</button>
-      <nav class="links" aria-label="婚礼出行">
-        <a href="https://uri.amap.com/search?keyword=%E4%B8%89%E4%BA%9A%E6%B5%B7%E6%A3%A0%E6%B9%BE%E6%B0%91%E7%94%9F%E5%A8%81%E6%96%AF%E6%B1%80%E5%BA%A6%E5%81%87%E9%85%92%E5%BA%97&amp;city=%E4%B8%89%E4%BA%9A%E5%B8%82&amp;view=map&amp;src=ch0301" rel="noreferrer" target="_blank">高德地图</a><span>·</span>
-        <a href="assets/CH0301.ics" download="CH0301.ics">保存到日历</a><span>·</span>
-        <a href="https://www.marriott.com.cn/hotels/syxbw-the-westin-sanya-haitang-bay-resort/overview/" rel="noreferrer" target="_blank">酒店官网</a>
-      </nav>
-    </div>
-  </section>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="sun" viewBox="0 0 64 58"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 36a16 16 0 0132 0M4 37h56M12 44h40M21 51h22M32 2v11M16 6l5 10M4 19l8 5M48 6l-5 10M60 19l-8 5M1 30l7 1M63 30l-7 1M24 7l1 5M40 7l-1 5M10 13l5 5M54 13l-5 5"/></g></symbol>
+ <symbol id="mail" viewBox="0 0 26 24"><g stroke="currentColor" stroke-linejoin="round" stroke-width="1.45" fill="none"><rect x="1.5" y="4" width="23" height="16" rx="1.8"/><path d="m2.2 5 10.8 8.3L23.8 5M2.5 19l8.2-7.5m12.8 7.5-8.2-7.5"/></g></symbol>
+ <symbol id="waves" viewBox="0 0 84 28"><path d="M1 7Q8 0 15 7T29 7T43 7T57 7T71 7T85 7M1 19Q8 12 15 19T29 19T43 19T57 19T71 19T85 19" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
+</svg>
+<header id="top">
+ <div class="mast">
+  <a class="brand" href="#top" aria-label="陈子豪与黄馨恬，回到首页"><svg aria-hidden="true"><use href="#sun"/></svg>C<span>&amp;</span>H</a>
+  <nav aria-label="浏览海岛行程"><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#notes">留言板</a></nav>
+  <a class="outline" href="#rsvp">填写回执</a>
+  <button class="hamburger" aria-label="打开导航" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button>
+ </div>
+ <nav id="mobileNav" aria-label="手机导航" hidden><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#notes">留言板</a><a href="#rsvp">婚礼回执</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div class="scenery" aria-hidden="true"><picture class="on"><source media="(max-width:700px)" srcset="assets/palms.webp"><img src="assets/horizon.webp" fetchpriority="high" alt=""></picture><picture><source media="(max-width:700px)" srcset="assets/horizon.webp"><img src="assets/palms.webp" alt=""></picture><picture><img src="assets/dusk.webp" alt=""></picture></div>
+ <div class="hero-title">
+  <h1 id="title" lang="en"><em>Meet us in</em>Hainan</h1>
+  <div class="couple">陈子豪 <span>&amp;</span> 黄馨恬</div>
+  <p>2027.03.01 <i></i> 三亚 · 海棠湾</p>
+ </div>
+ <div class="hero-bottom">
+  <button class="letter-link" data-letter><svg aria-hidden="true"><use href="#mail"/></svg>拆开瓶中信</button>
+  <div class="scene-picker"><span id="scene-title" aria-live="polite">三亚 · 海岸</span><div class="slides"><button aria-label="第一张风景" aria-pressed="true"></button><button aria-label="第二张风景" aria-pressed="false"></button><button aria-label="海口中山路" aria-pressed="false"></button></div></div>
+ </div>
+</section>
+<section id="stay" class="stay frame">
+ <div class="stay-picture">
+  <img loading="lazy" class="tall" src="assets/fishing.webp" alt="椰林下，三亚海滩上停着一只木船">
+  <figure class="snapshot"><img loading="lazy" src="assets/cove.webp" alt="三亚太阳湾沙滩与椰树"><figcaption>Sanya, 2027</figcaption></figure>
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="orbit" d="M60,60m-47,0a47,47 0 1,1 94,0a47,47 0 1,1 -94,0"/></defs><text><textPath href="#orbit" textLength="292">C &amp; H AIRLINES　·　SYX　·　CH0301　·　</textPath></text><use href="#sun" x="29" y="29" width="62" height="60"/></svg></div>
+ </div>
+ <div class="info">
+  <div class="eyebrow">HAITANG BAY　 /　SANYA</div>
+  <h2>三月，我们去海边结婚。</h2>
+  <p class="lead">提前一天来吧。把行李放下，去海边走走。<br>第二天，等你来听我们说「我愿意」。</p>
+  <dl>
+   <div><dt>酒店入住</dt><dd><time datetime="2027-02-28">2027 年 2 月 28 日</time>　周日</dd></div>
+   <div><dt>婚礼当天</dt><dd><time datetime="2027-03-01">2027 年 3 月 1 日</time>　周一</dd></div>
+   <div><dt>见面地点</dt><dd>三亚海棠湾民生威斯汀度假酒店<small>海南省三亚市海棠北路 116 号</small></dd></div>
+   <div><dt>婚礼穿搭<span>DRESS CODE</span></dt><dd>浅色系，<b>浅蓝色最佳</b><small>选一身舒服的，和海风很搭就好。</small>
+     <div class="swatches" aria-label="建议色系，浅蓝、雾蓝、米白、浅沙色"><i></i><i></i><i></i><i></i></div>
+   </dd></div>
+  </dl>
+  <div class="links"><a href="https://uri.amap.com/search?keyword=三亚海棠湾民生威斯汀度假酒店&amp;city=三亚市&amp;view=map&amp;src=ch0301" target="_blank" rel="noreferrer">高德地图</a><a href="https://www.marriott.com.cn/hotels/syxbw-the-westin-sanya-haitang-bay-resort/overview/" target="_blank" rel="noreferrer">酒店官网</a><a href="assets/CH0301.ics" download="CH0301.ics">保存到日历</a></div>
+ </div>
+</section>
+<section id="roam" class="roam">
+ <div class="frame strip"><div><div class="eyebrow">THE ISLAND EDIT</div><h2>婚礼之后，再玩几天？</h2></div><p>想和你们多待一会儿。要是能请到几天年假，<br>我们就一起留在岛上，按大家喜欢的方式玩。</p></div>
+ <div class="gallery" aria-label="海南旅行灵感">
+  <figure><img loading="lazy" src="assets/market.webp" alt="海口街市与骑楼"><figcaption><span>海口</span>在老街吃一顿早饭</figcaption></figure>
+  <figure><img loading="lazy" src="assets/roads.webp" alt="万宁两边都是木麻黄的公路"><figcaption><span>万宁</span>开去下一片海</figcaption></figure>
+  <figure><img loading="lazy" src="assets/bike.webp" alt="海口林荫道上骑车的身影"><figcaption><span>海口</span>骑车穿过树影</figcaption></figure>
+  <figure><img loading="lazy" src="assets/surf.webp" alt="三亚一层一层的海浪"><figcaption><span>三亚</span>什么也不做，听浪</figcaption></figure>
+ </div>
+ <p class="vote"><a href="#rsvp">在回执里选你想玩的项目</a></p>
+</section>
+<section class="rsvp frame" id="rsvp">
+ <div class="invitation">
+   <div class="eyebrow">RÉPONSE　 /　CH0301</div><h2>你会来吗？</h2>
+   <p>行程相同的朋友，可以一起填一份回执。<br>还在等假期也没关系，可以先选「待定」。</p>
+   <div class="km"><svg aria-hidden="true"><use href="#waves"/></svg><span id="countdown">三月，海棠湾见。</span></div>
+ </div>
+ <div class="answer">
+  <div class="my-reply" hidden><span>这台设备已提交过回执</span><button type="button" class="link" id="recall">查看或修改</button></div>
+  <noscript>请启用浏览器的 JavaScript 后再填写回执和留言。</noscript><form id="reply" method="post">
+   <label class="row">你的姓名<input name="guest" placeholder="请填写真实姓名" autocomplete="name" maxlength="32" required></label>
+   <fieldset class="row"><legend>3 月 1 日，能参加婚礼吗？</legend>
+   <div class="choices"><label><input type="radio" name="attendance" value="yes" required><span>能来</span></label><label><input type="radio" name="attendance" value="maybe"><span>待定</span></label><label><input type="radio" name="attendance" value="no"><span>这次来不了</span></label></div></fieldset>
+   <fieldset id="going">
+    <label class="row">同伴姓名 <small>选填</small><input name="friends" maxlength="320" placeholder="独自来可留空，多人请用顿号隔开" autocomplete="off"></label>
+    <label class="row">从哪里出发？<input name="departure" placeholder="城市或机场即可，无需填写详细住址" maxlength="70" required></label>
+    <fieldset class="row"><legend>婚后能请到年假，一起玩海南吗？</legend>
+    <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
+    <fieldset id="vacation" hidden disabled>
+     <fieldset class="row"><legend>大概能再留几天？</legend><div class="choices" id="days"></div></fieldset>
+     <fieldset class="row"><legend>你最想玩什么？ <small id="pick-count">可选 1–3 项</small></legend><div class="choices" id="picks"></div>
+      <input name="ideas" maxlength="100" aria-label="其他想玩的项目" placeholder="还有什么想试的？" hidden disabled required></fieldset>
+    </fieldset>
+   </fieldset>
+   <p class="note">回执仅供新人安排接待和行程，姓名及行程不会出现在留言板。可用同一浏览器查看或修改，请使用个人设备。</p>
+   <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
+   <button class="solid" type="submit" disabled>提交回执</button>
+  </form>
+  <div class="receipt" hidden><svg aria-hidden="true"><use href="#sun"/></svg><h3>收到你的回信了。</h3><p></p><button class="link" id="revise">修改回执</button></div>
+  <button class="link" id="forget" type="button" hidden>清除此设备的修改凭证</button>
+  <p class="notice" id="rsvp-status" role="status"></p>
+ </div>
+</section>
+<section id="notes" class="notes">
+ <div class="frame"><div class="notehead"><div><div class="eyebrow">POSTCARDS FROM YOU</div><h2>留一句话给我们。</h2></div><svg aria-hidden="true"><use href="#waves"/></svg></div>
+ <div class="board-grid">
+  <form id="post" method="post">
+   <label>你的昵称 <small>选填</small><input name="nickname" autocomplete="off" maxlength="20" placeholder="不填就叫「匿名旅客」"></label>
+   <label>想说的话<textarea required name="message" rows="4" maxlength="280" placeholder="送一句祝福，或讲一件只有我们知道的趣事。"></textarea></label>
+   <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
+   <p class="note">昵称和留言会公开显示，与回执分开保存。请勿填写电话或行程。</p>
+   <button class="solid" type="submit" disabled>寄出留言</button>
+   <p class="notice" id="post-status" role="status"></p>
+  </form>
+  <div class="wall"><div class="wall-nav"><h3>海边留言板</h3><button class="link" id="reload">刷新</button></div><div id="posts" aria-live="polite"></div><button class="link" id="more" hidden>更多留言</button></div>
+ </div></div>
+</section>
 </main>
-<dialog id="letter" aria-label="写给你的瓶中信">
-  <form method="dialog"><button class="close" aria-label="收起信件" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
-  <div class="postmark">C&amp;H AIRLINES</div>
-  <p>漂流瓶通常没有收件人。<br>可这一只，从一开始就想寄给你。</p>
-        <p>看看手里的登机牌，<br>你猜到航班号的秘密了吗？</p>
-        <p>C 是陈，H 是黄。<br>0301，是我们结婚的日子。</p>
-        <p>至于为什么每一张都是头等舱？<br>因为最好的位置，<br>想留给一路陪我们走到今天的你。</p>
-        <p>三月，海棠湾见。</p>
-  <p class="signed">子豪 &amp; 馨恬</p>
+<footer><div class="end"><span>See you by the sea</span><p>陈子豪　&amp;　黄馨恬</p></div><div class="base"><span>CH0301　 /　 2027</span><button data-open="photos">摄影与署名</button><a href="#top">回到顶部</a></div></footer>
+<dialog id="letter" aria-label="瓶中信"><button class="close" aria-label="收起瓶中信">×</button>
+ <svg aria-hidden="true"><use href="#sun"/></svg>
+ <p>漂流瓶通常没有收件人。<br>可这一只，从一开始就想寄给你。</p>
+ <p>看看手里的登机牌，<br>你猜到航班号的秘密了吗？</p>
+ <p>C 是陈，H 是黄。<br>0301，是我们结婚的日子。</p>
+ <p>至于为什么每一张都是头等舱？<br>因为最好的位置，<br>想留给一路陪我们走到今天的你。</p>
+ <p>三月，海棠湾见。</p>
+ <img src="assets/signed.webp" width="210" alt="陈子豪与黄馨恬">
 </dialog>
-<script>
-const letter=document.querySelector('#letter');
-document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{
-  letter.showModal();
-  letter.scrollTop=0;
-}));
-letter.addEventListener('click',event=>{
-  const box=letter.getBoundingClientRect();
-  if(event.target===letter && (event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom))letter.close();
-});
-function weddingDay(){
-  const day=86400000;
-  const days=Math.floor(Date.UTC(2027,2,1)/day)-Math.floor((Date.now()+8*3600000)/day);
-  document.querySelector('#days').textContent=days>0?'还有 '+days+' 天，我们就见面了':days===0?'就是今天，待会儿见！':'谢谢你见证我们的婚礼';
-}
-weddingDay();
-document.addEventListener('visibilitychange',weddingDay);
-setInterval(weddingDay,60000);
-</script>
-</body>
-</html>
+<dialog id="photos" aria-label="摄影与署名"><button class="close" aria-label="关闭署名">×</button><h3>岛上的光影</h3><p class="note">以下海南实景照片经过适配屏幕的裁切与压缩。点击摄影师名字查看原作。</p><div id="credits"></div></dialog>
+</body></html>
