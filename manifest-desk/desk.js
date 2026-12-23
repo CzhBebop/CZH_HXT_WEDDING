@@ -1,0 +1,204 @@
+
+'use strict';
+(() => {
+// Share the same-origin transport with the invitation. No admin credential in page storage.
+const wire = document.getElementById('desk-wire')
+async function callApi(path, fields) {
+ if (!path.startsWith('/desk/')) throw Error('请求无效。')
+ const deadline=Date.now()+15000
+ while(Date.now()<deadline) {
+   const api=wire.contentWindow
+   if(api?.location.origin===location.origin && typeof api.callApi==='function') return api.callApi(path,fields)
+   await new Promise(resolve=>setTimeout(resolve,120))
+ }
+ throw Error('婚礼服务尚未就绪，请刷新后重试。')
+}
+window.photoDeskRequest=async(path,fields)=>{
+ const current=session
+ if(!active(current))throw Error('请先登录。')
+ try{
+  const result=await callApi(path,{...fields,token})
+  if(!active(current))throw Error('登录已过期。')
+  return result
+ }catch(e){if(current===session)unauthorized(e);throw e}
+}
+let token='',expires=0,session=0,loadVersion=0,expiryTimer;
+const blobs=new Set();
+
+const el=id=>document.getElementById(id),node=(tag,str,cls)=>{let n=document.createElement(tag);n.textContent=str||'';if(cls)n.className=cls;return n}
+const when=n=>new Date(/^\d+$/.test(String(n))?Number(n):n).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+const heads=['姓名','同伴','出席','出发地','婚后同行','可玩天数','想玩项目','其他项目','更新时间']
+const text=r=>[r.name,r.companions.join('、'),{yes:'确定',no:'无法参加',maybe:'待定'}[r.attendance],r.departure,{yes:'能请假',maybe:'协调中',no:'不同行',na:'—'}[r.leave],r.days,r.activities.join('、'),r.ideas,when(r.updated)]
+heads.forEach(k=>el('labels').append(node('th',k)))
+let forms=[],posts=[]
+const people=list=>list.reduce((n,r)=>n+1+r.companions.length,0)
+function stats(){
+ let list=el('stats');list.replaceChildren()
+ for(const [label,n] of [['回执 / 份',forms.length],['确定出席 / 人',people(forms.filter(r=>r.attendance==='yes'))],['出席待定 / 人',people(forms.filter(r=>r.attendance==='maybe'))],['无法出席 / 份',forms.filter(r=>r.attendance==='no').length],['可请假同行 / 组',forms.filter(r=>r.leave==='yes').length],['请假待定 / 组',forms.filter(r=>r.leave==='maybe').length]]){
+  let box=node('div');box.append(node('small',label),node('strong',String(n)));list.append(box)
+ }
+}
+function chart(id,items,unit){
+ let total=new Map(),box=el(id);box.replaceChildren()
+ for(const [place,n]of items)total.set(place,(total.get(place)||0)+n)
+ let list=[...total].sort((a,b)=>b[1]-a[1])
+ if(!list.length)box.append(node('p','暂无数据','empty'))
+ for(const [label,n] of list){let line=node('div'),bar=node('i');bar.style.width=(100*n/list[0][1])+'%';line.append(node('span',label),node('strong',n+' '+unit));box.append(line,bar)}
+}
+function charts(){
+ const v=el('trip').value
+ chart('picks',forms.filter(r=>v?r.leave===v:['yes','maybe'].includes(r.leave)).flatMap(r=>r.activities.map(a=>[a,1])),'票')
+ chart('places',forms.filter(r=>r.attendance==='yes').map(r=>[r.departure,1+r.companions.length]),'人')
+}
+function rows(){
+ let root=el('records'),term=el('find').value.trim().toLowerCase(),att=el('att').value;root.replaceChildren()
+ let found=forms.filter(r=>(!att||att===r.attendance)&&text(r).join(' ').toLowerCase().includes(term))
+ el('count').textContent='显示 '+found.length+' 份回执，其中确定到场 '+people(found.filter(r=>r.attendance==='yes'))+' 人'
+ found.forEach(r=>{let tr=node('tr');text(r).forEach(v=>tr.append(node('td',v||'—')));root.append(tr)})
+}
+function board(){
+ const root=el('posts');root.replaceChildren()
+ if(!posts.length)root.append(node('p','还没有留言','empty'))
+ posts.forEach(p=>{let line=node('div','','row'+(p.hidden?' muted':'')),left=node('div'),btn=node('button',p.hidden?'恢复公开':'隐藏留言')
+ left.append(node('strong',p.nickname),node('small','　'+when(p.sent)),node('p',p.message));line.append(left,btn);root.append(line)
+ btn.onclick=async()=>{
+  if(!active()||btn.disabled)return;
+  const current=session;
+  btn.disabled=true;
+  el('mod-status').textContent='';
+  try{
+   await callApi('/desk/moderate',{token,id:p.id,hidden:!p.hidden});
+   if(active(current))await load();
+  }catch(err){
+   if(!active(current)||unauthorized(err))return;
+   btn.disabled=false;
+   el('mod-status').textContent='未能确认留言状态，请刷新后再试。';
+  }
+ }
+ })
+}
+function clearSession(reason=''){
+ window.dispatchEvent(new Event('desk:clear'));
+ ++session;
+ ++loadVersion;
+ clearTimeout(expiryTimer);
+ const oldToken=token;
+ token='';expires=0;forms=[];posts=[];
+ for(const url of blobs)URL.revokeObjectURL(url);
+ blobs.clear();
+ el('dashboard').hidden=true;
+ for(const id of ['stats','places','picks','posts','records','status','count','mod-status'])el(id).replaceChildren();
+ for(const id of ['find','trip','att','username','password'])el(id).value='';
+ el('export').disabled=true;
+ el('reload').disabled=false;
+ el('unlock').hidden=false;
+ el('problem').textContent=reason;
+ el('enter').disabled=false;
+ el('enter').textContent='登录';
+ return oldToken;
+}
+function revoke(oldToken){
+ if(oldToken)callApi('/desk/logout',{token:oldToken}).catch(()=>{});
+}
+function leave(){revoke(clearSession())}
+function expired(){clearSession('登录已过期，请重新登录。')}
+function active(current=session){
+ if(current!==session||!token)return false;
+ if(Date.now()>=expires){expired();return false}
+ return true;
+}
+function scheduleExpiration(){
+ clearTimeout(expiryTimer);
+ if(!active())return;
+ expiryTimer=setTimeout(scheduleExpiration,Math.min(2147483600,Math.max(1,expires-Date.now())));
+}
+function unauthorized(err){
+ if(err&&(err.status===401||err.status===403)){
+  clearSession('登录已失效，请重新登录。');
+  return true;
+ }
+ return false;
+}
+async function load(){
+ if(!active())return;
+ const current=session,version=++loadVersion;
+ el('reload').disabled=el('export').disabled=true;
+ el('status').classList.remove('error');
+ el('status').textContent='正在读取回执…';
+ try{
+  const data=await callApi('/desk/data',{token});
+  if(!active(current)||version!==loadVersion)return;
+  if(!Array.isArray(data.forms)||!Array.isArray(data.posts))throw Error();
+  forms=data.forms;posts=data.posts;
+  stats();charts();rows();board();
+  el('unlock').hidden=true;
+  el('dashboard').hidden=false;
+  window.dispatchEvent(new Event('desk:ready'));
+  el('status').textContent='更新于 '+when(Date.now());
+  el('mod-status').textContent='';
+  el('export').disabled=!forms.length;
+ }catch(err){
+  if(!active(current)||version!==loadVersion||unauthorized(err))return;
+  if(el('dashboard').hidden){
+   revoke(clearSession('暂时无法读取回执，请检查网络后重新登录。'));
+  }else{
+   el('status').classList.add('error');
+   el('status').textContent='更新失败，当前为上次读取的结果，请稍后刷新。';
+  }
+ }finally{
+  if(current===session&&version===loadVersion)el('reload').disabled=false;
+ }
+}
+el('sign').onsubmit=async event=>{
+ event.preventDefault();
+ if(el('enter').disabled||token)return;
+ const username=el('username').value.trim();
+ if(!username||!el('password').value){
+  el('problem').textContent='请输入账号与密码。';return;
+ }
+ const current=++session;
+ el('enter').disabled=true;el('enter').textContent='正在登录…';el('problem').textContent='';
+ try{
+  const request=callApi('/desk/login',{username,password:el('password').value});
+  el('password').value='';
+  const login=await request;
+  if(current!==session){revoke(login&&login.token);return}
+  if(!login||typeof login.token!=='string'||!login.token||!Number.isSafeInteger(login.expires)||login.expires<=Date.now()){
+   throw Error();
+  }
+  el('username').value='';
+  token=login.token;expires=login.expires;
+  scheduleExpiration();
+  await load();
+ }catch(err){
+  if(current!==session)return;
+  const status=err&&err.status;
+  el('password').value='';
+  el('problem').textContent=err?.gateway?err.message:status===401||status===403||status===400?'账号或密码不正确，请重新输入。':
+   status===429?'尝试次数过多，请稍后再试。':'暂时无法登录，请检查网络后重试。';
+  el('enter').disabled=false;el('enter').textContent='登录';
+ }
+};
+el('logout').onclick=async()=>{
+ const oldToken=clearSession(),current=session;
+ if(!oldToken)return;
+ try{
+  await callApi('/desk/logout',{token:oldToken});
+ }catch(err){
+  if(current===session&&err.status!==401&&err.status!==403)el('problem').textContent='本页数据已清除，服务器未确认退出。';
+ }
+};
+window.addEventListener('pagehide',leave);
+window.addEventListener('pageshow',e=>{if(e.persisted)leave()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)scheduleExpiration()});
+const csv=v=>{let t=String(v);if(/^[\s\uFEFF]*[=+@\-＝＋－＠]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+el('export').onclick=()=>{
+ if(!active()||!forms.length||el('export').disabled)return;
+ const a=node('a'),data=[heads,...forms.map(text)].map(r=>r.map(csv).join(',')).join('\r\n')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));a.download='CH0301-宾客回执.csv';blobs.add(a.href);a.click();setTimeout(()=>{if(blobs.delete(a.href))URL.revokeObjectURL(a.href)},3000)
+}
+el('reload').onclick=load;el('att').onchange=rows;el('find').oninput=rows;el('trip').onchange=charts;
+el('export').disabled=true;
+el('enter').disabled=false;
+})();
+

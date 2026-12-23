@@ -1,0 +1,288 @@
+(() => {
+ 'use strict'
+ const id = key => document.getElementById('ib-' + key)
+ const frame = document.getElementById('board-frame'), compose = id('compose'), viewer = id('view')
+ const jpeg = bytes => 'data:image/jpeg;base64,' + bytes
+ const el = (tag, text = '') => {
+  const node = document.createElement(tag)
+  node.textContent = text
+  return node
+ }
+ const show = dialog => {
+  if (dialog.showModal) dialog.showModal()
+  else dialog.setAttribute('open','')
+  dialog.scrollTop = 0
+ }
+ const close = dialog => {
+  if (dialog.close) dialog.close()
+  else { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')) }
+ }
+ for (const dialog of [viewer, compose]) {
+  dialog.querySelector('.close').addEventListener('click', () => { if(dialog.hasAttribute('open')) close(dialog) })
+ }
+ const say = (key, message = '', failed = false) => {
+  id(key).textContent = message
+  id(key).classList.toggle('error',failed)
+ }
+ const errorText = (error, fallback) => /[\u3400-\u9fff]/.test(error?.message || '') ? error.message.slice(0,130) : fallback
+ let active = false, session = 0, listing = 0, looking = 0, busy = false
+ let page = 1, pages = 1, items = [], total = 0, index = 0
+ const grid = id('grid')
+ function paging() {
+  id('before').disabled = busy || page <= 1
+  id('after').disabled = busy || page >= pages
+  id('refresh').disabled = busy || !active
+  id('prev').disabled = busy || (index === 0 && page === 1)
+  id('next').disabled = busy || (index >= items.length - 1 && page >= pages)
+ }
+ function render() {
+  grid.replaceChildren()
+  frame.classList.toggle('ib-empty', !items.length)
+  id('card').hidden = !!items.length
+  id('gallery').hidden = !items.length
+  id('count').textContent = '共 ' + total + ' 张'
+  id('page').textContent = page + ' / ' + pages
+  id('pager').hidden = pages <= 1
+  items.forEach((item, i) => {
+   const button = el('button'), img = el('img')
+   button.type = 'button'
+   button.className = 'ib-print'
+   button.setAttribute('aria-label','查看' + item.name + '的照片，' + (item.caption || '第 ' + (i+1) + ' 张'))
+   img.alt = ''
+   img.draggable = false
+   img.src = jpeg(item.thumb)
+   button.append(img, el('span','摄影 · ' + item.name))
+   button.onclick = () => {
+    if (busy || !active) return
+    show(viewer)
+    viewPhoto(i)
+   }
+   grid.append(button)
+  })
+ }
+ async function list(n, mode = '') {
+  if (!active || busy) return
+  const ticket = ++listing
+  busy = true
+  paging()
+  say('status','正在取回岛上见闻…')
+  try {
+   const data = await window.weddingRequest('/guest/gallery',{page:n})
+   if (ticket !== listing || !active) return
+   if (!Array.isArray(data.items)) throw Error()
+   items = data.items
+   page = data.page || 1
+   pages = data.pages || 1
+   total = data.total
+   render()
+   say('status')
+   if (!items.length && viewer.hasAttribute('open')) close(viewer)
+   else if (mode === 'turn' && items.length) {
+    id('meta').focus({preventScroll:true})
+    id('meta').scrollIntoView({block:'start'})
+   } else if (mode && viewer.hasAttribute('open')) viewPhoto(mode === 'back' ? items.length-1 : 0)
+  } catch (error) {
+   if (ticket !== listing) return
+   const msg = errorText(error,'暂时没取到照片，请稍后刷新展板。')
+   say('status',msg,true)
+   if (viewer.hasAttribute('open')) say('loading',msg,true)
+  } finally {
+   if (ticket === listing) { busy = false; paging() }
+  }
+ }
+ id('refresh').onclick = () => list(1)
+ id('before').onclick = () => list(page-1,'turn')
+ id('after').onclick = () => list(page+1,'turn')
+ for (const surface of [grid,id('lightbox')]) surface.oncontextmenu = event => event.preventDefault()
+
+ const large = id('large')
+ function blankPhoto() {
+  ++looking
+  large.hidden = true
+  large.removeAttribute('src')
+  large.alt = ''
+  id('reload').hidden = true
+  for (const key of ['author','story','position','loading']) id(key).textContent = ''
+ }
+ viewer.addEventListener('close',blankPhoto)
+ async function viewPhoto(i) {
+  if (!active || !items[i]) return
+  blankPhoto()
+  index = i
+  const ticket = looking, item = items[i]
+  paging()
+  id('position').textContent = ((page-1)*6+i+1) + ' / ' + total
+  say('loading','正在加载照片…')
+  try {
+   const result = await window.weddingRequest('/guest/photo',{id:item.id})
+   if (!result.photo) throw Error()
+   if (ticket !== looking || !viewer.hasAttribute('open')) return
+   large.src = jpeg(result.photo)
+   if (large.decode) await large.decode()
+   if (ticket !== looking || !viewer.hasAttribute('open')) return
+   large.alt = result.caption || result.name + '拍摄的照片'
+   large.hidden = false
+   id('author').textContent = '摄影 · ' + result.name
+   id('story').textContent = result.caption || ''
+   say('loading')
+  } catch (error) {
+   if (ticket !== looking) return
+   say('loading',errorText(error,'暂时无法查看这张照片。'))
+   id('reload').hidden = false
+   if (error?.status === 404) {
+    id('reload').hidden = true
+    list(page)
+   }
+  }
+ }
+ function move(step) {
+  if (!active || busy || id(step < 0 ? 'prev':'next').disabled) return
+  const to = index + step
+  if (items[to]) viewPhoto(to)
+  else {
+   blankPhoto()
+   say('loading','正在翻页…')
+   list(page + step, step < 0 ? 'back':'forward')
+  }
+ }
+ id('reload').onclick = () => viewPhoto(index)
+ id('prev').onclick = () => move(-1)
+ id('next').onclick = () => move(1)
+ viewer.addEventListener('keydown', event => {
+  if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+   event.preventDefault()
+   move(event.key === 'ArrowLeft' ? -1:1)
+  }
+ })
+ let touch
+ id('lightbox').addEventListener('touchstart', e => {touch = e.touches.length === 1 ? e.touches[0] : null}, {passive:true})
+ id('lightbox').addEventListener('touchend', e => {
+  if (!touch) return
+  const end = e.changedTouches[0], dx = end.clientX - touch.clientX
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(end.clientY - touch.clientY)*1.5) move(dx < 0 ? 1:-1)
+  touch = null
+ }, {passive:true})
+
+ const files = id('files'), name = id('name'), caption = id('caption')
+ let batch = [], sending = false, started = false
+ const key = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2,'0')).join('')
+ function controls() {
+  const left = batch.filter(entry => !entry.ok).length
+  const complete = started && !left
+  id('open').disabled = !active
+  id('open').querySelector('span').textContent = sending ? '查看上传进度' : started && !complete ? '继续投稿' : '分享我的照片'
+  name.readOnly = caption.readOnly = started
+  id('add').hidden = started || batch.length >= 9
+  id('add').textContent = batch.length ? '＋　继续添加（' + batch.length + '/9）' : '＋　选择照片'
+  id('types').hidden = started
+  id('reset').hidden = !started || sending
+  id('submit').disabled = !batch.length || sending || !active
+  id('submit').textContent = sending ? '正在上传…' : complete ? '完成' : started ? '重试未成功的 ' + left + ' 张' : batch.length ? '提交 ' + left + ' 张照片审核' : '提交审核'
+  batch.forEach(entry => {entry.remove.hidden = started})
+ }
+ function reset() {
+  batch.forEach(entry => URL.revokeObjectURL(entry.url))
+  batch = []
+  sending = started = false
+  id('chosen').replaceChildren()
+  files.value = caption.value = ''
+  say('progress')
+  controls()
+ }
+ id('open').onclick = () => { if (active) show(compose) }
+ id('reset').onclick = () => { reset(); compose.scrollTop = 0 }
+ id('add').onclick = () => { if (active && !started) files.click() }
+ files.onchange = () => {
+  if (!active || started) return
+  let skipped = 0
+  for (const file of files.files) {
+   if (batch.length >= 9 || !file.size || file.size > 20*1024*1024 ||
+       !(/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name))) {
+    skipped++
+    continue
+   }
+   const box = el('figure'), img = el('img'), remove = el('button','×'), status = el('figcaption')
+   const entry = { file, key:key(), url:URL.createObjectURL(file), img, status, remove }
+   batch.push(entry)
+   img.alt = file.name
+   img.onerror = () => {img.hidden=true; if(!started) status.textContent='已选择 · 待转换'}
+   img.src = entry.url
+   remove.type = 'button'
+   remove.setAttribute('aria-label','移除 ' + file.name)
+   remove.onclick = () => {
+    if (started) return
+    URL.revokeObjectURL(entry.url)
+    batch = batch.filter(other => other !== entry)
+    box.remove()
+    say('progress')
+    controls()
+   }
+   box.append(img,remove,status)
+   id('chosen').append(box)
+  }
+  files.value = ''
+  say('progress',skipped ? skipped + ' 张未添加，请检查照片数量、大小和格式。' : '',!!skipped)
+  controls()
+ }
+ name.oninput = () => name.setCustomValidity('')
+ id('form').onsubmit = async event => {
+  event.preventDefault()
+  if (sending || !active || !batch.length) return
+  if (batch.every(entry => entry.ok)) { reset(); close(compose); return }
+  const author = name.value.trim(), story = caption.value.trim()
+  if (!author) { name.setCustomValidity('请填写摄影师姓名。'); name.reportValidity(); return }
+  const ticket = session
+  sending = started = true
+  controls()
+  for (const [i,entry] of batch.entries()) {
+   if (entry.ok) continue
+   say('progress','正在上传第 ' + (i+1) + ' / ' + batch.length + ' 张，请勿刷新或离开页面。')
+   entry.status.className = ''
+   entry.status.textContent = '处理中…'
+   try {
+    const {photo,thumb} = await window.prepareIslandPhoto(entry.file,'board',author)
+    if (ticket !== session) return
+    entry.img.src = jpeg(thumb); entry.img.hidden=false
+    entry.status.textContent = '上传中…'
+    const result = await window.weddingRequest('/guest/upload',{name:author,caption:story,photo,thumb,key:entry.key})
+    if (ticket !== session) return
+    if (!result.ok) throw Error()
+    entry.ok = true
+    entry.status.textContent = '已送审'
+   } catch (error) {
+    if (ticket !== session) return
+    entry.status.className = 'ib-failed'
+    entry.status.textContent = errorText(error,'未成功，请重试')
+   }
+  }
+  sending = false
+  const done = batch.filter(entry => entry.ok).length
+  const left = batch.length - done
+  say('progress',left ? done + ' 张已送审，' + left + ' 张未成功。可单独重试未成功的照片。' : '收到 ' + done + ' 张照片啦！等新人审核通过，就会出现在展板上。',!!left)
+  controls()
+ }
+ window.addEventListener('island:open', () => {
+  if (active) return
+  active = true
+  controls()
+  list(1)
+ })
+ window.addEventListener('island:close', () => {
+  active = busy = false
+  ++session
+  ++listing
+  for (const dialog of [viewer,compose]) if (dialog.hasAttribute('open')) close(dialog)
+  blankPhoto()
+  name.value = ''
+  name.setCustomValidity('')
+  reset()
+  items = []
+  page = pages = 1
+  total = index = 0
+  render()
+  id('card').hidden = true
+  frame.classList.remove('ib-empty')
+  say('status')
+  paging()
+ })
+})()

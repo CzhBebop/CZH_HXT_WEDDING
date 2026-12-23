@@ -10,32 +10,5 @@
 </p>
 
 <div align="center">
-<details>
-<summary><b>✉　点开这封瓶中信</b></summary>
-
-<p align="center">于是我似乎看到多年以后，你站在一扇蓝色的大门前，下午三点的阳光，你仍有几颗青春痘，你笑着，我跑向你问你好不好，你点点头。</p>
-
-<p align="center">三年五年以后，甚至更久更久以后，我们会变成什么样的大人呢？是体育老师，还是我妈？</p>
-
-<p align="center">虽然我闭着眼睛，也看不见自己，但是我却可以看见你。</p>
-
-<p align="center">三月，海棠湾见。</p>
-
-<p align="center"><em>子豪　&amp;　馨恬</em></p>
-
-</details>
+请使用新人提供的四位邀请码，进入海岛主页后阅读瓶中信、分享岛上见闻或填写回执。
 </div>
-
-<p align="center">
-  <br>
-  <strong>陈子豪　&amp;　黄馨恬</strong><br>
-  酒店入住　2027 年 2 月 28 日　星期日<br>
-  婚礼当天　2027 年 3 月 1 日　星期一<br>
-  婚礼穿搭　浅色系，浅蓝色最佳<br>
-  三亚海棠湾民生威斯汀度假酒店<br>
-  <sub>海南省三亚市海棠湾镇海棠北路 116 号</sub>
-</p>
-
-<p align="center">
-  <a href="https://uri.amap.com/search?keyword=%E4%B8%89%E4%BA%9A%E6%B5%B7%E6%A3%A0%E6%B9%BE%E6%B0%91%E7%94%9F%E5%A8%81%E6%96%AF%E6%B1%80%E5%BA%A6%E5%81%87%E9%85%92%E5%BA%97&amp;city=%E4%B8%89%E4%BA%9A%E5%B8%82&amp;view=map&amp;src=ch0301">高德地图</a>　·　<a href="https://czhbebop.github.io/CZH_HXT_WEDDING/assets/CH0301.ics">保存到日历</a>　·　<a href="https://www.marriott.com.cn/hotels/syxbw-the-westin-sanya-haitang-bay-resort/overview/">酒店官网</a>
-</p>

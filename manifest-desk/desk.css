@@ -1,0 +1,60 @@
+
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#143d47;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1320px;padding:clamp(16px,4vw,55px);margin:auto}header,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:normal clamp(26px,4vw,38px)/1.5 "Songti SC",serif}h2{font-size:20px;font-weight:600}small,footer{color:#486676;font-size:14px}
+header small{letter-spacing:.15em}button,select,input{font:inherit;border:1px solid #bccecf;background:white;color:#113e49;border-radius:6px;padding:9px 15px;max-width:100%}button{cursor:pointer}button:hover{border-color:#113e49}button.main{background:#143d47;color:white;border-color:transparent}
+.my{display:flex;flex-wrap:wrap;gap:10px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-top:20px}
+.stats>div,section{background:white;padding:20px;border:1px solid #e0eaec;border-radius:12px;min-width:0}.stats strong{display:block;font:38px/1.3 Georgia}
+.trends{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{margin-top:18px}#status{margin-top:16px;color:#476775}
+.scroller{overflow:auto;max-height:62vh;margin-top:18px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:15px}
+th{position:sticky;top:0;background:#e9f3f5;font-weight:600}th,td{padding:14px;border-bottom:1px solid #e4ebed}td{vertical-align:top}
+td:nth-child(2),td:nth-child(7),td:nth-child(8){white-space:normal;min-width:120px;overflow-wrap:anywhere}
+.chart{margin-top:14px}.chart div{display:flex;gap:14px;justify-content:space-between;overflow-wrap:anywhere}.chart i{display:block;height:7px;background:#7eb7c8;margin:4px 0 14px;border-radius:5px}.chart strong{font-weight:500;white-space:nowrap}
+#posts .row{padding:14px 0;border-top:1px solid #e4ebed;margin-top:12px}#posts .row div{flex:1;min-width:170px;overflow-wrap:anywhere}#posts .row button{font-size:14px}.empty{padding:24px 0;color:#536c79;text-align:center}.muted{background:#f7f7f7;color:#627583}footer{margin-top:24px}a{color:inherit}#count{display:block;margin-top:12px}
+@media(max-width:710px){.trends{display:block}section{padding:15px}.stats>div{padding:14px}.my{gap:8px}.head input{width:100%}select,button,input{padding:8px 12px}}
+
+[hidden]{display:none!important}
+body{background:#f4f7f5;color:#143e43}
+main{padding:clamp(16px,4vw,50px)}
+section,.stats>div{border-color:#d8e4e1}
+header small,#unlock small{letter-spacing:.13em;font:600 12px/1.8 Arial,sans-serif;color:#436866}
+h1{margin-top:5px}h2{font-weight:500}
+button:disabled{cursor:default;opacity:.55}
+button.main{background:#134c50}
+button.main:not(:disabled):hover{background:#226266}
+:focus-visible{outline:3px solid #4e8a92;outline-offset:3px}
+#unlock{max-width:420px;margin:clamp(18px,9vh,110px) auto 0;padding:clamp(24px,5vw,42px);border-top:4px solid #236268;box-shadow:0 14px 44px #1539390b}
+#unlock h1{font-size:clamp(25px,5vw,32px)}
+#unlock label{display:block;margin:20px 0 6px}
+#unlock input,#unlock button{display:block;width:100%;padding:12px;border-radius:7px}
+#unlock button{margin-top:25px}
+#problem,#status.error,#mod-status{color:#96371f}
+#problem,#hint,#mod-status{font-size:14px;margin-top:15px;overflow-wrap:anywhere}
+#problem:empty,#mod-status:empty{display:none}
+#hint{color:#546c71}
+#trip{display:block;margin-top:12px}
+#posts .row{gap:8px}
+#posts .row div,.trends>section{min-width:0}
+#posts .row small{font-size:13px}
+#posts p{white-space:pre-wrap}
+#status{font-size:14px}
+#logout{margin-inline-start:auto}
+.stats>div{display:grid;gap:5px}
+.stats strong{font-variant-numeric:tabular-nums}
+@media(max-width:710px){
+ main{padding:14px}
+ header .my{width:100%;gap:6px}
+ .my button{padding:10px 12px;font-size:14px;min-height:44px}
+ .head .my,.head input,.head select{width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stats strong{font-size:30px}
+ .stats small{font-size:13px}
+ #posts .row{align-items:start}
+ #posts .row small{display:block}
+ #posts .row button{font-size:13px;white-space:nowrap}
+ .scroller{max-height:58vh;overscroll-behavior-x:contain}
+ th,td{padding:11px;font-size:14px}
+ th:first-child,td:first-child{position:sticky;left:0;min-width:80px;max-width:112px;white-space:normal;overflow-wrap:anywhere}
+ td:first-child{background:white}
+ th{z-index:1}th:first-child{z-index:2}
+}

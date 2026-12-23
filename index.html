@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#154452">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'self' https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.cn; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'; connect-src 'self' https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.cn; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>海南见 · 陈子豪和黄馨恬的海岛婚礼</title>
-<meta name="description" content="我们要去海边结婚了。2027 年 2 月 28 日入住，3 月 1 日，三亚海棠湾见。">
+<meta name="description" content="一封来自海边的邀请。请准备好四位邀请码。">
 <meta property="og:image" content="https://czhbebop.github.io/CZH_HXT_WEDDING/assets/horizon.webp">
 <link rel="icon" href="sun.svg" type="image/svg+xml">
 <link rel="preload" href="assets/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
+<link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="arrival.css?v=1">
 <script src="island.js?v=live-3" defer></script>
 <script src="album.js?v=1" defer></script>
+<script src="images.js?v=1" defer></script>
+<script src="board.js?v=1" defer></script>
+<script src="arrival.js?v=1" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,27 +28,44 @@
  <symbol id="mail" viewBox="0 0 26 24"><g stroke="currentColor" stroke-linejoin="round" stroke-width="1.45" fill="none"><rect x="1.5" y="4" width="23" height="16" rx="1.8"/><path d="m2.2 5 10.8 8.3L23.8 5M2.5 19l8.2-7.5m12.8 7.5-8.2-7.5"/></g></symbol>
  <symbol id="waves" viewBox="0 0 84 28"><path d="M1 7Q8 0 15 7T29 7T43 7T57 7T71 7T85 7M1 19Q8 12 15 19T29 19T43 19T57 19T71 19T85 19" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
 </svg>
+<section id="arrival" aria-labelledby="gate-title">
+ <div class="pass">
+  <div class="pass-top">
+   <div class="pass-meta"><span>C &amp; H　 /　 AIRLINES</span><svg aria-hidden="true"><use href="#sun"/></svg><span>DEST.　 SYX</span></div>
+   <div class="pass-scene" lang="en"><i>Meet us in</i><strong>Hainan</strong></div>
+  </div>
+  <div class="pass-tear" aria-hidden="true"></div>
+  <form id="entry" method="post" autocomplete="off">
+   <label id="gate-title" for="invite">请输入四位邀请码</label>
+   <input id="invite" aria-label="四位邀请码" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required placeholder="· · · ·">
+   <button type="submit" class="solid" id="go-island" disabled>登岛　→</button>
+   <p id="entry-info" role="status">正在准备登机牌…</p>
+   <noscript>请开启 JavaScript 后进入。</noscript>
+  </form>
+ </div>
+</section>
+<div id="wedding" hidden inert>
 <header id="top">
  <div class="mast">
   <a class="brand" href="#top" aria-label="陈子豪与黄馨恬，回到首页"><svg aria-hidden="true"><use href="#sun"/></svg>C<span>&amp;</span>H</a>
-  <nav aria-label="浏览海岛行程"><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#notes">留言板</a></nav>
+  <nav aria-label="浏览海岛行程"><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#board">岛上见闻</a><a href="#notes">留言板</a></nav>
   <a class="outline" href="#rsvp">填写回执</a>
   <button class="hamburger" aria-label="打开导航" aria-expanded="false" aria-controls="mobileNav"><i></i><i></i></button>
  </div>
- <nav id="mobileNav" aria-label="手机导航" hidden><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#notes">留言板</a><a href="#rsvp">婚礼回执</a></nav>
+ <nav id="mobileNav" aria-label="手机导航" hidden><a href="#stay">赴约指南</a><a href="#roam">岛上漫游</a><a href="#board">岛上见闻</a><a href="#notes">留言板</a><a href="#rsvp">婚礼回执</a></nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="title">
  <div class="scenery" aria-hidden="true">
-  <picture class="on" data-place="三亚 · 海岸" data-desc="海面尽头的一只小船" data-phone="万宁 · 日月湾" data-phone-desc="椰林间的海滩"><source media="(max-width:700px)" srcset="assets/palms.webp"><img src="assets/horizon.webp" fetchpriority="high" alt=""></picture>
-  <picture class="aquarium" data-memory data-place="陵水 · 富力海洋世界" data-desc="蓝色鱼群前的剪影"><img src="assets/aquarium.webp" alt=""></picture>
-  <picture class="pitaya" data-memory data-place="陵水 · 火龙果采摘园" data-desc="夜色里提着藤篮，走进亮着灯的果园"><img src="assets/pitaya.webp" fetchpriority="low" alt=""></picture>
-  <picture class="lian-sunset" data-memory data-place="陵水 · 黎安镇大学城" data-desc="晚霞把海面染成了粉色"><img src="assets/lian-sunset.webp" fetchpriority="low" alt=""></picture>
-  <picture class="westin" data-memory data-place="海棠湾 · 威斯汀酒店" data-desc="椰树与三角梅之间的蓝色泳池"><img src="assets/westin.webp" fetchpriority="low" alt=""></picture>
-  <picture class="fenjie" data-memory data-place="分界洲岛" data-desc="桌上摊着书，窗外是蓝色的海"><img src="assets/fenjie.webp" fetchpriority="low" alt=""></picture>
-  <picture class="silver-beach" data-memory data-place="陵水 · 瀚海银滩雅居乐" data-desc="夜晚在沙滩上找到了一只小螃蟹"><img src="assets/silver-beach.webp" fetchpriority="low" alt=""></picture>
-  <picture class="palms" data-place="万宁 · 日月湾" data-desc="椰林间的海滩" data-phone="三亚 · 海岸" data-phone-desc="海面尽头的一只小船"><source media="(max-width:700px)" srcset="assets/horizon.webp"><img src="assets/palms.webp" fetchpriority="low" alt=""></picture>
-  <picture data-place="海口 · 中山路" data-desc="黄昏时分的骑楼街"><img src="assets/dusk.webp" fetchpriority="low" alt=""></picture>
+  <picture class="on" data-place="三亚 · 海岸" data-desc="海面尽头的一只小船" data-phone="万宁 · 日月湾" data-phone-desc="椰林间的海滩"><source media="(max-width:700px)" srcset="assets/palms.webp"><img loading="lazy" src="assets/horizon.webp" fetchpriority="high" alt=""></picture>
+  <picture class="aquarium" data-memory data-place="陵水 · 富力海洋世界" data-desc="蓝色鱼群前的剪影"><img loading="lazy" src="assets/aquarium.webp" alt=""></picture>
+  <picture class="pitaya" data-memory data-place="陵水 · 火龙果采摘园" data-desc="夜色里提着藤篮，走进亮着灯的果园"><img loading="lazy" src="assets/pitaya.webp" fetchpriority="low" alt=""></picture>
+  <picture class="lian-sunset" data-memory data-place="陵水 · 黎安镇大学城" data-desc="晚霞把海面染成了粉色"><img loading="lazy" src="assets/lian-sunset.webp" fetchpriority="low" alt=""></picture>
+  <picture class="westin" data-memory data-place="海棠湾 · 威斯汀酒店" data-desc="椰树与三角梅之间的蓝色泳池"><img loading="lazy" src="assets/westin.webp" fetchpriority="low" alt=""></picture>
+  <picture class="fenjie" data-memory data-place="分界洲岛" data-desc="桌上摊着书，窗外是蓝色的海"><img loading="lazy" src="assets/fenjie.webp" fetchpriority="low" alt=""></picture>
+  <picture class="silver-beach" data-memory data-place="陵水 · 瀚海银滩雅居乐" data-desc="夜晚在沙滩上找到了一只小螃蟹"><img loading="lazy" src="assets/silver-beach.webp" fetchpriority="low" alt=""></picture>
+  <picture class="palms" data-place="万宁 · 日月湾" data-desc="椰林间的海滩" data-phone="三亚 · 海岸" data-phone-desc="海面尽头的一只小船"><source media="(max-width:700px)" srcset="assets/horizon.webp"><img loading="lazy" src="assets/palms.webp" fetchpriority="low" alt=""></picture>
+  <picture data-place="海口 · 中山路" data-desc="黄昏时分的骑楼街"><img loading="lazy" src="assets/dusk.webp" fetchpriority="low" alt=""></picture>
  </div>
  <div class="album-name" aria-hidden="true">陈子豪 <i>&amp;</i> 黄馨恬<small>2027.03.01　 /　 三亚 · 海棠湾</small></div>
  <div class="hero-title">
@@ -107,6 +129,80 @@
  </div>
  <p class="vote"><a href="#rsvp">在回执里选你想玩的项目</a></p>
 </section>
+<section id="board" aria-labelledby="board-title">
+ <div class="frame" id="board-frame">
+  <div class="ib-intro">
+   <div class="eyebrow">ISLAND DISPATCHES　 /　CH0301</div>
+   <h2 id="board-title">岛上见闻展览板</h2>
+   <p class="lead">晒一晒你眼里的海南吧。路边的椰子摊、婚礼上的笑脸，都拿来馋一馋没来成的同学。</p>
+   <p class="note">展板只供欣赏，不提供下载。喜欢哪一张，就找署名的朋友要原图吧。</p>
+  </div>
+  <div class="ib-actions">
+   <button id="ib-open" type="button" class="solid" aria-haspopup="dialog" disabled>
+    <svg viewBox="0 0 28 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h5l2-3h8l2 3h5q1 0 1 1v13q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="14" cy="13" r="5"/><path d="M21 9h2"/></g></svg>
+    <span>分享我的照片</span>
+   </button>
+   <button id="ib-refresh" type="button" class="link" disabled>刷新展板</button>
+  </div>
+  <div class="ib-postcard" id="ib-card" hidden>
+   <div class="ib-shore" aria-hidden="true">
+    <span>With love,<br>from Hainan</span>
+    <svg class="ib-mark" viewBox="0 0 156 110">
+     <defs><path id="ib-arc" d="M 105,55 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/></defs>
+     <g stroke="currentColor" stroke-width="1.35">
+      <circle cx="105" cy="55" r="47"/><circle cx="105" cy="55" r="32"/>
+      <path d="M2 46q14-9 28 0t28 0M2 55q14-9 28 0t28 0M2 64q14-9 28 0t28 0"/>
+     </g>
+     <text fill="currentColor"><textPath href="#ib-arc" textLength="231">SANYA　·　01 MAR 2027　·　C &amp; H　·　</textPath></text>
+     <use href="#sun" x="82" y="32" width="46" height="46"/>
+    </svg>
+   </div>
+   <p>等你寄来第一张岛上见闻。</p>
+  </div>
+  <div id="ib-gallery" hidden>
+   <div id="ib-meta" tabindex="-1"><span id="ib-count"></span><span>轻点照片，查看大图</span></div>
+   <div id="ib-grid"></div>
+   <div id="ib-pager" role="group" aria-label="展板翻页">
+    <button id="ib-before" type="button">上一页</button><span id="ib-page" aria-live="polite"></span><button id="ib-after" type="button">下一页</button>
+   </div>
+  </div>
+  <p class="notice" id="ib-status" role="status"></p>
+ </div>
+ <dialog id="ib-compose" aria-labelledby="ib-write">
+  <button class="close" aria-label="收起投稿" type="button">×</button>
+  <div class="eyebrow">FROM YOUR CAMERA</div>
+  <h3 id="ib-write">分享我的岛上见闻</h3>
+  <form id="ib-form" method="post">
+   <label>摄影师姓名 <small>必填，随照片展示</small><input id="ib-name" autocomplete="name" required maxlength="24" placeholder="怎么称呼你？"></label>
+   <label>照片说明 <small>选填，这组照片共用</small><input id="ib-caption" maxlength="60" placeholder="那天，海边发生了什么？"></label>
+   <input type="file" id="ib-files" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+   <button type="button" id="ib-add" aria-describedby="ib-types">＋　选择照片</button>
+   <p class="note" id="ib-types">一次最多 9 张，每张不超过 20 MB。支持 JPG、PNG、WebP、HEIC 和 HEIF。</p>
+   <div id="ib-chosen"></div>
+   <p class="note" id="ib-consent">请只上传你拍摄且已获出镜人同意的照片。新人审核通过后，受邀的朋友就能看到带水印的预览图。网页无法防止截图，请勿上传敏感照片。</p>
+   <p class="notice" role="status" id="ib-progress"></p>
+   <button class="solid" id="ib-submit" type="submit" disabled>提交审核</button>
+   <button class="link" id="ib-reset" type="button" hidden>另选一组</button>
+  </form>
+ </dialog>
+ <dialog id="ib-view" aria-label="岛上见闻照片预览">
+  <div class="ib-topline">
+   <span id="ib-position"></span>
+   <button class="close" aria-label="关闭照片预览" type="button">×</button>
+  </div>
+  <div id="ib-lightbox">
+   <img id="ib-large" draggable="false" alt="" hidden>
+   <p id="ib-loading" role="status"></p>
+   <button type="button" class="link" id="ib-reload" hidden>重新加载</button>
+  </div>
+  <div class="ib-byline">
+   <button id="ib-prev" type="button" aria-label="上一张照片">←</button>
+   <div aria-live="polite"><p id="ib-author"></p><p id="ib-story"></p></div>
+   <button id="ib-next" type="button" aria-label="下一张照片">→</button>
+  </div>
+ </dialog>
+</section>
+
 <section class="rsvp frame" id="rsvp">
  <div class="invitation">
    <div class="eyebrow">RÉPONSE　 /　CH0301</div><h2>你会来吗？</h2>
@@ -124,17 +220,32 @@
     <label class="row">从哪里出发？<input name="departure" placeholder="城市或机场即可，无需填写详细住址" maxlength="70" required></label>
     <fieldset class="row"><legend>婚后能请到年假，一起玩海南吗？</legend>
     <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
+    <fieldset id="portrait" class="row" hidden disabled>
+     <legend>愿意给我们一张你的照片吗？ <small>选填</small></legend>
+     <p>最好是全身照，婚礼当天会用到。至于做什么，先让我们保个密。</p>
+     <p class="note">只交给我们，不上展板。不传照片也能提交回执。</p>
+     <div class="portrait-controls">
+      <img id="portrait-preview" alt="你选的个人照" width="60" height="74" hidden>
+      <input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+      <button type="button" id="portrait-pick">＋　选择一张照片</button>
+      <button type="button" id="portrait-clear" class="link" hidden>移除</button>
+     </div>
+     <p class="note">JPG、PNG、WebP、HEIC 或 HEIF，限 20 MB。</p>
+     <p id="portrait-info" role="status"></p>
+    </fieldset>
+
     <fieldset id="vacation" hidden disabled>
      <fieldset class="row"><legend>大概能再留几天？</legend><div class="choices" id="days"></div></fieldset>
      <fieldset class="row"><legend>你最想玩什么？ <small id="pick-count">可选 1–3 项</small></legend><div class="choices" id="picks"><label><input type="checkbox" name="activities" value="退潮赶海"><span>退潮赶海</span></label></div>
       <input name="ideas" maxlength="100" aria-label="其他想玩的项目" placeholder="还有什么想试的？" hidden disabled required></fieldset>
     </fieldset>
    </fieldset>
-   <p class="note">回执仅供新人安排接待和行程，姓名及行程不会出现在留言板。可用同一浏览器查看或修改，请使用个人设备。</p>
+   <p class="note" id="portrait-warn" hidden>改为待定或不出席并提交后，将移除之前的个人照。</p>
+   <p class="note">回执仅供我们安排接待和行程，姓名及行程不会出现在留言板。可用同一浏览器查看或修改，请使用个人设备。</p>
    <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
    <button class="solid" type="submit" disabled>提交回执</button>
   </form>
-  <div class="receipt" hidden><svg aria-hidden="true"><use href="#sun"/></svg><h3>收到你的回信了。</h3><p></p><button class="link" id="revise">修改回执</button></div>
+  <div class="receipt" hidden><svg aria-hidden="true"><use href="#sun"/></svg><h3>收到你的回信了。</h3><p></p><p id="portrait-result" role="status"></p><button class="link" id="revise">修改回执</button></div>
   <button class="link" id="forget" type="button" hidden>清除此设备的修改凭证</button>
   <p class="notice" id="rsvp-status" role="status"></p>
  </div>
@@ -146,7 +257,7 @@
    <label>你的昵称 <small>选填</small><input name="nickname" autocomplete="off" maxlength="20" placeholder="不填就叫「匿名旅客」"></label>
    <label>想说的话<textarea required name="message" rows="4" maxlength="280" placeholder="送一句祝福，或讲一件只有我们知道的趣事。"></textarea></label>
    <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
-   <p class="note">昵称和留言会公开显示，与回执分开保存。请勿填写电话或行程。</p>
+   <p class="note">昵称和留言对受邀宾客可见，与回执分开保存。请勿填写电话或行程。</p>
    <button class="solid" type="submit" disabled>寄出留言</button>
    <p class="notice" id="post-status" role="status"></p>
   </form>
@@ -154,14 +265,14 @@
  </div></div>
 </section>
 </main>
-<footer><div class="end"><span>See you by the sea</span><p>陈子豪　&amp;　黄馨恬</p></div><div class="base"><span>CH0301　 /　 2027</span><button data-open="photos">摄影与署名</button><a href="#top">回到顶部</a></div></footer>
+<footer><div class="end"><span>See you by the sea</span><p>陈子豪　&amp;　黄馨恬</p></div><div class="base"><span>CH0301　 /　 2027</span><button data-open="photos">摄影与署名</button><button type="button" id="exit-island">退出海岛</button><a href="#top">回到顶部</a></div></footer>
 <dialog id="letter" aria-label="瓶中信"><button class="close" aria-label="收起瓶中信">×</button>
  <svg aria-hidden="true"><use href="#sun"/></svg>
- <p>于是我似乎看到多年以后，你站在一扇蓝色的大门前，下午三点的阳光，你仍有几颗青春痘，你笑着，我跑向你问你好不好，你点点头。</p>
+ <p>“于是我似乎看到多年以后，你站在一扇蓝色的大门前，下午三点的阳光，你仍有几颗青春痘，你笑着，我跑向你问你好不好，你点点头。</p>
  <p>三年五年以后，甚至更久更久以后，我们会变成什么样的大人呢？是体育老师，还是我妈？</p>
- <p>虽然我闭着眼睛，也看不见自己，但是我却可以看见你。</p>
+ <p>虽然我闭着眼睛，也看不见自己，但是我却可以看见你。”</p>
  <p>三月，海棠湾见。</p>
- <img src="assets/signed.webp" width="210" alt="陈子豪与黄馨恬">
+ <img loading="lazy" src="assets/signed.webp" width="210" alt="陈子豪与黄馨恬">
 </dialog>
 <dialog id="photos" aria-label="摄影与署名"><button class="close" aria-label="关闭署名">×</button><h3>岛上的光影</h3><p class="note">首页从富力海洋世界到瀚海银滩的六张照片，来自子豪和馨恬的旅行相册。其余实拍来源见下方，点击署名可查看原作。</p><div id="credits">
    <p><span>三亚</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-beach-with-a-boat-in-the-distance-7E1vj3kMSGI">krzhck</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
@@ -174,4 +285,5 @@
    <p><span>三亚 · 赶海</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-group-of-people-standing-on-top-of-a-rocky-beach-ovuTbm6PY80">krzhck</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>三亚 · Sanya Surfing Weekend</span><a target="_blank" rel="noreferrer" href="https://www.flickr.com/photos/guanmu/2343251358">Andrew Guan</a><a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-nc-nd/2.0/">CC BY-NC-ND 2.0</a></p>
   </div></dialog>
+</div>
 </body></html>

@@ -1,0 +1,38 @@
+Local HEIC/HEIF decoder and installation notes
+=============================================
+
+The guest page first tries its native image decoder. For unsupported HEIC and
+HEIF only, images.js loads a separate, same-origin classic worker using its own
+script URL. The worker imports ./vendor/libheif-1.23.7.js. Serve both JS files
+as JavaScript from the same origin, keeping the paths relative to images.js.
+The codec is embedded in that JS file. No external network requests are made.
+
+CSP additions to allow if policies are set:
+  Guest document     script-src 'self'    worker-src 'self'    img-src blob:
+  images.js worker   script-src 'self' 'wasm-unsafe-eval'
+The document may also require other sources for its own scripts and previews.
+A policy shared by both responses must allow the worker to compile WebAssembly.
+Broad 'unsafe-eval' is unnecessary. No blob: worker or remote CDN is used.
+
+The worker's replaceable codec is unmodified from npm libheif-js 1.23.7,
+libheif-wasm/libheif-bundle.js. To replace it, serve a compatible build under
+that filename in this folder, or edit the importScripts path in images.js.
+SHA-256 b69c1ec3b286129c1902ccbec9722d2690aa8e1744114c755238cc00393761aa
+
+libheif-js, Kiril Vatev and contributors, GNU LGPL v3
+  License included in libheif-js-LICENSE.txt.
+  Source and build scripts
+  https://github.com/catdad-experiments/libheif-js/tree/58e826020e6d52021d9351427a4c037cbc554212
+  Package
+  https://registry.npmjs.org/libheif-js/-/libheif-js-1.23.7.tgz
+
+libheif 1.23.7, Dirk Farin, struktur AG, Joachim Bauch, Brad Hards and
+contributors, GNU LGPL v3. Source and build scripts
+  https://github.com/strukturag/libheif/tree/v1.23.7
+
+libde265 1.0.15 HEVC decoder, struktur AG, Dirk Farin, openHEVC contributors
+and others, GNU LGPL v3 or later. Source and build scripts
+  https://github.com/strukturag/libde265/tree/v1.0.15
+
+The upstream libheif-LICENSE.txt file includes the GNU LGPL v3 and GNU GPL
+v3 license texts. These libraries are provided without warranty.
