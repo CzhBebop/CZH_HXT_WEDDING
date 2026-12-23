@@ -44,7 +44,11 @@ $('[data-open="photos"]').onclick=async()=>{
 };
 function notice(box,text='',error=false){box.textContent=text;box.classList.toggle('error',error)}
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')}
-async function callApi(path,fields={}){
+function gatewayCode(payload){
+ const k=payload?.error?.code||payload?.error?.Code||payload?.code||payload?.errCode||payload?.errcode||payload?.Error?.Code||payload?.Response?.Error?.Code||payload?.error
+ return (typeof k==='string'||typeof k==='number')&&/^[A-Za-z0-9_.-]{1,56}$/.test(String(k))?String(k):''
+}
+async function callApi(path,fields={},policy='origin'){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000)
  const error=(status,msg)=>Object.assign(new Error(msg),{status})
  try{
@@ -52,7 +56,7 @@ async function callApi(path,fields={}){
   try{
    res=await fetch('https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com/v1/functions/ch0301-live',{
     credentials:'omit',mode:'cors',method:'POST',cache:'no-store',redirect:'error',
-    signal:ctrl.signal,referrerPolicy:'no-referrer',keepalive:path==='/desk/logout',
+    signal:ctrl.signal,referrerPolicy:policy,keepalive:path==='/desk/logout',
     headers:{'Content-Type':'application/json',Authorization:'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjkyZWM4YmY4LWNhMDMtNGJjYS1iODE3LTM5MzdmYjYwNTA1MCJ9.eyJpc3MiOiJodHRwczovL3BsYW5uZWQtd2FsbGFieS1kNGY2Nnp1azZkMWU5MDhjLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsImV4cCI6NDEwMTY5MDIxNSwiaWF0IjoxNzk4MDA3MDE1LCJub25jZSI6IkdXVTFjWnVlUmptV3JDdUFYRkNlRXciLCJhdF9oYXNoIjoiR1dVMWNadWVSam1XckN1QVhGQ2VFdyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.JECzzPLD7gLCxqBZTU3h4qzhvR8PaB3d7xgwiZAMsE9IcIv84StIFpZKXUKb7P8_uRpxNYhn_BAoIZW_DWQQsbLD9wQqPvwcehLiopndMM6iEnUtihcXjhAALIjhWyf8gfPq68nh3QJ1saQjCEtMZIjq84PhJh7Qx1Rc_u3ZCi3SDgZ8kDW3pzN_nU87t7wNY5Cu-G008n2EShucVPbdMraHClTtmGDHuMLPrbSTk4RJE1MMp9O7X90rcKh3fAqFZuYqZZO8tjSH9Lr5BNRXVQAzvB4z_DUFWc0OtYXtQn3RXjHSN8DjA9jr7bcuuelG-NhwZPq-Q2AAB34lvqzBV2VSrb--N12JPhQM70wBPYgVVLnc5ZuKaG4vJIw9ZvUuY0LqDx0MDOYOHLrxaO5VQk7g6Poh590DkZR1105kJc4r9uiN19Qodb5JVN9o_CNC-vwtFzsrYtdmCLSBy2rWyuc_Dp5YDNO5X5BQvcdSyWiL4REGkiYnJHHzcazztau3LcmShpyYpbELFJhoiT78-p5h76pQm1T_xOam3gY_ECbm_pGIVSDkTxtqh4sVldE7JZg0FeluqzeO0rfPl_u9xoGsfMLTc8Cx1drNwPkvXeInqjZMNrinPckSq16GRRTeGZRHgtmGPqQEngrRekFe0V8K8GG6N_zwepFHpW4dwHs'},
     body:JSON.stringify({path,fields})
    })
@@ -60,7 +64,11 @@ async function callApi(path,fields={}){
   }catch{
    throw error(0,ctrl.signal.aborted?'连接超时，请稍后重试。':'暂时无法连接海岛，请检查网络后重试。')
   }
-  if(!res.ok)throw error(res.status,'连接异常，请稍后重试。')
+  if(!res.ok){
+   const code=gatewayCode(payload),tag='HTTP '+res.status+(code?' · '+code:'')
+   const e=error(res.status,'服务暂时无法处理请求，请稍后重试。（'+tag+'）')
+   e.diagnostic=tag;e.gateway=true;throw e
+  }
   let out=payload
   for(let n=0;n<4&&out?.ch0301!==1;n++){
    if(typeof out==='string'){try{out=JSON.parse(out)}catch{break}}
@@ -179,3 +187,25 @@ post.onsubmit=async e=>{
 };
 
 send.disabled=false;post.querySelector('button[type=submit]').disabled=false;
+
+if(new URLSearchParams(location.search).has('check')){
+ const area=el('div'),result=el('p'),test=el('button','重新检测')
+ test.type='button';test.className='link';result.setAttribute('role','status')
+ area.className='row';area.append(el('strong','海岛连接检测'),result,test)
+ $('#post').prepend(area)
+ test.onclick=async()=>{
+  if(test.disabled)return
+  test.disabled=true
+  const lines=[]
+  for(const [label,route,policy] of [['连接','/guest/health','origin'],['对照','/guest/health','no-referrer']]){
+   result.textContent=lines.concat([label+'检测中…']).join('　')
+   try{
+    const value=await callApi(route,{},policy)
+    if(route==='/guest/health'&&value.database!==true||route==='/guest/messages'&&!Array.isArray(value.posts))throw Error('返回内容异常')
+    lines.push(label+'正常')
+   }catch(e){lines.push(label+' '+(e.diagnostic||e.message))}
+  }
+  result.textContent=lines.join('　');test.disabled=false
+ }
+ test.onclick()
+}
