@@ -14,12 +14,12 @@
 <link rel="preload" href="assets/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
-<link rel="stylesheet" href="board.css?v=1">
+<link rel="stylesheet" href="board.css?v=cos-1">
 <link rel="stylesheet" href="arrival.css?v=1">
 <script src="island.js?v=live-3" defer></script>
 <script src="arrival.js?v=ops-1" defer></script>
 <script src="images.js?v=1" defer></script>
-<script src="board.js?v=ops-1" defer></script>
+<script src="board.js?v=cos-1" defer></script>
 <script src="album.js?v=1" defer></script>
 </head>
 <body>
@@ -135,7 +135,7 @@
    <div class="eyebrow">ISLAND DISPATCHES　 /　CH0301</div>
    <h2 id="board-title">岛上见闻展览板</h2>
    <p class="lead">晒一晒你眼里的海南吧。路边的椰子摊、婚礼上的笑脸，都拿来馋一馋没来成的同学。</p>
-   <p class="note">展板只供欣赏，不提供下载。喜欢哪一张，就找署名的朋友要原图吧。</p>
+   <p class="note">喜欢哪张就点开下载吧，照片上会留着摄影师的署名。</p>
   </div>
   <div class="ib-actions">
    <button id="ib-open" type="button" class="solid" aria-haspopup="dialog" disabled>
@@ -188,8 +188,13 @@
  <dialog id="ib-view" aria-label="岛上见闻照片预览">
   <div class="ib-topline">
    <span id="ib-position"></span>
+   <a id="ib-download" download hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    下载照片
+   </a>
    <button class="close" aria-label="关闭照片预览" type="button">×</button>
   </div>
+  <p id="ib-save-tip" role="status"></p>
   <div id="ib-lightbox">
    <img id="ib-large" draggable="false" alt="" hidden>
    <p id="ib-loading" role="status"></p>

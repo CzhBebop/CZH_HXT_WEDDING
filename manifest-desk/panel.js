@@ -6,14 +6,14 @@ const tabs = Array.from(root.querySelectorAll('[data-state]'));
 const titles = {pending:'待审核', published:'已公开', hidden:'已隐藏', private:'私密回执'};
 const help = {
   pending:'宾客上传的照片通过审核后才会出现在照片墙。请先点开照片，核对内容与公开意愿。',
-  published:'这些照片已在照片墙公开。隐藏后将从照片墙移除，之后可重新公开。',
+  published:'受邀的朋友可以查看和下载这些照片。隐藏后可随时恢复，已经下载的副本会保留。',
   hidden:'这些照片仅管理员可见。确认适合展示后，可重新公开到照片墙。',
   private:'回执照片仅管理员可见，无法发布到照片墙。点开照片可单独保存，请妥善保管。'
 };
 const empty = {pending:'暂无待审核照片', published:'暂时没有公开的照片', hidden:'暂无隐藏照片', private:'暂时没有宾客提交回执照片'};
 const available = {pending:['publish','hide','delete'], published:['hide','delete'], hidden:['publish','delete'], private:['delete']};
 let live=false, version=0, preview=0, state='pending', page=1, items=[], selected=new Set();
-let busy=false, pending=null, timer, index=-1;
+let busy=false, pending=null, timer, index=-1, external=false;
 const valid = n => live && n===version;
 const jpeg = value => 'data:image/jpeg;base64,'+value;
 const element = (tag,text='',cls='') => {
@@ -74,6 +74,7 @@ function lock(value){
 }
 function clear(){
   live=false;
+  external=false;
   ++version;
   clearTimeout(timer);
   dropList();
@@ -89,11 +90,12 @@ function clear(){
 function storage(counts){
   const box=by('storage');
   box.replaceChildren();
-  for(const [title,bytes,max] of [['照片墙',counts.boardBytes,300],['私密回执',counts.portraitBytes,200]]){
+  for(const [title,bytes,max] of [['照片墙',counts.boardBytes,external?5120:300],['私密回执',counts.portraitBytes,external?2048:200]]){
     if(!Number.isFinite(bytes)||bytes<0)continue;
     const used=bytes/1048576;
     const amount=used>0&&used<0.1?'<0.1':Number(used.toFixed(1));
-    box.append(element('small',title+'已用 '+amount+' / '+max+' MiB',used>=max*.9?'pd-full':''));
+    const display=external?amount+' MiB / '+(max/1024)+' GiB':amount+' / '+max+' MiB';
+    box.append(element('small',title+'已用 '+display,used>=max*.9?'pd-full':''));
   }
 }
 function updateTabs(){
@@ -121,7 +123,7 @@ function ask(action,single){
   const count=picked.length;
   const who=count===1?'「'+(picked[0].name||'宾客')+'」的照片':count+' 张照片';
   by('question').textContent='确认'+label(action)+(state==='private'?count+' 张私密回执照片':who)+'？';
-  by('warning').textContent=action==='publish'?'照片、署名和说明将展示给所有能访问照片墙的人。':
+  by('warning').textContent=action==='publish'?'受邀的朋友可以查看署名和说明，下载带署名的照片。':
     action==='hide'?'隐藏后，照片仅管理员可见。之后可以重新公开。':
     state==='private'?'将永久删除回执照片，无法恢复。请先确认已保存所需照片。':
     '将永久删除所选照片和说明，无法恢复。';
@@ -307,6 +309,6 @@ by('view').onkeydown=e=>{
 };
 root.oncontextmenu=e=>{if(e.target.tagName==='IMG')e.preventDefault()};
 window.addEventListener('desk:clear',clear);
-window.addEventListener('desk:ready',()=>{live=true;load(page)});
+window.addEventListener('desk:ready',event=>{external=!!event.detail?.external;live=true;load(page)});
 window.addEventListener('pagehide',clear);
 })();

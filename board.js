@@ -75,7 +75,7 @@
   try {
    const data = await window.weddingRequest('/guest/gallery',{page:n})
    if (ticket !== listing || !active) return
-   if (!Array.isArray(data.items)) throw Error()
+   if (!Array.isArray(data.items) || data.items.some(item => item.state !== 'published')) throw Error()
    items = data.items
    page = data.page || 1
    pages = data.pages || 1
@@ -99,11 +99,39 @@
  id('refresh').onclick = () => list(1)
  id('before').onclick = () => list(page-1,'turn')
  id('after').onclick = () => list(page+1,'turn')
- for (const surface of [grid,id('lightbox')]) surface.oncontextmenu = event => event.preventDefault()
-
- const large = id('large')
+ const large = id('large'), download = id('download')
+ // Save the exact signed JPEG already approved and displayed, never a path to storage.
+ const ios = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+ const inWeChat = /MicroMessenger/i.test(navigator.userAgent)
+ download.onclick = async event => {
+  if (!active || !viewer.hasAttribute('open') || download.hidden || large.hidden) {
+   event.preventDefault()
+   return
+  }
+  // iOS lets the guest save to Photos via the native share sheet.
+  if ((ios || inWeChat) && navigator.canShare && navigator.share) {
+   const ticket = looking
+   try {
+    const bytes = Uint8Array.from(atob(large.src.split(',')[1]), char => char.charCodeAt(0))
+    const file = new File([bytes],download.download,{type:'image/jpeg'})
+    if (navigator.canShare({files:[file]})) {
+     event.preventDefault()
+     await navigator.share({files:[file]})
+     return
+    }
+   } catch (error) {
+    if (ticket !== looking || error.name === 'AbortError') return
+   }
+  }
+  if (inWeChat || !('download' in HTMLAnchorElement.prototype)) event.preventDefault()
+  if (event.defaultPrevented) say('save-tip','长按下方照片，选择「保存图片」。')
+  else if (navigator.maxTouchPoints > 0) say('save-tip','也可以长按照片，选择「保存图片」。')
+ }
  function blankPhoto() {
   ++looking
+  download.hidden = true
+  download.removeAttribute('href')
+  say('save-tip')
   large.hidden = true
   large.removeAttribute('src')
   large.alt = ''
@@ -121,13 +149,16 @@
   say('loading','正在加载照片…')
   try {
    const result = await window.weddingRequest('/guest/photo',{id:item.id})
-   if (!result.photo) throw Error()
+   if (result.state !== 'published' || !result.photo) throw Error()
    if (ticket !== looking || !viewer.hasAttribute('open')) return
    large.src = jpeg(result.photo)
    if (large.decode) await large.decode()
    if (ticket !== looking || !viewer.hasAttribute('open')) return
    large.alt = result.caption || result.name + '拍摄的照片'
    large.hidden = false
+   download.download = 'CH0301-' + item.id.replace(/[^a-z0-9]/gi,'').slice(0,12) + '.jpg'
+   download.href = large.src
+   download.hidden = false
    id('author').textContent = '摄影 · ' + result.name
    id('story').textContent = result.caption || ''
    say('loading')

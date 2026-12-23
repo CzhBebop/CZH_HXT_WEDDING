@@ -41,9 +41,17 @@ function capacity(storage){
  box.hidden=true
  box.replaceChildren()
  if(!storage)return
- const {usedMB,photoMB,limitMB,paused}=storage
+ const {usedMB,photoMB,limitMB,paused,external,migrated,total,queued}=storage
  if(![usedMB,photoMB,limitMB].every(n=>Number.isFinite(n)&&n>=0)||!limitMB)return
- box.append(node('small','数据库已用 '+usedMB.toFixed(1)+' / '+limitMB+' MB，其中照片约 '+photoMB.toFixed(1)+' MB。'))
+ const usage='数据库已用 '+usedMB.toFixed(1)+' / '+limitMB+' MB'
+ if(external){
+  const progress=Number.isSafeInteger(migrated)&&Number.isSafeInteger(total)&&total>0
+   ? '　已迁至云存储 '+migrated+' / '+total+' 张' : ''
+  box.append(node('small',usage+'　照片文件共 '+photoMB.toFixed(1)+' MB'+progress))
+  if(Number.isSafeInteger(queued)&&queued>0)box.append(node('strong','　待清理 '+queued+' 项'))
+ }else{
+  box.append(node('small',usage+'，其中照片约 '+photoMB.toFixed(1)+' MB。'))
+ }
  if(paused)box.append(node('strong',' 已暂停接收新照片，回执仍可提交。'))
  else if(usedMB>=limitMB*.8)box.append(node('strong',' 容量接近上限，请及时检查存储用量。'))
  box.hidden=false
@@ -152,7 +160,7 @@ async function load(){
   el('unlock').hidden=true;
   el('dashboard').hidden=false;
   el('dashboard-content').hidden=false;
-  window.dispatchEvent(new Event('desk:ready'));
+  window.dispatchEvent(new CustomEvent('desk:ready',{detail:{external:data.storage?.external===true}}));
   el('status').textContent='更新于 '+when(Date.now());
   el('mod-status').textContent='';
   el('export').disabled=!forms.length;

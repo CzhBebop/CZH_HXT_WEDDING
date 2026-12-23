@@ -16,8 +16,8 @@
 #ib-meta{border-top:1px solid #bdccc5;padding:15px 0;margin-top:8px;font-size:14px;color:var(--dim)}
 #ib-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
 .ib-print{background:#fffef9;text-align:left;padding:clamp(6px,.85vw,14px);box-shadow:0 4px 14px #123f4411;transition:transform .25s}
-.ib-print img,#ib-large{pointer-events:none;-webkit-user-drag:none}
-.ib-print,#ib-lightbox{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ib-print img{pointer-events:none;-webkit-user-drag:none}
+.ib-print{user-select:none;-webkit-user-select:none}
 .ib-print img{width:100%;aspect-ratio:1/1;background:#e6eff0}
 .ib-print span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:15px/1.7 var(--song);padding:8px 3px 2px}
 #ib-pager{justify-content:center;gap:18px;margin:24px auto 0;font-size:15px}
@@ -41,10 +41,16 @@
 #ib-reset{display:block;margin:8px auto 0;min-height:42px}
 #ib-view{color:var(--paper);padding:0 0 12px;width:min(95vw,1000px);max-width:96vw;max-height:96vh;max-height:96dvh;background:#102f35}
 #ib-view::backdrop{background:#06222aea}
-.ib-topline{padding-left:18px;height:46px;font-size:14px}
+.ib-topline{padding-left:18px;height:50px;font-size:14px}
+#ib-download{display:inline-flex;align-items:center;gap:6px;position:relative;margin-left:auto;padding:0 14px;min-height:44px;letter-spacing:.06em;color:var(--lemon)}
+#ib-download:before{content:"";position:absolute;inset:5px 0;border:1px solid #ffef9f66;border-radius:24px}
+#ib-download:hover:before,#ib-download:focus-visible:before{background:#ffef9f14;border-color:currentColor}
+#ib-download svg{width:17px;height:17px}
+#ib-save-tip{font-size:14px;line-height:1.6;text-align:center;padding:0 12px 10px;color:var(--lemon)}
+#ib-save-tip:empty{display:none}
 #ib-view .close{position:static;width:48px}
 #ib-lightbox{height:62vh;height:62dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;touch-action:pan-y pinch-zoom;background:#0c252b;text-align:center}
-#ib-large{width:100%;height:100%;object-fit:contain}
+#ib-large{width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default}
 .ib-byline{text-align:center;gap:6px;padding:12px 5px 0;overflow-wrap:anywhere}
 .ib-byline button{flex-shrink:0;font:24px Arial}
 #ib-author{color:var(--lemon);font-size:14px}
