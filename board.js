@@ -33,19 +33,180 @@
  }
  let page = 1, pages = 1, items = [], total = 0, index = 0
  const grid = id('grid')
+ // A browser can change its own reaction without entering a name. Never reuse the RSVP key.
+ const symbols = ['❤️','😂','😍','😮','👏','🥹']
+ const labels = ['喜欢','笑哭','心动','惊喜','鼓掌','感动']
+ const visitor = (() => {
+  const storageKey = 'ch.island.reactions.v1'
+  const fresh = newKey()
+  for (const name of ['localStorage','sessionStorage']) {
+   try {
+    const storage = window[name], value = storage.getItem(storageKey)
+    if (/^[0-9a-f]{64}$/.test(value || '')) return value
+    storage.setItem(storageKey,fresh)
+    return fresh
+   } catch {}
+  }
+  return fresh
+ })()
+ let sort = 'latest', interactive = false, opened = null, lookingAt = null
+ const bar = el('div'), modes = [['latest','最新'],['hot','最热']]
+ bar.id = 'ib-sort'
+ bar.hidden = true
+ bar.setAttribute('role','group')
+ bar.setAttribute('aria-label','照片排序，最热按表情总数排列')
+ const tip = id('meta').lastElementChild
+ for (const [value,title] of modes) {
+  const b = el('button',title)
+  b.type = 'button'
+  b.dataset.sort = value
+  b.title = value === 'hot' ? '按收到的表情总数排序' : '按照片上传时间排序'
+  b.onclick = () => list(1,'turn',value)
+  bar.append(b)
+ }
+ id('meta').append(bar)
+ function validVotes(data) {
+  return Array.isArray(data.reactions) && data.reactions.length === symbols.length &&
+   data.reactions.every(n => Number.isSafeInteger(n) && n >= 0) &&
+   Number.isInteger(data.mine) && data.mine >= -1 && data.mine < symbols.length &&
+   data.heat === data.reactions.reduce((sum,n) => sum+n,0)
+ }
+ function collapse(focus = false) {
+  if (!opened) return
+  opened.panel.hidden = true
+  opened.toggle.setAttribute('aria-expanded','false')
+  if (focus) opened.toggle.focus({preventScroll:true})
+  opened = null
+ }
+ document.addEventListener('click',e => {
+  if (opened && !opened.panel.contains(e.target) && !opened.toggle.contains(e.target)) collapse()
+ })
+ document.addEventListener('keydown',e => { if (e.key === 'Escape') collapse(true) })
+ function picker(item, detail) {
+  const panel = el('div'), row = el('div'), note = el('p')
+  panel.className = 'ib-reactions'
+  row.setAttribute('role','group')
+  row.setAttribute('aria-label','给' + item.name + '的照片留个表情')
+  note.setAttribute('role','status')
+  symbols.forEach((icon,i) => {
+   const b = el('button')
+   b.type = 'button'
+   b.dataset.reaction = i
+   b.append(el('span',icon),el('small'))
+   b.onclick = () => react(item,i)
+   row.append(b)
+  })
+  panel.append(row,note)
+  function update() {
+   Array.from(row.children).forEach((b,i) => {
+    const pressed = item.mine === i
+    b.setAttribute('aria-pressed', String(pressed))
+    b.setAttribute('aria-label', labels[i] + '，' + item.reactions[i] + ' 个' + (pressed ? '，再次点击取消' : ''))
+    b.lastElementChild.textContent = item.reactions[i]
+    b.disabled = busy || item.sending
+   })
+   const prompt = item.mine === -1 ? '选一个表情回应这张照片' : '再点一次取消，也可以换一个'
+   note.textContent = item.sending ? '正在送出…' : item.problem || ((detail ? '热度 ' + item.heat + '　·　' : '') + prompt)
+   note.classList.toggle('error',!!item.problem)
+  }
+  return {panel,item,update}
+ }
+ const cards = new Map()
+ function addReactions(item,button,i) {
+  const card = el('article'), toggle = el('button'), heat = el('span'), popular = el('span'), action = el('span')
+  const menu = picker(item,false)
+  card.className = 'ib-card'
+  menu.panel.hidden = true
+  menu.panel.id = 'ib-reactions-' + i
+  toggle.type = 'button'
+  toggle.className = 'ib-respond'
+  toggle.setAttribute('aria-controls',menu.panel.id)
+  toggle.setAttribute('aria-expanded','false')
+  toggle.append(heat,popular,action)
+  menu.toggle = toggle
+  toggle.onclick = e => {
+   if (opened === menu) { collapse(); return }
+   collapse()
+   opened = menu
+   menu.panel.hidden = false
+   toggle.setAttribute('aria-expanded','true')
+   if (!e.detail) menu.panel.querySelector('button').focus({preventScroll:true})
+  }
+  card.append(button,toggle,menu.panel)
+  grid.append(card)
+  cards.set(item,() => {
+   heat.textContent = '热度 ' + item.heat
+   const top = symbols.map((_,n) => n).filter(n => item.reactions[n] && n !== item.mine)
+    .sort((a,b) => item.reactions[b]-item.reactions[a]).slice(0,2)
+   popular.textContent = top.map(n => symbols[n]).join('')
+   action.textContent = item.mine === -1 ? '＋ 表情' : symbols[item.mine] + ' ✓'
+   toggle.classList.toggle('ib-mine',item.mine !== -1)
+   toggle.setAttribute('aria-label',item.name + '的照片，热度 ' + item.heat + '，' +
+    (item.mine === -1 ? '留个表情' : '已选' + labels[item.mine] + '，更换或取消表情'))
+   toggle.disabled = busy
+   menu.update()
+  })
+ }
+ function voting() { return items.some(item => item.sending) }
+ async function react(item,i) {
+  if (!active || busy || !interactive || item.sending || !items.includes(item)) return
+  const reaction = item.mine === i ? -1 : i
+  item.sending = true
+  item.problem = ''
+  paging()
+  try {
+   const answer = await window.weddingRequest('/guest/react',{id:item.id,visitor,reaction})
+   if (!items.includes(item) || !active) return
+   if (!answer.ok || !validVotes(answer)) throw Error()
+   item.mine = answer.mine
+   item.heat = answer.heat
+   item.reactions = answer.reactions
+   // Keep the current order while the guest is browsing. Sort on the next list request.
+  } catch (error) {
+   if (!items.includes(item) || !active) return
+   if (error?.status === 404) {
+    removePhoto()
+    return
+   }
+   item.problem = errorText(error,'表情暂时没送到，请稍后再试。')
+  } finally {
+   item.sending = false
+   if (items.includes(item)) paging()
+  }
+ }
+ function removePhoto() {
+  // Do not keep a hidden or deleted photo visible if the refresh itself fails.
+  if (viewer.hasAttribute('open')) close(viewer)
+  blankPhoto()
+  items = []
+  render()
+  id('card').hidden = true
+  list(page)
+ }
  function paging() {
-  id('before').disabled = busy || page <= 1
-  id('after').disabled = busy || page >= pages
-  id('refresh').disabled = busy || !active
-  id('prev').disabled = busy || (index === 0 && page === 1)
-  id('next').disabled = busy || (index >= items.length - 1 && page >= pages)
+  const locked = busy || voting()
+  id('before').disabled = locked || page <= 1
+  id('after').disabled = locked || page >= pages
+  id('refresh').disabled = locked || !active
+  id('prev').disabled = busy || (index === 0 && (page === 1 || locked))
+  id('next').disabled = busy || (index >= items.length - 1 && (page >= pages || locked))
+  for (const button of bar.children) {
+   button.disabled = locked
+   button.setAttribute('aria-pressed',String(button.dataset.sort === sort))
+  }
+  for (const update of cards.values()) update()
+  lookingAt?.update()
  }
  function render() {
+  collapse()
+  cards.clear()
   grid.replaceChildren()
   frame.classList.toggle('ib-empty', !items.length)
   id('card').hidden = !!items.length
   id('gallery').hidden = !items.length
   id('count').textContent = '共 ' + total + ' 张'
+  bar.hidden = !interactive
+  tip.hidden = interactive
   id('page').textContent = page + ' / ' + pages
   id('pager').hidden = pages <= 1
   items.forEach((item, i) => {
@@ -59,24 +220,29 @@
    button.append(img, el('span','摄影 · ' + item.name))
    button.onclick = () => {
     if (busy || !active) return
+    collapse()
     show(viewer)
     viewPhoto(i)
    }
-   grid.append(button)
+   if (interactive) addReactions(item,button,i)
+   else grid.append(button)
   })
  }
- async function list(n, mode = '') {
-  if (!active || busy) return
+ async function list(n, mode = '', order = sort) {
+  if (!active || busy || voting()) return
+  collapse()
   stopObserving()
   const ticket = ++listing
   busy = true
   paging()
   say('status','正在取回岛上见闻…')
   try {
-   const data = await window.weddingRequest('/guest/gallery',{page:n})
+   const data = await window.weddingRequest('/guest/gallery',{page:n,sort:order,visitor})
    if (ticket !== listing || !active) return
    if (!Array.isArray(data.items) || data.items.some(item => item.state !== 'published')) throw Error()
    items = data.items
+   interactive = data.reactionsEnabled === true && items.every(validVotes)
+   sort = interactive ? order : 'latest'
    page = data.page || 1
    pages = data.pages || 1
    total = data.total
@@ -129,6 +295,8 @@
  }
  function blankPhoto() {
   ++looking
+  lookingAt?.panel.remove()
+  lookingAt = null
   download.hidden = true
   download.removeAttribute('href')
   say('save-tip')
@@ -161,15 +329,17 @@
    download.hidden = false
    id('author').textContent = '摄影 · ' + result.name
    id('story').textContent = result.caption || ''
+   if (interactive) {
+    lookingAt = picker(item,true)
+    lookingAt.update()
+    viewer.append(lookingAt.panel)
+   }
    say('loading')
   } catch (error) {
    if (ticket !== looking) return
    say('loading',errorText(error,'暂时无法查看这张照片。'))
    id('reload').hidden = false
-   if (error?.status === 404) {
-    id('reload').hidden = true
-    list(page)
-   }
+   if (error?.status === 404) removePhoto()
   }
  }
  function move(step) {
@@ -281,7 +451,7 @@
     if (ticket !== session) return
     entry.img.src = jpeg(thumb); entry.img.hidden=false
     entry.status.textContent = '上传中…'
-    const result = await window.weddingRequest('/guest/upload',{name:author,caption:story,photo,thumb,key:entry.key})
+    const result = await window.weddingRequest('/guest/upload',{name:author,caption:story,photo,thumb,key:entry.key,onProgress:(n,count)=>{ entry.status.textContent = n===count?'保存中…':Math.round(n*100/count)+'%' }})
     if (ticket !== session) return
     if (!result.ok) throw Error()
     entry.ok = true
@@ -326,6 +496,8 @@
   name.setCustomValidity('')
   reset()
   items = []
+  sort = 'latest'
+  interactive = false
   page = pages = 1
   total = index = 0
   render()

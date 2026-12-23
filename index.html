@@ -14,13 +14,14 @@
 <link rel="preload" href="assets/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
-<link rel="stylesheet" href="board.css?v=cos-1">
+<link rel="stylesheet" href="board.css?v=reef-1">
 <link rel="stylesheet" href="arrival.css?v=party-1">
 <link rel="stylesheet" href="music.css?v=party-1">
 <script src="island.js?v=live-3" defer></script>
-<script src="arrival.js?v=party-1" defer></script>
-<script src="images.js?v=1" defer></script>
-<script src="board.js?v=cos-1" defer></script>
+<script src="transfers.js?v=reef-1" defer></script>
+<script src="arrival.js?v=reef-1" defer></script>
+<script src="images.js?v=reef-1" defer></script>
+<script src="board.js?v=reef-1" defer></script>
 <script src="album.js?v=1" defer></script>
 <script src="music.js?v=party-1" defer></script>
 </head>
@@ -179,7 +180,7 @@
    <label>照片说明 <small>选填，这组照片共用</small><input id="ib-caption" maxlength="60" placeholder="那天，海边发生了什么？"></label>
    <input type="file" id="ib-files" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
    <button type="button" id="ib-add" aria-describedby="ib-types">＋　选择照片</button>
-   <p class="note" id="ib-types">一次最多 9 张，每张不超过 20 MB。支持 JPG、PNG、WebP、HEIC 和 HEIF。</p>
+   <p class="note" id="ib-types">一次最多 9 张，原图每张可选 20 MB 以内。上传时尽量保留清晰度，每张最多 10 MB。支持 JPG、PNG、WebP、HEIC 和 HEIF。</p>
    <div id="ib-chosen"></div>
    <p class="note" id="ib-consent">上传照片后我们会审核后公开，以防有人丑照被曝光😝😝</p>
    <p class="notice" role="status" id="ib-progress"></p>
@@ -248,7 +249,7 @@
       </div>
      </template>
      <p class="note" id="portrait-hint"></p>
-     <p class="note">JPG、PNG、WebP、HEIC、HEIF · 每张 ≤&nbsp;20&nbsp;MB</p>
+     <p class="note">JPG、PNG、WebP、HEIC、HEIF。原图每张可选 20 MB 以内，上传后每张最多 10 MB。</p>
     </fieldset>
 
     <fieldset id="vacation" hidden disabled>

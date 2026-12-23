@@ -7,7 +7,7 @@
   '/guest/recall','/desk/data','/desk/gallery','/desk/photo'])
  const transient=e=>(e.status===0&&e.unavailable)||(e.status>=500&&e.status<=599)
  const appBusy=e=>!e.gateway&&e.status===503
- async function transport(path,fields={},policy='origin'){
+ async function rawTransport(path,fields={},policy='origin'){
   const probe=path==='/guest/health'
   const read=reads.has(path)||(path==='/guest/messages'&&fields.key===undefined)
   // On a cold login, choose the reachable host with an anonymous read first.
@@ -42,6 +42,7 @@
    }
   }
  }
+ const transport=window.mediaTransport?window.mediaTransport(rawTransport):rawTransport
  window.callApi=transport
  if(window!==window.top && new URLSearchParams(location.search).get('channel')==='desk'){
   window.deskTransport=transport
@@ -170,7 +171,7 @@
      p.preview.src='data:image/jpeg;base64,'+picture.thumb
      p.preview.hidden=false
      say(p.info,p.saved?'更新回执后换成这张。':'选好了，随回执一起提交。')
-     return picture
+     return window.islandHD&&window.packPortrait?window.packPortrait(picture):picture
     }catch(e){
      if(p.job===job)say(p.info,e.message+' 仍可直接提交回执。',true)
      return null
@@ -260,7 +261,7 @@
     const response=await guest('/guest/portrait',{key:fields.key,personId:p.id,personName:p.name,photo:picture.photo,thumb:picture.thumb})
     if(!response.ok)throw Error()
     sent.push(caption(p))
-   }catch{failed.push(caption(p))}
+   }catch{failed.push(caption(p))}finally{p.job=null}
   }
   const lines=[]
   if(failed.length)lines.push('回执已保存。')

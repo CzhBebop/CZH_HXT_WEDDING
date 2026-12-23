@@ -4,14 +4,23 @@
   'use strict';
 
   const KiB = 1024;
+  // The bucket limits an object to decimal MB, independent of base64 overhead.
+  const maxPhotoBytes = 10_000_000;
+  const maxEdge = 8192;
+  // Keep normal 4032×3024 phone pictures intact without hitting WebKit's
+  // canvas area ceiling or keeping multiple 48 MP buffers on a phone.
+  const ua = navigator.userAgent;
+  const compact = /Android|Mobile|iPhone|iPad|iPod/.test(ua) ||
+    (/AppleWebKit/.test(ua) && !/Chrome|Chromium/.test(ua)) || navigator.deviceMemory <= 4;
+  const maxPixels = compact ? 16e6 : 52e6;
   const badFile = '无法读取这张照片，请换一张，或先存为 JPG 或 PNG。';
   const badHeic = '暂时无法打开这张 HEIC 照片，请在相册中转为 JPG 后重试。';
   const tooLarge = '这张照片的分辨率太高，请缩小后再试。';
   const failed = '照片处理失败，请换一张较小的照片重试。';
 
   function dimensions(width, height, edge) {
-    const scale = Math.min(1, edge / Math.max(width, height));
-    return [Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale))];
+    const scale = Math.min(1, edge / Math.max(width, height), Math.sqrt(maxPixels / (width * height)));
+    return [Math.max(1, Math.floor(width * scale)), Math.max(1, Math.floor(height * scale))];
   }
 
   // Keep the optional decoder's memory and CPU work out of the guest page.
@@ -171,15 +180,57 @@
     ctx.fillText(label, width - margin, height - margin, width * 0.58);
   }
 
+  async function encode(sheet, quality) {
+    const blob = await new Promise(resolve => sheet.toBlob(resolve, 'image/jpeg', quality));
+    if (!blob || !blob.size || blob.type !== 'image/jpeg') throw new Error(failed);
+    return blob;
+  }
+
+  async function base64(blob) {
+    return (await read(blob, 'readAsDataURL')).split(',')[1];
+  }
+
+  // Try full detail first. Only lower quality when the actual file is over
+  // budget, and only reduce dimensions if even q=.85 is too large. Every
+  // attempt starts from the rendered pixels, never a previously encoded JPEG.
+  async function highResolution(sheet) {
+    let current = sheet;
+    try {
+      for (;;) {
+        let blob = await encode(current, .97);
+        if (blob.size <= maxPhotoBytes) return base64(blob);
+        blob = await encode(current, .85);
+        if (blob.size <= maxPhotoBytes) {
+          let lo = 85, hi = 97;
+          while (hi - lo > 1) {
+            const mid = Math.floor((lo + hi) / 2);
+            const candidate = await encode(current, mid / 100);
+            if (candidate.size <= maxPhotoBytes) {
+              lo = mid;
+              blob = candidate;
+            } else hi = mid;
+          }
+          return base64(blob);
+        }
+        const ratio = .98 * Math.sqrt(maxPhotoBytes / blob.size);
+        const edge = Math.floor(Math.max(current.width, current.height) * ratio);
+        if (edge < 48) throw new Error(failed);
+        if (current !== sheet) current.width = 0;
+        current = resize(sheet, edge);
+      }
+    } finally {
+      if (current !== sheet) current.width = 0;
+    }
+  }
+
   async function jpeg(sheet, limit, quality) {
     let current = sheet;
     try {
       // Favor resolution, but keep enough quality even for highly detailed scenes.
       for (;;) {
         for (const q of [quality, quality - 0.08, quality - 0.17, quality - 0.26]) {
-          const blob = await new Promise(resolve => current.toBlob(resolve, 'image/jpeg', q));
-          if (!blob || blob.type !== 'image/jpeg') throw new Error(failed);
-          if (blob.size <= limit) return (await read(blob, 'readAsDataURL')).split(',')[1];
+          const blob = await encode(current, q);
+          if (blob.size <= limit) return base64(blob);
         }
         const edge = Math.floor(Math.max(current.width, current.height) * 0.8);
         if (edge < 48) throw new Error(failed);
@@ -194,7 +245,8 @@
   window.prepareIslandPhoto = async function prepareIslandPhoto(file, mode, name = '') {
     if (mode !== 'board' && mode !== 'portrait') throw new Error('请选择照片用途。');
     const board = mode === 'board';
-    const edge = board ? 1280 : 2048;
+    const hd = window.islandHD === true;
+    const edge = hd ? maxEdge : board ? 1280 : 2048;
     let source, display, thumbnail;
     try {
       source = await decode(file, edge);
@@ -204,8 +256,10 @@
       source = null;
       if (board) sign(display, name);
       thumbnail = resize(display, 384);
-      const photo = await jpeg(display, (board ? 400 : 680) * KiB, board ? 0.88 : 0.92);
       const thumb = await jpeg(thumbnail, 38 * KiB, 0.81);
+      thumbnail.width = 0;
+      const photo = hd ? await highResolution(display)
+        : await jpeg(display, (board ? 400 : 680) * KiB, board ? 0.88 : 0.92);
       return {photo, thumb};
     } catch (error) {
       if (error && /[\u4e00-\u9fff]/.test(error.message)) throw error;
