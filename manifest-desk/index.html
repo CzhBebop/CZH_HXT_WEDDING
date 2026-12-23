@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com; script-src 'sha256-0neofmwZGsw9RJ873B31VmLI3HCSdB5dFTaffHFIPYw='; style-src 'sha256-XAcEzltB9MRSN226hU34VIWUuGktLBCrX1ulqxSAblU='; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta name="theme-color" content="#12484c">
+<title>婚礼回执管理 · 海棠湾</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#143d47;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1320px;padding:clamp(16px,4vw,55px);margin:auto}header,.row,.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font:normal clamp(26px,4vw,38px)/1.5 "Songti SC",serif}h2{font-size:20px;font-weight:600}small,footer{color:#486676;font-size:14px}
+header small{letter-spacing:.15em}button,select,input{font:inherit;border:1px solid #bccecf;background:white;color:#113e49;border-radius:6px;padding:9px 15px;max-width:100%}button{cursor:pointer}button:hover{border-color:#113e49}button.main{background:#143d47;color:white;border-color:transparent}
+.my{display:flex;flex-wrap:wrap;gap:10px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;margin-top:20px}
+.stats>div,section{background:white;padding:20px;border:1px solid #e0eaec;border-radius:12px;min-width:0}.stats strong{display:block;font:38px/1.3 Georgia}
+.trends{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{margin-top:18px}#status{margin-top:16px;color:#476775}
+.scroller{overflow:auto;max-height:62vh;margin-top:18px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:15px}
+th{position:sticky;top:0;background:#e9f3f5;font-weight:600}th,td{padding:14px;border-bottom:1px solid #e4ebed}td{vertical-align:top}
+td:nth-child(2),td:nth-child(7),td:nth-child(8){white-space:normal;min-width:120px;overflow-wrap:anywhere}
+.chart{margin-top:14px}.chart div{display:flex;gap:14px;justify-content:space-between;overflow-wrap:anywhere}.chart i{display:block;height:7px;background:#7eb7c8;margin:4px 0 14px;border-radius:5px}.chart strong{font-weight:500;white-space:nowrap}
+#posts .row{padding:14px 0;border-top:1px solid #e4ebed;margin-top:12px}#posts .row div{flex:1;min-width:170px;overflow-wrap:anywhere}#posts .row button{font-size:14px}.empty{padding:24px 0;color:#536c79;text-align:center}.muted{background:#f7f7f7;color:#627583}footer{margin-top:24px}a{color:inherit}#count{display:block;margin-top:12px}
+@media(max-width:710px){.trends{display:block}section{padding:15px}.stats>div{padding:14px}.my{gap:8px}.head input{width:100%}select,button,input{padding:8px 12px}}
+
+[hidden]{display:none!important}
+body{background:#f4f7f5;color:#143e43}
+main{padding:clamp(16px,4vw,50px)}
+section,.stats>div{border-color:#d8e4e1}
+header small,#unlock small{letter-spacing:.13em;font:600 12px/1.8 Arial,sans-serif;color:#436866}
+h1{margin-top:5px}h2{font-weight:500}
+button:disabled{cursor:default;opacity:.55}
+button.main{background:#134c50}
+button.main:not(:disabled):hover{background:#226266}
+:focus-visible{outline:3px solid #4e8a92;outline-offset:3px}
+#unlock{max-width:420px;margin:clamp(18px,9vh,110px) auto 0;padding:clamp(24px,5vw,42px);border-top:4px solid #236268;box-shadow:0 14px 44px #1539390b}
+#unlock h1{font-size:clamp(25px,5vw,32px)}
+#unlock label{display:block;margin:20px 0 6px}
+#unlock input,#unlock button{display:block;width:100%;padding:12px;border-radius:7px}
+#unlock button{margin-top:25px}
+#problem,#status.error,#mod-status{color:#96371f}
+#problem,#hint,#mod-status{font-size:14px;margin-top:15px;overflow-wrap:anywhere}
+#problem:empty,#mod-status:empty{display:none}
+#hint{color:#546c71}
+#trip{display:block;margin-top:12px}
+#posts .row{gap:8px}
+#posts .row div,.trends>section{min-width:0}
+#posts .row small{font-size:13px}
+#posts p{white-space:pre-wrap}
+#status{font-size:14px}
+#logout{margin-inline-start:auto}
+.stats>div{display:grid;gap:5px}
+.stats strong{font-variant-numeric:tabular-nums}
+@media(max-width:710px){
+ main{padding:14px}
+ header .my{width:100%;gap:6px}
+ .my button{padding:10px 12px;font-size:14px;min-height:44px}
+ .head .my,.head input,.head select{width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stats strong{font-size:30px}
+ .stats small{font-size:13px}
+ #posts .row{align-items:start}
+ #posts .row small{display:block}
+ #posts .row button{font-size:13px;white-space:nowrap}
+ .scroller{max-height:58vh;overscroll-behavior-x:contain}
+ th,td{padding:11px;font-size:14px}
+ th:first-child,td:first-child{position:sticky;left:0;min-width:80px;max-width:112px;white-space:normal;overflow-wrap:anywhere}
+ td:first-child{background:white}
+ th{z-index:1}th:first-child{z-index:2}
+}
+</style></head>
+<body><main>
+<section id="unlock">
+ <small>CH0301　 /　 HAITANG BAY</small>
+ <h1>婚礼回执管理</h1>
+ <form id="sign" method="post" autocomplete="on">
+  <label for="username">管理员账号</label>
+  <input id="username" name="username" autocomplete="username" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+  <label for="password">密码</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" spellcheck="false" required>
+  <button id="enter" type="submit" class="main" disabled>登录</button>
+ </form>
+ <p id="problem" role="alert"></p>
+ <p id="hint">刷新或离开此页后，请重新登录。</p>
+ <noscript>请开启浏览器的 JavaScript 后再登录。</noscript>
+</section>
+<div id="dashboard" hidden>
+<header><div><small>CH0301　/　HAITANG BAY</small><h1>婚礼回执与同行计划</h1></div>
+<div class="my"><button id="reload">刷新</button><button id="export" class="main">导出全部回执 CSV</button><button id="logout" type="button">退出</button></div></header>
+<p id="status" role="status">正在读取…</p>
+<div id="stats" class="stats"></div>
+<div class="trends">
+<section><h2>婚后想怎么玩</h2><small>按每份回执计票，可多选。下图只统计确定和待定的同行组。</small>
+<select aria-label="同行意愿" id="trip"><option value="">全部有意同行</option><option value="yes">能请假同行</option><option value="maybe">请假待定</option></select>
+<div class="chart" id="picks"></div></section>
+<section><h2>出发地</h2><small>按确定出席的宾客人数统计，包括同伴。相同城市与机场名称分别汇总。</small><div class="chart" id="places"></div></section></div>
+<section><div class="head"><h2>宾客名单</h2><div class="my"><input id="find" autocomplete="off" placeholder="姓名、同伴、地点或项目" aria-label="搜索回执"><select id="att" aria-label="出席情况"><option value="">全部出席状态</option><option value="yes">确定参加</option><option value="maybe">待定</option><option value="no">无法参加</option></select></div></div>
+<small id="count"></small><div class="scroller"><table><thead><tr id="labels"></tr></thead><tbody id="records"></tbody></table></div></section>
+<section><h2>留言管理</h2><small>隐藏后将从公开留言板移除，可以随时恢复。</small><p id="mod-status" role="alert"></p><div id="posts"></div></section>
+<footer>每份回执代表一组宾客，人数包含填写人和同伴。同一设备修改会更新原回执，换设备再次提交可能重复，请留意同名记录。导出的表格含个人信息，请妥善保管。时间均为北京时间。</footer>
+</div></main>
+<script>
+'use strict';
+(() => {
+const callApi = (() => {
+async function callApi(path,fields={}){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000)
+ const error=(status,msg)=>Object.assign(new Error(msg),{status})
+ try{
+  let res,payload
+  try{
+   res=await fetch('https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com/v1/functions/ch0301-live',{
+    credentials:'omit',mode:'cors',method:'POST',cache:'no-store',redirect:'error',
+    signal:ctrl.signal,referrerPolicy:'no-referrer',keepalive:path==='/desk/logout',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjkyZWM4YmY4LWNhMDMtNGJjYS1iODE3LTM5MzdmYjYwNTA1MCJ9.eyJpc3MiOiJodHRwczovL3BsYW5uZWQtd2FsbGFieS1kNGY2Nnp1azZkMWU5MDhjLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsImV4cCI6NDEwMTY5MDIxNSwiaWF0IjoxNzk4MDA3MDE1LCJub25jZSI6IkdXVTFjWnVlUmptV3JDdUFYRkNlRXciLCJhdF9oYXNoIjoiR1dVMWNadWVSam1XckN1QVhGQ2VFdyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.JECzzPLD7gLCxqBZTU3h4qzhvR8PaB3d7xgwiZAMsE9IcIv84StIFpZKXUKb7P8_uRpxNYhn_BAoIZW_DWQQsbLD9wQqPvwcehLiopndMM6iEnUtihcXjhAALIjhWyf8gfPq68nh3QJ1saQjCEtMZIjq84PhJh7Qx1Rc_u3ZCi3SDgZ8kDW3pzN_nU87t7wNY5Cu-G008n2EShucVPbdMraHClTtmGDHuMLPrbSTk4RJE1MMp9O7X90rcKh3fAqFZuYqZZO8tjSH9Lr5BNRXVQAzvB4z_DUFWc0OtYXtQn3RXjHSN8DjA9jr7bcuuelG-NhwZPq-Q2AAB34lvqzBV2VSrb--N12JPhQM70wBPYgVVLnc5ZuKaG4vJIw9ZvUuY0LqDx0MDOYOHLrxaO5VQk7g6Poh590DkZR1105kJc4r9uiN19Qodb5JVN9o_CNC-vwtFzsrYtdmCLSBy2rWyuc_Dp5YDNO5X5BQvcdSyWiL4REGkiYnJHHzcazztau3LcmShpyYpbELFJhoiT78-p5h76pQm1T_xOam3gY_ECbm_pGIVSDkTxtqh4sVldE7JZg0FeluqzeO0rfPl_u9xoGsfMLTc8Cx1drNwPkvXeInqjZMNrinPckSq16GRRTeGZRHgtmGPqQEngrRekFe0V8K8GG6N_zwepFHpW4dwHs'},
+    body:JSON.stringify({path,fields})
+   })
+   payload=await res.json()
+  }catch{
+   throw error(0,ctrl.signal.aborted?'连接超时，请稍后重试。':'暂时无法连接海岛，请检查网络后重试。')
+  }
+  if(!res.ok)throw error(res.status,'连接异常，请稍后重试。')
+  let out=payload
+  for(let n=0;n<4&&out?.ch0301!==1;n++){
+   if(typeof out==='string'){try{out=JSON.parse(out)}catch{break}}
+   else out=out?.result??out?.data??out?.body??out?.Result??out?.Response
+  }
+  if(out?.ch0301!==1||!Number.isInteger(out.status)||!out.data||typeof out.data!=='object')throw error(502,'未收到服务确认，请稍后重试。')
+  if(out.status!==200)throw error(out.status,typeof out.data.error==='string'?out.data.error:'暂时无法完成请求，请稍后重试。')
+  return out.data
+ }finally{clearTimeout(timer)}
+}
+
+return callApi;
+})();
+let token='',expires=0,session=0,loadVersion=0,expiryTimer;
+const blobs=new Set();
+
+const el=id=>document.getElementById(id),node=(tag,str,cls)=>{let n=document.createElement(tag);n.textContent=str||'';if(cls)n.className=cls;return n}
+const when=n=>new Date(/^\d+$/.test(String(n))?Number(n):n).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
+const heads=['姓名','同伴','出席','出发地','婚后同行','可玩天数','想玩项目','其他项目','更新时间']
+const text=r=>[r.name,r.companions.join('、'),{yes:'确定',no:'无法参加',maybe:'待定'}[r.attendance],r.departure,{yes:'能请假',maybe:'协调中',no:'不同行',na:'—'}[r.leave],r.days,r.activities.join('、'),r.ideas,when(r.updated)]
+heads.forEach(k=>el('labels').append(node('th',k)))
+let forms=[],posts=[]
+const people=list=>list.reduce((n,r)=>n+1+r.companions.length,0)
+function stats(){
+ let list=el('stats');list.replaceChildren()
+ for(const [label,n] of [['回执 / 份',forms.length],['确定出席 / 人',people(forms.filter(r=>r.attendance==='yes'))],['出席待定 / 人',people(forms.filter(r=>r.attendance==='maybe'))],['无法出席 / 份',forms.filter(r=>r.attendance==='no').length],['可请假同行 / 组',forms.filter(r=>r.leave==='yes').length],['请假待定 / 组',forms.filter(r=>r.leave==='maybe').length]]){
+  let box=node('div');box.append(node('small',label),node('strong',String(n)));list.append(box)
+ }
+}
+function chart(id,items,unit){
+ let total=new Map(),box=el(id);box.replaceChildren()
+ for(const [place,n]of items)total.set(place,(total.get(place)||0)+n)
+ let list=[...total].sort((a,b)=>b[1]-a[1])
+ if(!list.length)box.append(node('p','暂无数据','empty'))
+ for(const [label,n] of list){let line=node('div'),bar=node('i');bar.style.width=(100*n/list[0][1])+'%';line.append(node('span',label),node('strong',n+' '+unit));box.append(line,bar)}
+}
+function charts(){
+ const v=el('trip').value
+ chart('picks',forms.filter(r=>v?r.leave===v:['yes','maybe'].includes(r.leave)).flatMap(r=>r.activities.map(a=>[a,1])),'票')
+ chart('places',forms.filter(r=>r.attendance==='yes').map(r=>[r.departure,1+r.companions.length]),'人')
+}
+function rows(){
+ let root=el('records'),term=el('find').value.trim().toLowerCase(),att=el('att').value;root.replaceChildren()
+ let found=forms.filter(r=>(!att||att===r.attendance)&&text(r).join(' ').toLowerCase().includes(term))
+ el('count').textContent='显示 '+found.length+' 份回执，其中确定到场 '+people(found.filter(r=>r.attendance==='yes'))+' 人'
+ found.forEach(r=>{let tr=node('tr');text(r).forEach(v=>tr.append(node('td',v||'—')));root.append(tr)})
+}
+function board(){
+ const root=el('posts');root.replaceChildren()
+ if(!posts.length)root.append(node('p','还没有留言','empty'))
+ posts.forEach(p=>{let line=node('div','','row'+(p.hidden?' muted':'')),left=node('div'),btn=node('button',p.hidden?'恢复公开':'隐藏留言')
+ left.append(node('strong',p.nickname),node('small','　'+when(p.sent)),node('p',p.message));line.append(left,btn);root.append(line)
+ btn.onclick=async()=>{
+  if(!active()||btn.disabled)return;
+  const current=session;
+  btn.disabled=true;
+  el('mod-status').textContent='';
+  try{
+   await callApi('/desk/moderate',{token,id:p.id,hidden:!p.hidden});
+   if(active(current))await load();
+  }catch(err){
+   if(!active(current)||unauthorized(err))return;
+   btn.disabled=false;
+   el('mod-status').textContent='未能确认留言状态，请刷新后再试。';
+  }
+ }
+ })
+}
+function clearSession(reason=''){
+ ++session;
+ ++loadVersion;
+ clearTimeout(expiryTimer);
+ const oldToken=token;
+ token='';expires=0;forms=[];posts=[];
+ for(const url of blobs)URL.revokeObjectURL(url);
+ blobs.clear();
+ el('dashboard').hidden=true;
+ for(const id of ['stats','places','picks','posts','records','status','count','mod-status'])el(id).replaceChildren();
+ for(const id of ['find','trip','att','username','password'])el(id).value='';
+ el('export').disabled=true;
+ el('reload').disabled=false;
+ el('unlock').hidden=false;
+ el('problem').textContent=reason;
+ el('enter').disabled=false;
+ el('enter').textContent='登录';
+ return oldToken;
+}
+function revoke(oldToken){
+ if(oldToken)callApi('/desk/logout',{token:oldToken}).catch(()=>{});
+}
+function leave(){revoke(clearSession())}
+function expired(){clearSession('登录已过期，请重新登录。')}
+function active(current=session){
+ if(current!==session||!token)return false;
+ if(Date.now()>=expires){expired();return false}
+ return true;
+}
+function scheduleExpiration(){
+ clearTimeout(expiryTimer);
+ if(!active())return;
+ expiryTimer=setTimeout(scheduleExpiration,Math.min(2147483600,Math.max(1,expires-Date.now())));
+}
+function unauthorized(err){
+ if(err&&(err.status===401||err.status===403)){
+  clearSession('登录已失效，请重新登录。');
+  return true;
+ }
+ return false;
+}
+async function load(){
+ if(!active())return;
+ const current=session,version=++loadVersion;
+ el('reload').disabled=el('export').disabled=true;
+ el('status').classList.remove('error');
+ el('status').textContent='正在读取回执…';
+ try{
+  const data=await callApi('/desk/data',{token});
+  if(!active(current)||version!==loadVersion)return;
+  if(!Array.isArray(data.forms)||!Array.isArray(data.posts))throw Error();
+  forms=data.forms;posts=data.posts;
+  stats();charts();rows();board();
+  el('unlock').hidden=true;
+  el('dashboard').hidden=false;
+  el('status').textContent='更新于 '+when(Date.now());
+  el('mod-status').textContent='';
+  el('export').disabled=!forms.length;
+ }catch(err){
+  if(!active(current)||version!==loadVersion||unauthorized(err))return;
+  if(el('dashboard').hidden){
+   revoke(clearSession('暂时无法读取回执，请检查网络后重新登录。'));
+  }else{
+   el('status').classList.add('error');
+   el('status').textContent='更新失败，当前为上次读取的结果，请稍后刷新。';
+  }
+ }finally{
+  if(current===session&&version===loadVersion)el('reload').disabled=false;
+ }
+}
+el('sign').onsubmit=async event=>{
+ event.preventDefault();
+ if(el('enter').disabled||token)return;
+ const username=el('username').value.trim();
+ if(!username||!el('password').value){
+  el('problem').textContent='请输入账号与密码。';return;
+ }
+ const current=++session;
+ el('enter').disabled=true;el('enter').textContent='正在登录…';el('problem').textContent='';
+ try{
+  const request=callApi('/desk/login',{username,password:el('password').value});
+  el('password').value='';
+  const login=await request;
+  if(current!==session){revoke(login&&login.token);return}
+  if(!login||typeof login.token!=='string'||!login.token||!Number.isSafeInteger(login.expires)||login.expires<=Date.now()){
+   throw Error();
+  }
+  el('username').value='';
+  token=login.token;expires=login.expires;
+  scheduleExpiration();
+  await load();
+ }catch(err){
+  if(current!==session)return;
+  const status=err&&err.status;
+  el('password').value='';
+  el('problem').textContent=status===401||status===403||status===400?'账号或密码不正确，请重新输入。':
+   status===429?'尝试次数过多，请稍后再试。':'暂时无法登录，请检查网络后重试。';
+  el('enter').disabled=false;el('enter').textContent='登录';
+ }
+};
+el('logout').onclick=async()=>{
+ const oldToken=clearSession(),current=session;
+ if(!oldToken)return;
+ try{
+  await callApi('/desk/logout',{token:oldToken});
+ }catch(err){
+  if(current===session&&err.status!==401&&err.status!==403)el('problem').textContent='本页数据已清除，服务器未确认退出。';
+ }
+};
+window.addEventListener('pagehide',leave);
+window.addEventListener('pageshow',e=>{if(e.persisted)leave()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)scheduleExpiration()});
+const csv=v=>{let t=String(v);if(/^[\s\uFEFF]*[=+@\-＝＋－＠]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'}
+el('export').onclick=()=>{
+ if(!active()||!forms.length||el('export').disabled)return;
+ const a=node('a'),data=[heads,...forms.map(text)].map(r=>r.map(csv).join(',')).join('\r\n')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+data],{type:'text/csv;charset=utf-8'}));a.download='CH0301-宾客回执.csv';blobs.add(a.href);a.click();setTimeout(()=>{if(blobs.delete(a.href))URL.revokeObjectURL(a.href)},3000)
+}
+el('reload').onclick=load;el('att').onchange=rows;el('find').oninput=rows;el('trip').onchange=charts;
+el('export').disabled=true;
+el('enter').disabled=false;
+})();
+
+</script></body></html>

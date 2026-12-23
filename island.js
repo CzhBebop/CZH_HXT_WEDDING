@@ -1,5 +1,5 @@
 'use strict';
-const service='https://ch0301-haitang-bay.miniaturewaterbuck17.chatgpt.site/guest/';
+
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const el=(tag,str='')=>{const x=document.createElement(tag);x.textContent=str;return x};
 const toggle=$('.hamburger'),mobile=$('#mobileNav');
@@ -44,13 +44,40 @@ $('[data-open="photos"]').onclick=async()=>{
 };
 function notice(box,text='',error=false){box.textContent=text;box.classList.toggle('error',error)}
 function newKey(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('')}
-async function api(url,data){
- const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+async function callApi(path,fields={}){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000)
+ const error=(status,msg)=>Object.assign(new Error(msg),{status})
  try{
- const r=await fetch(service+url,{method:data?'POST':'GET',credentials:'omit',mode:'cors',cache:'no-store',signal:ctrl.signal,...(data?{headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data)}:{})});
- const j=await r.json();if(!r.ok){const e=Error(j.error||'未能读取，请刷新后重试。');e.report=true;throw e}return j
- }catch(e){if(e.report)throw e;throw Error('暂时连不上海岛，请检查网络后重试。已填写的内容仍保留在这里。')}
- finally{clearTimeout(timer)}
+  let res,payload
+  try{
+   res=await fetch('https://planned-wallaby-d4f66zuk6d1e908c.api.tcloudbasegateway.com/v1/functions/ch0301-live',{
+    credentials:'omit',mode:'cors',method:'POST',cache:'no-store',redirect:'error',
+    signal:ctrl.signal,referrerPolicy:'no-referrer',keepalive:path==='/desk/logout',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjkyZWM4YmY4LWNhMDMtNGJjYS1iODE3LTM5MzdmYjYwNTA1MCJ9.eyJpc3MiOiJodHRwczovL3BsYW5uZWQtd2FsbGFieS1kNGY2Nnp1azZkMWU5MDhjLmFwLXNoYW5naGFpLnRjYi1hcGkudGVuY2VudGNsb3VkYXBpLmNvbSIsInN1YiI6ImFub24iLCJhdWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsImV4cCI6NDEwMTY5MDIxNSwiaWF0IjoxNzk4MDA3MDE1LCJub25jZSI6IkdXVTFjWnVlUmptV3JDdUFYRkNlRXciLCJhdF9oYXNoIjoiR1dVMWNadWVSam1XckN1QVhGQ2VFdyIsIm5hbWUiOiJBbm9ueW1vdXMiLCJzY29wZSI6ImFub255bW91cyIsInByb2plY3RfaWQiOiJwbGFubmVkLXdhbGxhYnktZDRmNjZ6dWs2ZDFlOTA4YyIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJyb2xlIjoiYW5vbiIsImlzX2Fub255bW91cyI6dHJ1ZSwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiYW5vbnltb3VzIiwicHJvdmlkZXJzIjpbImFub255bW91cyJdfSwidXNlcl9tZXRhZGF0YSI6eyJuYW1lIjoiQW5vbnltb3VzIn0sInVzZXJfdHlwZSI6IiIsImNsaWVudF90eXBlIjoiY2xpZW50X3VzZXIiLCJpc19zeXN0ZW1fYWRtaW4iOmZhbHNlfQ.JECzzPLD7gLCxqBZTU3h4qzhvR8PaB3d7xgwiZAMsE9IcIv84StIFpZKXUKb7P8_uRpxNYhn_BAoIZW_DWQQsbLD9wQqPvwcehLiopndMM6iEnUtihcXjhAALIjhWyf8gfPq68nh3QJ1saQjCEtMZIjq84PhJh7Qx1Rc_u3ZCi3SDgZ8kDW3pzN_nU87t7wNY5Cu-G008n2EShucVPbdMraHClTtmGDHuMLPrbSTk4RJE1MMp9O7X90rcKh3fAqFZuYqZZO8tjSH9Lr5BNRXVQAzvB4z_DUFWc0OtYXtQn3RXjHSN8DjA9jr7bcuuelG-NhwZPq-Q2AAB34lvqzBV2VSrb--N12JPhQM70wBPYgVVLnc5ZuKaG4vJIw9ZvUuY0LqDx0MDOYOHLrxaO5VQk7g6Poh590DkZR1105kJc4r9uiN19Qodb5JVN9o_CNC-vwtFzsrYtdmCLSBy2rWyuc_Dp5YDNO5X5BQvcdSyWiL4REGkiYnJHHzcazztau3LcmShpyYpbELFJhoiT78-p5h76pQm1T_xOam3gY_ECbm_pGIVSDkTxtqh4sVldE7JZg0FeluqzeO0rfPl_u9xoGsfMLTc8Cx1drNwPkvXeInqjZMNrinPckSq16GRRTeGZRHgtmGPqQEngrRekFe0V8K8GG6N_zwepFHpW4dwHs'},
+    body:JSON.stringify({path,fields})
+   })
+   payload=await res.json()
+  }catch{
+   throw error(0,ctrl.signal.aborted?'连接超时，请稍后重试。':'暂时无法连接海岛，请检查网络后重试。')
+  }
+  if(!res.ok)throw error(res.status,'连接异常，请稍后重试。')
+  let out=payload
+  for(let n=0;n<4&&out?.ch0301!==1;n++){
+   if(typeof out==='string'){try{out=JSON.parse(out)}catch{break}}
+   else out=out?.result??out?.data??out?.body??out?.Result??out?.Response
+  }
+  if(out?.ch0301!==1||!Number.isInteger(out.status)||!out.data||typeof out.data!=='object')throw error(502,'未收到服务确认，请稍后重试。')
+  if(out.status!==200)throw error(out.status,typeof out.data.error==='string'?out.data.error:'暂时无法完成请求，请稍后重试。')
+  return out.data
+ }finally{clearTimeout(timer)}
+}
+
+async function api(url,data){
+ const [action,q]=url.split('?')
+ const info=await callApi('/guest/'+action,data||Object.fromEntries(new URLSearchParams(q)))
+ if(action==='messages'&&!data&&!Array.isArray(info.posts))throw Error('留言暂时无法显示，请刷新。')
+ if(action==='recall'&&!info.form)throw Error('暂时无法读取回执。')
+ return info
 }
 const rsvp=$('#reply'),fields=rsvp.elements,post=$('#post'),going=$('#going'),vacation=$('#vacation');
 const picks=['海边散步看日落','冲浪体验','浮潜或潜水','出海看海岛','雨林徒步','环岛自驾','逛老街吃小吃','酒店躺平','其他'];
@@ -127,7 +154,7 @@ async function loadBoard(append=false){
  try{
  const j=await api('messages'+(append?'?before='+before:''));
  if(seq!==sequence)return;
- if(!append)wall.replaceChildren();
+ if(!append)wall.replaceChildren();if(pstatus.textContent==='未能载入更多留言，请重试。')notice(pstatus);
  if(!j.posts.length&&!append)wall.append(el('p','还没有留言，来写第一张明信片吧。'));
  for(const card of j.posts){
  const article=el('article'),head=el('header'),time=el('time',new Date(card.sent).toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'}));head.append(el('b',card.nickname),time);article.append(head,el('p',card.message));wall.append(article);
@@ -136,7 +163,7 @@ async function loadBoard(append=false){
  more.hidden=!j.more
  }catch(err){
  if(seq!==sequence)return;
- if(!append)wall.replaceChildren(el('p','留言暂时没能加载，请稍后刷新。'));else notice(pstatus,'未能载入更多留言，请重试。',true)
+ if(!append){more.hidden=true;before=0;wall.replaceChildren(el('p','留言暂时没能加载，请稍后刷新。'))}else notice(pstatus,'未能载入更多留言，请重试。',true)
  }finally{if(seq===sequence)more.disabled=reload.disabled=false}
 }
 reload.onclick=()=>loadBoard();more.onclick=()=>loadBoard(true);
