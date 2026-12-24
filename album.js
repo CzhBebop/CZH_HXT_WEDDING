@@ -5,33 +5,58 @@
  const find=s=>document.querySelector(s)
  const hero=find('.hero'), controls=find('.slides'), play=find('#play-scenes')
  const pictures=Array.from(hero.querySelectorAll('.scenery picture'))
+ const images=pictures.map(p=>p.querySelector('img'))
  const buttons=Array.from(controls.querySelectorAll('button'))
  const phone=matchMedia('(max-width:700px)'), motion=matchMedia('(prefers-reduced-motion:reduce)')
  const two=n=>String(n).padStart(2,'0')
  const selected=()=>buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')
  const go=offset=>buttons[(selected()+offset+buttons.length)%buttons.length].click()
- let timer,playing=!motion.matches,visible=true,touching=false
+ let timer,ahead,shown=0,playing=!motion.matches,visible=true,touching=false
+ // Restore the responsive source before the fallback, avoiding a redundant mobile download.
+ function prepare(i){
+  const img=images[i]
+  if(!img.dataset.src || (img.hasAttribute('src')&&(!img.complete||img.naturalWidth)))return
+  img.loading='eager'
+  img.fetchPriority='low'
+  const source=pictures[i].querySelector('source[data-srcset]')
+  if(source)source.srcset=source.dataset.srcset
+  img.src=img.dataset.src
+ }
  function schedule(){
   clearTimeout(timer)
+  clearTimeout(ahead)
   play.dataset.state=playing?'pause':'play'
   play.setAttribute('aria-label',playing?'暂停轮播':'播放轮播')
-  if(playing&&visible&&!touching&&!document.hidden&&!find('dialog[open]')){
-   timer=setTimeout(()=>go(1),selected()===0?6200:5100)
+  const n=selected()
+  if(playing&&visible&&!touching&&!document.hidden&&!find('#wedding').hidden&&!find('dialog[open]')&&images[n]?.complete){
+   // Give the cover and soundtrack a head start. Only warm the next slide.
+   ahead=setTimeout(()=>prepare((n+1)%pictures.length),n===0?2000:900)
+   timer=setTimeout(()=>go(1),n===0?6200:5100)
   }
  }
  function update(){
   const n=selected()
   if(n<0)return
-  const current=pictures[n]
+  prepare(n)
+  // A slow or failed request keeps the previous photograph and its caption together.
+  if(images[n].complete&&images[n].naturalWidth)shown=n
+  pictures.forEach((p,i)=>p.classList.toggle('on',i===shown))
+  const current=pictures[shown]
   const label=p=>(phone.matches&&p.dataset.phone)||p.dataset.place
   hero.classList.toggle('is-memory',current.hasAttribute('data-memory'))
   buttons.forEach((b,i)=>b.setAttribute('aria-label','查看'+label(pictures[i])))
   find('#scene-title').textContent=label(current)
-  find('#scene-index b').textContent=two(n+1)
+  find('#scene-index b').textContent=two(shown+1)
   find('#scene-index span').textContent=two(pictures.length)
   find('#scene-description').textContent=label(current)+'，'+(phone.matches&&current.dataset.phoneDesc||current.dataset.desc)
   schedule()
  }
+ images.forEach((img,i)=>{
+  img.addEventListener('load',()=>{if(selected()===i)update()})
+  img.addEventListener('error',()=>{if(selected()===i)schedule()})
+ })
+ window.addEventListener('island:open',update)
+ window.addEventListener('island:close',schedule)
  find('#scene-prev').onclick=()=>go(-1)
  find('#scene-next').onclick=()=>go(1)
  play.onclick=()=>{playing=!playing;schedule()}

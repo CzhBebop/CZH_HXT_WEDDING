@@ -69,3 +69,7 @@
   background: #123f44ed;
   box-shadow: 0 2px 14px #103f4426;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .music-loading .music-bars {animation: music-breathe 1.3s ease-in-out infinite alternate}
+  @keyframes music-breathe {to {opacity: .38}}
+}
