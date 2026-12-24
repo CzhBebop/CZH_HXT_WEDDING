@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="arrival.css?v=party-1">
 <link rel="stylesheet" href="music.css?v=party-1">
 <link rel="stylesheet" href="bottles.css?v=glass-1">
-<link rel="stylesheet" href="days.css?v=bay-1">
+<link rel="stylesheet" href="days.css?v=paws-1">
 <script src="island.js?v=live-3" defer></script>
 <script src="transfers.js?v=reef-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
@@ -44,6 +44,15 @@
  <symbol id="day-rings" viewBox="0 0 32 32"><circle cx="11.5" cy="18" r="8.3"/><circle cx="20.5" cy="18" r="8.3"/><path d="M15.8 6.7V3M9.5 4.5l2 2.5m11-2.5-2 2.5"/></symbol>
  <symbol id="day-supper" viewBox="0 0 32 32"><path d="M3 22h26M7 26h18M5 22v-2a11 11 0 0 1 22 0v2M9 18q.8-3 4-4.6M16 9V5m-2.5-.5h5"/></symbol>
  <symbol id="day-party" viewBox="0 0 32 32"><path d="M4 7l9-2 1 8q0 4-3.3 4.8T5 15zM11 18l2 9m-3 1 6-1M5.8 12l7.6-1.6M21 21l-2 6m-3-1 6 2m-3-15 9 2-2 4q-1 3-5 2t-3-5zM21 3v6m-3-3h6m4 2v2m-1-1h2"/></symbol>
+ <symbol id="paw" viewBox="0 0 24 22">
+  <g fill="currentColor">
+   <ellipse cx="8.5" cy="4.8" rx="2.4" ry="3.7" transform="rotate(-12 8.5 4.8)"/>
+   <ellipse cx="15.4" cy="4.6" rx="2.4" ry="3.7" transform="rotate(12 15.4 4.6)"/>
+   <ellipse cx="3.6" cy="10" rx="2.2" ry="3.2" transform="rotate(-26 3.6 10)"/>
+   <ellipse cx="20.4" cy="9.8" rx="2.2" ry="3.2" transform="rotate(26 20.4 9.8)"/>
+   <path d="M12 10c-2.6 0-7.1 5.1-7.1 8 0 4 4.6 2.1 7.1 2.1s7.1 1.9 7.1-2.1c0-2.9-4.5-8-7.1-8Z"/>
+  </g>
+ </symbol>
  <symbol id="coastline" viewBox="0 0 520 146">
   <circle cx="358" cy="82" r="30" fill="#fff7ce" opacity=".31"/>
   <circle cx="358" cy="82" r="22" fill="#fff8d2"/>
@@ -430,6 +439,17 @@
    <div class="day-scene">
     <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#fronds"/></svg>
     <h3 id="sunday-title" tabindex="-1"><i lang="en">Sunday</i><time datetime="2027-02-28">2 月 28 日　周日</time></h3>
+    <figure class="day-pet">
+     <svg viewBox="0 0 400 348" role="img" aria-label="歪着头、露出小爪子的蓝眼睛猫咪">
+      <defs>
+       <path id="zhazha-edge" d="M109 165 Q133 136 161 124 L158 122 Q177 117 196 105 Q207 100 226 103 C240 72 251 24 272 21 C298 18 319 89 306 132 Q348 151 350 202 L347 201 L349 233 C374 233 385 264 370 289 Q351 322 302 325 C263 331 224 320 195 321 Q138 325 115 294 Q99 265 104 222 Q59 209 25 175 Q20 168 38 164 Q69 155 109 165Z"/>
+       <clipPath id="zhazha-mask"><use href="#zhazha-edge"/></clipPath>
+      </defs>
+      <use href="#zhazha-edge" class="pet-rim"/>
+      <image href="assets/zhazha.webp" width="400" height="348" clip-path="url(#zhazha-mask)"/>
+     </svg>
+     <figcaption><svg aria-hidden="true"><use href="#paw"/></svg>喳喳</figcaption>
+    </figure>
    </div>
    <div class="day-copy">
     <section>
@@ -443,15 +463,24 @@
      <p><a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=三亚海棠湾民生威斯汀度假酒店&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看三亚海棠湾民生威斯汀度假酒店">三亚海棠湾民生威斯汀度假酒店 ↗</a><br>海棠北路 116 号，记得带上身份证件。</p>
     </section>
     <section>
-     <svg aria-hidden="true"><use href="#day-tote"/></svg>
-     <h4>隔壁就是免税城</h4>
-     <p><a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=cdf三亚国际免税城&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看 cdf 三亚国际免税城">cdf 三亚国际免税城 ↗</a> 和酒店之间有专属步行通道。住店的朋友带上房卡，访客请先问问前台能否通行。</p>
+     <svg aria-hidden="true"><use href="#day-sea"/></svg>
+     <h4>在椰林里划桨板</h4>
+     <p>凭房卡可以在酒店的河道泳池体验桨板。入住时，顺便问问前台怎么预约。</p>
     </section>
     <section>
-     <svg aria-hidden="true"><use href="#day-sea"/></svg>
-     <h4>把傍晚留给海风</h4>
-     <p>从免税城过桥去河心岛，逛逛木栈道，找家店吃晚饭。也可以在酒店的河道泳池游两圈，再去沙滩看晚霞。</p>
+     <svg aria-hidden="true"><use href="#day-tote"/></svg>
+     <h4>隔壁就是免税城</h4>
+     <p>酒店有专属通道直达 <a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=cdf三亚国际免税城&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看 cdf 三亚国际免税城">三亚国际免税城 ↗</a>。记得带房卡，访客请先问问前台。</p>
     </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-supper"/></svg>
+     <h4>在海棠湾吃点什么？</h4>
+     <p>酒店附近好吃的很多。逛完免税城，过桥去河心岛慢慢挑。也可以打车去<a class="day-map short" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=海棠湾林旺夜市&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看林旺夜市">林旺夜市 ↗</a>吃海鲜烧烤，再来碗清补凉。</p>
+    </section>
+    <aside>
+     <h4>三月来三亚，穿什么？</h4>
+     <p>白天穿短袖、薄长裤或连衣裙。早晚海边有风，带件薄开衫。别忘了泳衣和遮阳帽。</p>
+    </aside>
    </div>
    <div class="day-turn"><span>01　/　02</span><a href="#monday">周一的婚礼 <span aria-hidden="true">⟶</span></a></div>
   </article>
@@ -459,12 +488,23 @@
    <div class="day-scene">
     <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#festoon"/></svg>
     <h3 id="monday-title" tabindex="-1"><i lang="en">Monday</i><time datetime="2027-03-01">3 月 1 日　周一</time></h3>
+    <figure class="day-pet">
+     <svg viewBox="0 0 400 322" role="img" aria-label="抬着头笑的棕色小狗">
+      <defs>
+       <path id="chocolate-edge" d="M100 158 Q120 110 132 84 Q142 60 176 47 L171 44 Q204 29 220 26 L217 22 Q270 19 295 32 L295 28 C355 49 358 87 361 134 L379 171 L374 169 C385 194 377 215 365 234 Q359 272 326 289 Q311 310 283 304 L285 308 Q260 302 237 295 Q197 315 155 295 L155 299 Q132 287 122 270 Q86 299 45 275 L47 271 Q24 263 21 248 L25 249 Q21 221 74 181Z"/>
+       <clipPath id="chocolate-mask"><use href="#chocolate-edge"/></clipPath>
+      </defs>
+      <use href="#chocolate-edge" class="pet-rim"/>
+      <image href="assets/chocolate.webp" width="400" height="322" clip-path="url(#chocolate-mask)"/>
+     </svg>
+     <figcaption><svg aria-hidden="true"><use href="#paw"/></svg>巧克力</figcaption>
+    </figure>
    </div>
    <div class="day-copy">
     <section>
      <svg aria-hidden="true"><use href="#day-camera"/></svg>
      <h4><time datetime="2027-03-01T16:30:00+08:00">16:30</time>　来张合影</h4>
-     <p>白天留给你们自由安排。下午四点半，穿一身浅色来找我们吧，浅蓝色就更好啦。</p>
+     <p>白天自由活动。合影时穿浅色衬衫或连衣裙都好，浅蓝色就更好啦。</p>
     </section>
     <section>
      <svg aria-hidden="true"><use href="#day-rings"/></svg>
@@ -474,7 +514,7 @@
     <section>
      <svg aria-hidden="true"><use href="#day-supper"/></svg>
      <h4>草地上的晚餐</h4>
-     <p>仪式后，我们在户外草地上吃自助晚餐。记得穿双走草地也舒服的鞋。</p>
+     <p>仪式后在户外草地上吃自助晚餐。建议穿平底鞋，再带件薄外套挡挡晚风。</p>
     </section>
     <section>
      <svg aria-hidden="true"><use href="#day-party"/></svg>
