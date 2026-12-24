@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="arrival.css?v=party-1">
 <link rel="stylesheet" href="music.css?v=party-1">
 <link rel="stylesheet" href="bottles.css?v=glass-1">
+<link rel="stylesheet" href="days.css?v=bay-1">
 <script src="island.js?v=live-3" defer></script>
 <script src="transfers.js?v=reef-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
@@ -26,9 +27,63 @@
 <script src="album.js?v=1" defer></script>
 <script src="music.js?v=party-1" defer></script>
 <script src="bottles.js?v=glass-1" defer></script>
+<script src="days.js?v=bay-1" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="slip" viewBox="0 0 24 24">
+  <g transform="rotate(-9 12 12)" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M4 3h16v12l-6 6H4z" fill="#fffdf4"/><path d="M8 8h8m-8 4h5m7 3h-6v6" />
+  </g>
+ </symbol>
+ <symbol id="day-plane" viewBox="0 0 32 32"><path d="m3 17 10-2L24 5q5-4 4 1c0 2-4 6-7 9l-1 12-3 2-3-10-6 3-1 4-2-1-2-6zM13 15 4 9l4-1 9 3"/></symbol>
+ <symbol id="day-key" viewBox="0 0 32 32"><circle cx="21.4" cy="10.7" r="7"/><circle cx="23.5" cy="8.6" r="1.35"/><path d="m16.5 15.6-13 13m3-3 3 3 2-2-3-3m3-3 2.8 2.8"/></symbol>
+ <symbol id="day-tote" viewBox="0 0 32 32"><path d="M7 10h18l2 17H5zM11 13V8a5 5 0 1 1 10 0v5M16 17v6m-3-3h6"/></symbol>
+ <symbol id="day-sea" viewBox="0 0 32 32"><path d="M3 19q3-2 6 0t6 0 6 0 7 0M5 24q3-2 6 0t6 0 6 0M9 16a7 7 0 0 1 14 0M16 5V2M6 7l2.2 2.2M24 9l2-2M3 14l2 .5m22 0 2-.5"/></symbol>
+ <symbol id="day-camera" viewBox="0 0 32 32"><path d="M6 9h4l2-4h8l2 4h4q3 0 3 3v11q0 3-3 3H6q-3 0-3-3V12q0-3 3-3z"/><circle cx="16" cy="17" r="5.4"/><path d="M24 13h1"/></symbol>
+ <symbol id="day-rings" viewBox="0 0 32 32"><circle cx="11.5" cy="18" r="8.3"/><circle cx="20.5" cy="18" r="8.3"/><path d="M15.8 6.7V3M9.5 4.5l2 2.5m11-2.5-2 2.5"/></symbol>
+ <symbol id="day-supper" viewBox="0 0 32 32"><path d="M3 22h26M7 26h18M5 22v-2a11 11 0 0 1 22 0v2M9 18q.8-3 4-4.6M16 9V5m-2.5-.5h5"/></symbol>
+ <symbol id="day-party" viewBox="0 0 32 32"><path d="M4 7l9-2 1 8q0 4-3.3 4.8T5 15zM11 18l2 9m-3 1 6-1M5.8 12l7.6-1.6M21 21l-2 6m-3-1 6 2m-3-15 9 2-2 4q-1 3-5 2t-3-5zM21 3v6m-3-3h6m4 2v2m-1-1h2"/></symbol>
+ <symbol id="coastline" viewBox="0 0 520 146">
+  <circle cx="358" cy="82" r="30" fill="#fff7ce" opacity=".31"/>
+  <circle cx="358" cy="82" r="22" fill="#fff8d2"/>
+  <path d="M217 60q8-3 22-2t28 0m22 10q16-3 37-2m-26-19q7-2 15-1m66 23q22-2 37 0" stroke="#fffdf2" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <path d="M196 109l34-6 11-5 14 1 20-9 20 7 14-2 14 4 21 4 27-3 15 1 36-17 8 1 15-8 15 3 11-6 30 9 19-12v46H196z" fill="var(--distant)" opacity=".66"/>
+  <path d="M367 108l37-11 19 1 29-9 9 1 31-15 28-5v45H367z" fill="var(--foothill)"/>
+  <path d="M0 115c110-6 186-7 308-9q98-2 212-1v41H0z" fill="var(--lagoon)"/>
+  <path d="M0 130q70-11 158-11t164-1l198-4v32H0z" fill="var(--bay)" opacity=".5"/>
+  <path d="M0 135q136-6 248-7t272-8v26H0z" fill="var(--bay)" opacity=".8"/>
+  <g stroke="#fffbd9" stroke-linecap="round">
+   <path d="M329 109h52m-40 3 26 1m-17 3h25m-45 4h29m-15 4h26m-10 4h12m-36 2h17" stroke-width="2.1" opacity=".9"/>
+   <path d="M47 121l93-4m38 6 82-2m-143 10 30-1m50 4 151-5m-36-16 10-.3m82 2 46-2m-2 11 73-3m-124 13 18-.4M35 134l35-2" opacity=".85"/>
+  </g>
+  <path d="m269 119 18-30v30zm22-27 12 27h-12z" fill="#fffdf0"/>
+  <path d="M288.5 86v35m-23 0h41l-5 4h-29z" stroke="#35626a" fill="#446673" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="m277 127 20-.5m-18 3 13-.6" stroke="#fffef0" opacity=".8"/>
+  <path d="M232 37q5-3 10 2 2-6 7-6m7 11q3-2 6 .7 2-4 5-4m-21-14q3.5-2 6.5 1 2-4 5-4" stroke="#386369" stroke-linecap="round" stroke-width="1.6"/>
+  <path d="M0 134q85-8 195 1c133 13 253-7 325-5v16H0Z" fill="#fffdf3" opacity=".53"/>
+  <path d="M0 136q78-5 187 2t196-.2Q487 130 520 135v11H0z" fill="#fffaf0"/>
+ </symbol>
+ <symbol id="fronds" viewBox="0 0 520 146">
+  <g fill="#205959">
+   <path d="M527 114Q493 37 440 26q53 7 91 65M444 28Q391-6 355 22l20-5-4 4 24-5-3 4q14-3 22 1l-4 3q17-2 34 4"/>
+   <path d="M447 27q-58-11-81 31l23-16-2 5 20-13-1 5 22-9-1 4zm-1-2q-36 9-34 54l8-20v6l7-22 2 7 8-16 1 5zm-3 0q27 16 29 45l-9-12v5l-6-19-3 6-5-13-1 2z"/>
+   <path d="M443 26q3-23 25-33l-9 12 6-2-9 9v5l-9 8q28-16 63 10l-16-2 2 3-18-6 4 5-21-7 3 4zM441 26q-7-23-48-33l14 10-6 1 17 3-2 3 11 3-4 1z"/>
+  </g>
+  <path d="M520 91q-35-54-72-62" stroke="#fcf2ce" opacity=".5" stroke-width="1.2"/>
+ </symbol>
+ <symbol id="festoon" viewBox="0 0 520 146">
+  <path d="M253-2q112 88 276-1M389-3q68 88 138 68" stroke="#736957" stroke-width="1.2"/>
+  <g stroke="#776345" stroke-width="1.7">
+   <path d="M279 15v6m32 9v7m32 1v6m34-3v6m34-8v6m34-13v6m34-18v6m28-18v6M408 18v5m29 18v6m31 9v6m32 4v6"/>
+  </g>
+  <g fill="#fffcda" stroke="#ffeaa2" stroke-opacity=".48" stroke-width="4">
+   <circle cx="279" cy="23" r="3"/><circle cx="311" cy="38" r="3"/><circle cx="343" cy="46" r="3"/>
+   <circle cx="377" cy="49" r="3"/><circle cx="411" cy="47" r="3"/><circle cx="445" cy="40" r="3"/>
+   <circle cx="479" cy="28" r="3"/><circle cx="507" cy="16" r="3"/><circle cx="408" cy="25" r="3"/>
+   <circle cx="437" cy="49" r="3"/><circle cx="468" cy="64" r="3"/><circle cx="500" cy="74" r="3"/>
+  </g>
+ </symbol>
  <symbol id="sun" viewBox="0 0 64 58"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 36a16 16 0 0132 0M4 37h56M12 44h40M21 51h22M32 2v11M16 6l5 10M4 19l8 5M48 6l-5 10M60 19l-8 5M1 30l7 1M63 30l-7 1M24 7l1 5M40 7l-1 5M10 13l5 5M54 13l-5 5"/></g></symbol>
  <symbol id="little-bottle" viewBox="0 0 50 52">
   <g transform="rotate(39 25 26)" stroke-linecap="round" stroke-linejoin="round">
@@ -134,8 +189,8 @@
   <h2>三月，我们去海边结婚。</h2>
   <p class="lead">提前一天来吧。把行李放下，去海边走走。<br>第二天，等你来听我们说「我愿意」。</p>
   <dl>
-   <div><dt>酒店入住</dt><dd><time datetime="2027-02-28">2027 年 2 月 28 日</time>　周日</dd></div>
-   <div><dt>婚礼当天</dt><dd><time datetime="2027-03-01">2027 年 3 月 1 日</time>　周一</dd></div>
+   <div><dt>酒店入住</dt><dd class="day-row"><time datetime="2027-02-28">2027 年 2 月 28 日</time><span>周日</span><a class="day-link" href="#sunday" aria-haspopup="dialog" aria-controls="day-note" aria-label="周日小纸条，接机、入住与周边游玩"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#slip"/></svg>小纸条</a></dd></div>
+   <div><dt>婚礼当天</dt><dd class="day-row"><time datetime="2027-03-01">2027 年 3 月 1 日</time><span>周一</span><a class="day-link" href="#monday" aria-haspopup="dialog" aria-controls="day-note" aria-label="周一小纸条，婚礼安排与退房"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#slip"/></svg>小纸条</a></dd></div>
    <div><dt>见面地点</dt><dd>三亚海棠湾民生威斯汀度假酒店<small>海南省三亚市海棠北路 116 号</small></dd></div>
    <div><dt>婚礼穿搭<span>DRESS CODE</span></dt><dd>浅色系，<b>浅蓝色最佳</b><small>选一身舒服的，和海风很搭就好。</small>
      <div class="swatches" aria-label="建议色系，浅蓝、雾蓝、米白、浅沙色"><i></i><i></i><i></i><i></i></div>
@@ -248,7 +303,7 @@
    <fieldset id="going">
     <label class="row">同伴姓名 <small>选填</small><input name="friends" maxlength="320" placeholder="独自来可留空，多人请用顿号隔开" autocomplete="off"></label>
     <label class="row">从哪里出发？<input name="departure" placeholder="城市或机场即可，无需填写详细住址" maxlength="70" required></label>
-    <fieldset class="row"><legend>婚后能请到年假，一起玩海南吗？</legend>
+    <fieldset class="row"><legend>婚礼后能请到年假，一起玩海南吗？</legend>
     <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
     <fieldset id="portrait" class="row" hidden disabled>
      <legend>每人留一张照片，好吗？ <small>选填</small></legend>
@@ -368,6 +423,73 @@
 </section>
 </main>
 <footer><div class="end"><span>See you by the sea</span><p>陈子豪　&amp;　黄馨恬</p></div><div class="base"><span>CH0301　 /　 2027</span><button data-open="photos">摄影与署名</button><button type="button" id="exit-island">退出海岛</button><a href="#top">回到顶部</a></div></footer>
+<dialog id="day-note" aria-label="海棠湾小纸条">
+ <button class="close" type="button" aria-label="收起小纸条" autofocus>×</button>
+ <div class="note-scroll">
+  <article id="plan-sunday" aria-labelledby="sunday-title" hidden>
+   <div class="day-scene">
+    <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#fronds"/></svg>
+    <h3 id="sunday-title" tabindex="-1"><i lang="en">Sunday</i><time datetime="2027-02-28">2 月 28 日　周日</time></h3>
+   </div>
+   <div class="day-copy">
+    <section>
+     <svg aria-hidden="true"><use href="#day-plane"/></svg>
+     <h4>落地三亚</h4>
+     <p>三亚凤凰国际机场距酒店约 <b>44.4 公里</b>，车程约 <b>40–50 分钟</b>。航班定了告诉我们，我们会尽量安排接机，提前和你确认。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-key"/></svg>
+     <h4><time datetime="2027-02-28T15:00:00+08:00">15:00</time> 起办理入住</h4>
+     <p><a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=三亚海棠湾民生威斯汀度假酒店&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看三亚海棠湾民生威斯汀度假酒店">三亚海棠湾民生威斯汀度假酒店 ↗</a><br>海棠北路 116 号，记得带上身份证件。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-tote"/></svg>
+     <h4>隔壁就是免税城</h4>
+     <p><a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=cdf三亚国际免税城&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看 cdf 三亚国际免税城">cdf 三亚国际免税城 ↗</a> 和酒店之间有专属步行通道。住店的朋友带上房卡，访客请先问问前台能否通行。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-sea"/></svg>
+     <h4>把傍晚留给海风</h4>
+     <p>从免税城过桥去河心岛，逛逛木栈道，找家店吃晚饭。也可以在酒店的河道泳池游两圈，再去沙滩看晚霞。</p>
+    </section>
+   </div>
+   <div class="day-turn"><span>01　/　02</span><a href="#monday">周一的婚礼 <span aria-hidden="true">⟶</span></a></div>
+  </article>
+  <article id="plan-monday" aria-labelledby="monday-title" hidden>
+   <div class="day-scene">
+    <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#festoon"/></svg>
+    <h3 id="monday-title" tabindex="-1"><i lang="en">Monday</i><time datetime="2027-03-01">3 月 1 日　周一</time></h3>
+   </div>
+   <div class="day-copy">
+    <section>
+     <svg aria-hidden="true"><use href="#day-camera"/></svg>
+     <h4><time datetime="2027-03-01T16:30:00+08:00">16:30</time>　来张合影</h4>
+     <p>白天留给你们自由安排。下午四点半，穿一身浅色来找我们吧，浅蓝色就更好啦。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-rings"/></svg>
+     <h4>婚礼仪式 <small>约 30 分钟</small></h4>
+     <p>拍完照，请你们见证我们说「我愿意」。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-supper"/></svg>
+     <h4>草地上的晚餐</h4>
+     <p>仪式后，我们在户外草地上吃自助晚餐。记得穿双走草地也舒服的鞋。</p>
+    </section>
+    <section>
+     <svg aria-hidden="true"><use href="#day-party"/></svg>
+     <h4><span lang="en">After Party</span> <small>最晚 <time datetime="2027-03-01T21:00:00+08:00">21:00</time> 结束</small></h4>
+     <p>吃完别急着走，来和我们一起玩！难得大家都在，想跟你们多待一会儿。</p>
+    </section>
+    <aside>
+     <h4><time datetime="2027-03-02T12:00:00+08:00">3 月 2 日　周二中午 12:00 前退房</time></h4>
+     <p>有事的朋友可以自行安排返程。能多留几天的，咱们回头一起商量路线，结伴游海南。</p>
+    </aside>
+   </div>
+   <div class="day-turn"><a href="#sunday"><span aria-hidden="true">⟵</span> 周日的入住</a><span>02　/　02</span></div>
+  </article>
+ </div>
+</dialog>
 <dialog id="letter" aria-label="瓶中信">
  <div class="letter-paper">
   <button class="close" type="button" aria-label="收起瓶中信">×</button>

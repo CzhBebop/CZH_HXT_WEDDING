@@ -1,0 +1,201 @@
+/* Two small folded slips on the existing date lines. */
+.info .day-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: clamp(10px, 1.2vw, 18px);
+  font-variant-numeric: tabular-nums;
+}
+.day-row time {min-width: 8.4em; letter-spacing: .01em}
+.day-row > * {white-space: nowrap}
+.day-link {
+  --ink: #265e61;
+  --wash: #cee6e8;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 4px;
+  margin-block: -7px;
+  padding: 0 7px 0 4px;
+  font: 15px/1.45 var(--song);
+  color: var(--ink);
+  letter-spacing: .04em;
+  isolation: isolate;
+}
+.day-link[href="#monday"] {--ink: #864b35; --wash: #f7dfca}
+.day-link::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 21% 0;
+  z-index: -1;
+  background: var(--wash);
+  transform: rotate(-2deg);
+  clip-path: polygon(0 0,100% 6%,96% 94%,3% 100%);
+  transition: inset .23s ease;
+}
+.day-link svg {width: 20px; height: 20px; transition: transform .25s ease}
+.day-link:is(:hover,:focus-visible)::before {inset-block-start: 23%}
+.day-link:is(:hover,:focus-visible) svg {transform: rotate(-11deg) translateY(-2px)}
+.info dl > div:has(.day-row) {align-items: center}
+@media(max-width: 445px) {
+  .info .day-row {font-size: 15px; column-gap: 8px}
+  .day-row time {min-width: 7.25em; word-spacing: -.22em; letter-spacing: 0}
+  .day-link {font-size: 14px; padding-inline: 2px 4px; gap: 3px}
+  .day-link svg {width: 18px; height: 18px}
+}
+@media(max-width: 365px) {
+  .info .day-row {column-gap: 5px; font-size: 14px}
+  .day-link {padding: 0; letter-spacing: 0; gap: 2px}
+  .day-link svg {width: 16px}
+}
+
+/* A pair of seaside prints. Keep the close control within reach when scrolling. */
+#day-note {
+  width: min(500px,93vw);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  color: #173f45;
+  background: #fffaf0;
+  border-radius: 3px;
+  box-shadow: 0 15px 70px #071f2440;
+  overflow: hidden;
+}
+#day-note::backdrop {background: #072f3bc4; backdrop-filter: blur(7px)}
+#day-note .close {
+  display: grid;
+  place-items: center;
+  top: 5px;
+  right: 5px;
+  width: 44px;
+  height: 44px;
+  z-index: 2;
+  font: 400 24px/1 Arial,sans-serif;
+  background: radial-gradient(circle,#fffdf1f5 0 48%,transparent 51%);
+  color: #23494a;
+}
+#day-note .close:focus-visible {outline-offset: -4px}
+.note-scroll {
+  overflow: auto;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #62858177 transparent;
+}
+#day-note article {
+  --day-ink: #236162;
+  --sky: #a6d7e0;
+  --light: #ffe6b7;
+  --lagoon: #9bd4d0;
+  --bay: #65b5bc;
+  --distant: #8ebcb7;
+  --foothill: #548d91;
+  --gutter: clamp(23px, 6.5vw, 39px);
+  position: relative;
+  isolation: isolate;
+  background: #fffaf0;
+}
+#day-note #plan-monday {
+  --day-ink: #8e4e38;
+  --sky: #e2c0c3;
+  --light: #ffda9a;
+  --lagoon: #e4b49b;
+  --bay: #a996a1;
+  --distant: #b2969a;
+  --foothill: #796c80;
+}
+.day-scene {
+  position: relative;
+  aspect-ratio: 520/146;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky),var(--light) 75%,#fffaf0 85%);
+}
+.day-scene svg {position: absolute; inset: 0; width: 100%; height: 100%}
+.day-scene h3 {
+  position: absolute;
+  top: 12%;
+  left: var(--gutter);
+  text-align: center;
+  outline: none;
+  color: #123f44;
+}
+.day-scene h3 i {display: block; font: 400 clamp(40px, 12.3vw, 66px)/1.04 var(--script); transform: rotate(-5deg)}
+.day-scene h3 time {display: block; font: 500 clamp(12px,3.35vw,15px)/1.45 var(--song); letter-spacing: .12em; margin-top: 2px}
+#day-note article::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: url(assets/kraft.webp) center/cover;
+  mix-blend-mode: multiply;
+  filter: grayscale(.85) brightness(2);
+  opacity: .09;
+}
+.day-copy {
+  padding: 15px var(--gutter) 22px;
+  display: grid;
+  row-gap: clamp(15px,2.2vh,23px);
+}
+.day-copy section {position: relative; padding-left: 40px}
+.day-copy section > svg {
+  width: 28px;
+  height: 28px;
+  position: absolute;
+  top: -1px;
+  left: 0;
+  stroke: var(--day-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.day-copy h4 {
+  margin: 0 0 4px;
+  font: 600 18px/1.45 var(--song);
+  letter-spacing: .04em;
+  color: var(--day-ink);
+}
+.day-copy h4 small {
+  font: 400 14px/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  margin-left: .5em;
+}
+.day-copy p {text-wrap: pretty; font-size: 15px; line-height: 1.78; letter-spacing: .02em; color: #375253; line-break: strict}
+.day-copy p b {font-weight: 500; color: #174b50; white-space: nowrap}
+.day-map {color: #235a5d; text-decoration: underline; text-decoration-color: #8baead; text-underline-offset: 4px}
+.day-copy aside {border-top: 1px solid #b2795857; padding-top: 15px}
+.day-copy aside h4 {font-size: 16px}
+.day-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: var(--gutter);
+  color: var(--day-ink);
+  border-top: 1px dashed #698c8866;
+  min-height: 58px;
+}
+.day-turn > span {font: 12px/1.4 Arial,sans-serif; letter-spacing: .1em}
+.day-turn a {display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font: 500 15px/1.5 var(--song)}
+.day-turn a span {font: 22px/1 Georgia,serif}
+.day-turn a:hover {text-decoration: underline; text-underline-offset: 5px}
+@media(max-width:550px), (max-height:800px) {
+  .day-copy {padding-block: 13px 18px; row-gap: 15px}
+  .day-copy section {padding-left: 33px}
+  .day-copy section > svg {width: 24px; height: 24px; top: 0}
+  .day-copy h4 {font-size: 17px}
+  .day-copy p {font-size: 14.5px; line-height: 1.7; letter-spacing: .01em}
+  .day-copy aside {padding-top: 13px}
+  .day-turn {min-height: 52px}
+}
+@media(max-width:365px) {
+  #day-note article {--gutter: 17px}
+  .day-copy h4 {font-size: 16px}
+  .day-copy aside h4 {font-size: 15px; letter-spacing: 0}
+  .day-copy h4 small {font-size: 13px}
+  .day-copy p {font-size: 14px}
+  .day-copy section {padding-left: 28px}
+  .day-copy section > svg {width: 21px; height: 21px}
+}
