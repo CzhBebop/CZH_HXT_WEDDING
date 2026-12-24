@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="board.css?v=reef-1">
 <link rel="stylesheet" href="arrival.css?v=party-1">
 <link rel="stylesheet" href="music.css?v=party-1">
+<link rel="stylesheet" href="bottles.css?v=glass-1">
 <script src="island.js?v=live-3" defer></script>
 <script src="transfers.js?v=reef-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
@@ -24,11 +25,30 @@
 <script src="board.js?v=reef-1" defer></script>
 <script src="album.js?v=1" defer></script>
 <script src="music.js?v=party-1" defer></script>
+<script src="bottles.js?v=glass-1" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <symbol id="sun" viewBox="0 0 64 58"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 36a16 16 0 0132 0M4 37h56M12 44h40M21 51h22M32 2v11M16 6l5 10M4 19l8 5M48 6l-5 10M60 19l-8 5M1 30l7 1M63 30l-7 1M24 7l1 5M40 7l-1 5M10 13l5 5M54 13l-5 5"/></g></symbol>
- <symbol id="mail" viewBox="0 0 26 24"><g stroke="currentColor" stroke-linejoin="round" stroke-width="1.45" fill="none"><rect x="1.5" y="4" width="23" height="16" rx="1.8"/><path d="m2.2 5 10.8 8.3L23.8 5M2.5 19l8.2-7.5m12.8 7.5-8.2-7.5"/></g></symbol>
+ <symbol id="little-bottle" viewBox="0 0 50 52">
+  <g transform="rotate(39 25 26)" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M20 3q5-2 10 0l-1 9h-8z" fill="#c59251" stroke="#ffebc3" stroke-width="1.6"/>
+   <path d="M20 10v7c0 5-7 5-7 12v16q0 3 4 3h16q4 0 4-3V29c0-7-7-7-7-12v-7z" stroke="currentColor" stroke-width="2" fill="#83e3de" fill-opacity=".36"/>
+   <path d="M19 9h12v4H19z" fill="#b8eee8" fill-opacity=".8" stroke="currentColor" stroke-width="1.6"/>
+   <g transform="rotate(-13 25 35)"><rect x="21" y="25" width="8" height="19" rx="1.5" fill="#ffedbf"/><path d="M21 34h8" stroke="#c4663f" stroke-width="2"/></g>
+   <path d="M17 33v-4q0-2 2-4M33 37v5" stroke="white" stroke-width="1.8"/>
+  </g>
+ </symbol>
+ <symbol id="postmark" viewBox="0 0 141 76">
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+   <circle cx="100" cy="38" r="36"/><circle cx="100" cy="38" r="32" stroke-dasharray="1.3 2"/>
+   <path d="M1 28q12-6 23 0t23 0t23 0M1 35q12-6 23 0t23 0t23 0M1 42q12-6 23 0t23 0t23 0M1 49q12-6 23 0t23 0t23 0"/>
+  </g>
+  <path id="postarc" d="M74 38a26 26 0 0 1 52 0" fill="none"/>
+  <text fill="currentColor" font-size="8" font-family="Arial" letter-spacing="1.2"><textPath href="#postarc" startOffset="50%" text-anchor="middle">HAITANG BAY</textPath></text>
+  <use href="#sun" x="84" y="20" width="32" height="29"/>
+  <text x="100" y="56" text-anchor="middle" font-family="Arial" font-size="7" letter-spacing=".8" fill="currentColor">01 MAR 27</text>
+ </symbol>
  <symbol id="waves" viewBox="0 0 84 28"><path d="M1 7Q8 0 15 7T29 7T43 7T57 7T71 7T85 7M1 19Q8 12 15 19T29 19T43 19T57 19T71 19T85 19" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
 </svg>
 <section id="arrival" aria-labelledby="gate-title">
@@ -61,6 +81,7 @@
 <section class="hero" aria-labelledby="title">
  <div class="scenery" aria-hidden="true">
   <picture class="on" data-place="三亚 · 海岸" data-desc="海面尽头的一只小船" data-phone="万宁 · 日月湾" data-phone-desc="椰林间的海滩"><source media="(max-width:700px)" srcset="assets/palms.webp"><img loading="lazy" src="assets/horizon.webp" fetchpriority="high" alt=""></picture>
+  <picture class="lighthouse" data-memory data-place="《消失的她》灯塔取景地" data-desc="晚霞下，红白灯塔立在防波堤尽头"><img loading="lazy" src="assets/lighthouse.webp" alt=""></picture>
   <picture class="aquarium" data-memory data-place="陵水 · 富力海洋世界" data-desc="蓝色鱼群前的剪影"><img loading="lazy" src="assets/aquarium.webp" alt=""></picture>
   <picture class="pitaya" data-memory data-place="陵水 · 火龙果采摘园" data-desc="夜色里提着藤篮，走进亮着灯的果园"><img loading="lazy" src="assets/pitaya.webp" fetchpriority="low" alt=""></picture>
   <picture class="lian-sunset" data-memory data-place="陵水 · 黎安镇大学城" data-desc="晚霞把海面染成了粉色"><img loading="lazy" src="assets/lian-sunset.webp" fetchpriority="low" alt=""></picture>
@@ -77,7 +98,7 @@
   <p>2027.03.01 <i></i> 三亚 · 海棠湾</p>
  </div>
  <div class="hero-bottom">
-  <button class="letter-link" data-letter><svg aria-hidden="true"><use href="#mail"/></svg>拆开瓶中信</button>
+  <button class="letter-link" data-letter aria-haspopup="dialog" aria-controls="letter"><svg aria-hidden="true" viewBox="0 0 50 52"><use href="#little-bottle"/></svg>拆开瓶中信</button>
   <div class="scene-picker">
    <span id="scene-title" aria-hidden="true">三亚 · 海岸</span>
    <span id="scene-description" class="visually-hidden"></span>
@@ -85,6 +106,7 @@
     <button id="scene-prev" aria-label="上一张照片"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h18"/></svg></button>
     <div class="slides">
      <button aria-label="查看三亚 · 海岸" aria-pressed="true"></button>
+     <button aria-label="查看《消失的她》灯塔取景地" aria-pressed="false"></button>
      <button aria-label="查看陵水 · 富力海洋世界" aria-pressed="false"></button>
      <button aria-label="查看陵水 · 火龙果采摘园" aria-pressed="false"></button>
      <button aria-label="查看陵水 · 黎安镇大学城" aria-pressed="false"></button>
@@ -94,7 +116,7 @@
      <button aria-label="查看万宁 · 日月湾" aria-pressed="false"></button>
      <button aria-label="查看海口 · 中山路" aria-pressed="false"></button>
     </div>
-    <span id="scene-index"><b>01</b><i>/</i><span>09</span></span>
+    <span id="scene-index"><b>01</b><i>/</i><span>10</span></span>
     <button id="scene-next" aria-label="下一张照片"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="m15 4 6 6-6 6M3 10h18"/></svg></button>
     <button id="play-scenes" aria-label="暂停轮播" data-state="pause"><svg viewBox="0 0 16 18" aria-hidden="true"><path class="pause-symbol" d="M5 3v12m6-12v12"/><path class="play-symbol" d="M3 3v12l10-6z"/></svg></button>
    </div>
@@ -104,7 +126,7 @@
 <section id="stay" class="stay frame">
  <div class="stay-picture">
   <img loading="lazy" class="tall" src="assets/fishing.webp" alt="椰林下，三亚海滩上停着一只木船">
-  <figure class="snapshot"><img loading="lazy" src="assets/cove.webp" alt="三亚太阳湾沙滩与椰树"><figcaption>Sanya, 2027</figcaption></figure>
+  <figure class="snapshot"><img loading="lazy" src="assets/our-beach.webp" alt="傍晚的沙滩上，子豪和馨恬与独角兽泳圈合影"><figcaption>Sanya, 2027</figcaption></figure>
   <div class="stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="orbit" d="M60,60m-47,0a47,47 0 1,1 94,0a47,47 0 1,1 -94,0"/></defs><text><textPath href="#orbit" textLength="292">C &amp; H AIRLINES　·　SYX　·　CH0301　·　</textPath></text><use href="#sun" x="29" y="29" width="62" height="60"/></svg></div>
  </div>
  <div class="info">
@@ -268,36 +290,102 @@
   <p class="notice" id="rsvp-status" role="status"></p>
  </div>
 </section>
-<section id="notes" class="notes">
- <div class="frame"><div class="notehead"><div><div class="eyebrow">POSTCARDS FROM YOU</div><h2>留一句话给我们。</h2></div><svg aria-hidden="true"><use href="#waves"/></svg></div>
- <div class="board-grid">
-  <form id="post" method="post">
-   <label>你的昵称 <small>选填</small><input name="nickname" autocomplete="off" maxlength="20" placeholder="不填就叫「匿名旅客」"></label>
-   <label>想说的话<textarea required name="message" rows="4" maxlength="280" placeholder="送一句祝福，或讲一件只有我们知道的趣事。"></textarea></label>
-   <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
-   <p class="note">昵称和留言对受邀宾客可见，与回执分开保存。请勿填写电话或行程。</p>
-   <button class="solid" type="submit" disabled>寄出留言</button>
-   <p class="notice" id="post-status" role="status"></p>
-  </form>
-  <div class="wall"><div class="wall-nav"><h3>海边留言板</h3><button class="link" id="reload">刷新</button></div><div id="posts" aria-live="polite"></div><button class="link" id="more" hidden>更多留言</button></div>
- </div></div>
+<section id="notes" class="notes" aria-labelledby="notes-heading">
+ <div class="frame">
+  <div class="notehead">
+   <div><div class="eyebrow">MESSAGE IN A BOTTLE</div><h2 id="notes-heading">留一句话给我们。</h2></div>
+   <svg aria-hidden="true"><use href="#waves"/></svg>
+  </div>
+  <div class="board-grid">
+   <form id="post" method="post">
+    <div class="stationery">
+     <div class="to-us" aria-hidden="true"><i>To</i> 子豪 &amp; 馨恬<svg viewBox="0 0 141 76"><use href="#postmark"/></svg></div>
+     <label><span class="visually-hidden">想说的话</span><textarea required name="message" rows="4" maxlength="280" placeholder="写下想说的话，装进漂流瓶，托海浪捎给我们吧。"></textarea></label>
+     <label class="pen-name"><i aria-hidden="true">From</i><span class="visually-hidden">你的昵称（选填）</span><input name="nickname" autocomplete="off" maxlength="20" placeholder="昵称，留空就叫「匿名旅客」"></label>
+    </div>
+    <label class="honey" aria-hidden="true">留空<input name="trap" tabindex="-1" autocomplete="off"></label>
+    <div class="launch">
+     <button class="solid" type="submit" disabled>寄出留言</button>
+     <p class="notice" id="post-status" role="status"></p>
+     <div class="drift" aria-hidden="true"><svg viewBox="0 0 240 240" overflow="visible">
+       <defs>
+        <linearGradient id="glass" x2="1" y2=".08">
+         <stop stop-color="#185660"/><stop offset=".04" stop-color="#52a8a6"/><stop offset=".11" stop-color="#a6e6da"/><stop offset=".21" stop-color="#e1ffef"/><stop offset=".33" stop-color="#a1d7c9"/>
+         <stop offset=".52" stop-color="#c6ebe0"/><stop offset=".76" stop-color="#79c1bb"/><stop offset=".91" stop-color="#3c928f"/><stop offset=".97" stop-color="#97d0bc"/><stop offset="1" stop-color="#20666f"/>
+        </linearGradient>
+        <linearGradient id="scroll"><stop stop-color="#b67842"/><stop offset=".12" stop-color="#e9ad65"/><stop offset=".35" stop-color="#fff1bc"/><stop offset=".61" stop-color="#fce4a2"/><stop offset=".9" stop-color="#cd9353"/><stop offset="1" stop-color="#d8ad80"/></linearGradient>
+        <linearGradient id="cork"><stop stop-color="#925325"/><stop offset=".28" stop-color="#eabb7a"/><stop offset=".8" stop-color="#bf7e41"/><stop offset="1" stop-color="#693f23"/></linearGradient>
+        <linearGradient id="sea-shadow"><stop stop-color="#518f91" stop-opacity="0"/><stop offset=".6" stop-color="#317580" stop-opacity=".4"/><stop offset="1" stop-color="#94cacc" stop-opacity="0"/></linearGradient>
+       </defs>
+       <g class="ripples">
+        <ellipse cx="112" cy="204" rx="96" ry="11" fill="url(#sea-shadow)"/>
+        <g stroke="#fffff4" stroke-width="2.3" stroke-linecap="round" opacity=".95">
+         <path d="M61 199c-51 3-38 11 5 13m-9 8c39 6 85 4 120-1m-14-3c34-2 63-10 33-14M27 193l35-3m133 3 32 2M12 217h27m100 13h33"/>
+         <path d="M21 205q-12 1-16 4m203 6 19-3m-20 13-10 1m-127 2-20-1" stroke-width="1.4"/>
+        </g>
+       </g>
+       <g class="float-glass">
+        <g transform="rotate(24 120 127)">
+         <g class="bottle-cork" stroke="#92603e" stroke-width="1">
+          <path d="M102 15h36l-4 32h-28Z" fill="url(#cork)"/><ellipse cx="120" cy="15" rx="18" ry="4.3" fill="#f0cb91"/>
+          <path d="M107 23h2m10-9 5 1m-7 14 2-2m8-6h1m4 2-1 3m-19-5h3" stroke-width="2"/>
+         </g>
+         <path d="M101 37q4 19-1 36c-5 13-24 13-25 38l1 88q0 14 44 14t44-14l1-88c-1-25-20-25-25-38q-5-17-1-36Z" fill="url(#glass)" stroke="#26666a" stroke-width="1.8" opacity=".95"/>
+         <path d="M81 106q38 9 78 0l-1 91q-39 11-76 0Z" fill="#17777a" opacity=".15"/>
+         <ellipse cx="120" cy="200" rx="42" ry="10" fill="#318785" opacity=".69"/>
+         <g class="bottle-scroll">
+          <g transform="rotate(-10 120 147)">
+           <rect x="103" y="95" width="33" height="103" rx="4" fill="url(#scroll)" stroke="#a67346" stroke-width="1"/>
+           <ellipse cx="119.5" cy="96" rx="16" ry="3" fill="#fff1c1" stroke="#a67346"/>
+           <ellipse cx="118" cy="96" rx="8" ry="1.6" stroke="#ae8458" stroke-width="1.6"/>
+           <path d="M126 99v92m-18-82h8m-9 5h14m-10 5h8m-12 6h10m-7 4h9m-11 40h14m-12 6h11m-13 5h10" stroke="#a96e3f" stroke-width="1.25" opacity=".65"/>
+           <path d="M102 144q19 7 35 1m-35 3q19 7 35 1" stroke="#bc492b" stroke-width="3.2"/>
+           <path d="M113 148c-19-3-17-23 0 0 8-22 23-7 0 0q-13 7-11 19m11-19q6 12 14 11" stroke="#ae4322" stroke-width="2.2"/>
+          </g>
+         </g>
+         <path d="M81 100q25-10 76-4l3 102q-35 12-79-1z" fill="url(#glass)" opacity=".15"/>
+         <path d="M110 50v18c0 19-23 20-23 43v57m0 8v10" stroke="white" opacity=".85" stroke-linecap="round" stroke-width="5"/>
+         <path d="M147 94q10 11 9 24l-1 64M89 203q12 5 34 4" stroke="#defff5" stroke-linecap="round" stroke-width="2.6" opacity=".91"/>
+         <path d="M97 31q23-4 46 0l-.5 11q-19 5-45 0z" stroke="#357c75" stroke-width="2" fill="url(#glass)"/>
+         <path d="M100 33q19-3 37 0m-31 4v4" stroke="#fafff4" stroke-linecap="round" stroke-width="2.4"/>
+         <path d="M101 53q15 5 37 1m-37 4q15 5 37 1" stroke="#935d34" stroke-width="3.4"/>
+         <path d="M101 52q15 5 37 1m-37 4q15 5 37 1" stroke="#f7cc88" stroke-width="2"/>
+        </g>
+       </g>
+       <path d="M68 197q12-4 19 3t20 1q10-5 25 1t30-1" stroke="#f4fffb" stroke-width="3" stroke-linecap="round"/>
+       <path d="M49 209q28 1 38-1m27 8q21-1 34-4" stroke="#f3fffc" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+</div>
+    </div>
+    <p class="note">昵称和留言对受邀宾客可见，与回执分开保存。请勿填写电话或行程。</p>
+   </form>
+   <div class="wall">
+    <div class="wall-nav"><h3>漂到岸边的信</h3><button class="link" id="reload">刷新</button></div>
+    <div id="posts" aria-live="polite"></div><button class="link" id="more" hidden>更多留言</button>
+   </div>
+  </div>
+ </div>
 </section>
 </main>
 <footer><div class="end"><span>See you by the sea</span><p>陈子豪　&amp;　黄馨恬</p></div><div class="base"><span>CH0301　 /　 2027</span><button data-open="photos">摄影与署名</button><button type="button" id="exit-island">退出海岛</button><a href="#top">回到顶部</a></div></footer>
-<dialog id="letter" aria-label="瓶中信"><button class="close" aria-label="收起瓶中信">×</button>
- <svg aria-hidden="true"><use href="#sun"/></svg>
- <p>“于是我似乎看到多年以后，你站在一扇蓝色的大门前，下午三点的阳光，你仍有几颗青春痘，你笑着，我跑向你问你好不好，你点点头。</p>
- <p>三年五年以后，甚至更久更久以后，我们会变成什么样的大人呢？是体育老师，还是我妈？</p>
- <p>虽然我闭着眼睛，也看不见自己，但是我却可以看见你。”</p>
- <p>三月，海棠湾见。</p>
- <img loading="lazy" src="assets/signed.webp" width="210" alt="陈子豪与黄馨恬">
+<dialog id="letter" aria-label="瓶中信">
+ <div class="letter-paper">
+  <button class="close" type="button" aria-label="收起瓶中信">×</button>
+  <div class="letter-head" aria-hidden="true"><i>Dear friend,</i><svg viewBox="0 0 141 76"><use href="#postmark"/></svg></div>
+  <figure aria-live="polite" aria-atomic="true">
+   <blockquote id="letter-quote">“虽然我闭着眼睛，也看不见自己，但是我却可以看见你。”</blockquote>
+   <figcaption id="letter-film">——《蓝色大门》</figcaption>
+  </figure>
+  <div class="sign-off">三月，海棠湾见。<img loading="lazy" src="assets/signed.webp" width="860" height="157" alt="陈子豪与黄馨恬"></div>
+ </div>
+ <button id="another-letter" type="button" hidden><svg aria-hidden="true" viewBox="0 0 50 52"><use href="#little-bottle"/></svg>再拆一封</button>
 </dialog>
-<dialog id="photos" aria-label="摄影与署名"><button class="close" aria-label="关闭署名">×</button><h3>岛上的光影</h3><p class="note">首页从富力海洋世界到瀚海银滩的六张照片，来自子豪和馨恬的旅行相册。其余实拍来源见下方，点击署名可查看原作。</p><div id="credits">
+<dialog id="photos" aria-label="摄影与署名"><button class="close" aria-label="关闭署名">×</button><h3>岛上的光影</h3><p class="note">首页从灯塔到瀚海银滩的七张照片，还有拍立得里的海边合影，都来自子豪和馨恬的旅行相册。其余实拍来源见下方，点击署名可查看原作。</p><div id="credits">
    <p><span>三亚</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-beach-with-a-boat-in-the-distance-7E1vj3kMSGI">krzhck</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>万宁日月湾</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/people-walking-on-beach-during-daytime-04Yu3D4AKLk">Yuyang Liu</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>三亚</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-boat-sitting-on-top-of-a-sandy-beach-ngtraSWHVnw">Conny Schneider</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>三亚</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/multiple-lines-of-blue-ocean-waves-r1UTkCUIhJQ">Rynco Maekawa</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
-   <p><span>三亚太阳湾</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-sandy-beach-with-palm-trees-and-blue-water-cuvSyTHb6_8">carl wong</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
+   <p><span>瓶中信 · 纸纹</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/a-piece-of-brown-paper-that-has-been-wrinkled-FSuGKDspBQo">engin akyurt</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>海口美兰街市</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/person-riding-on-carriage-PF0E2lrI0Rg">Agathè Lov</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>
    <p><span>海口中山路黄昏</span><a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Zhongshan_Road_at_dusk.jpg">Renek78</a><a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
    <p><span>生蚝拼盘 · 意大利奥尔蒂贾</span><a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/fresh-oysters-on-crushed-ice-DQeERqerU6M">Arno Senoner</a><a target="_blank" rel="noreferrer" href="https://unsplash.com/license">Unsplash</a></p>

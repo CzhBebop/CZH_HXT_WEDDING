@@ -1,0 +1,267 @@
+/* The beacon sits at 22% of the landscape photo. Keep it just left of centre on phones. */
+.scenery .lighthouse img {object-position: 17.5% 77%}
+.snapshot img {object-position: 54% 67%}
+.letter-link {gap: 8px; white-space: nowrap}
+.letter-link svg {width: 40px; height: 44px; filter: drop-shadow(0 1px 3px #04333b70)}
+.letter-link:hover svg {transform: rotate(10deg) translateY(-2px)}
+@media(max-width:700px) {
+  .letter-link {letter-spacing: .05em; gap: 5px}
+  .letter-link svg {width: 32px; height: 39px}
+}
+@media(max-width:365px) {
+  .hero-bottom {padding-inline: 4%}
+  .letter-link {gap: 2px; letter-spacing: 0}
+  .letter-link svg {width: 29px}
+  .scene-controls button {width: 29px}
+}
+
+/* A single sheet of warm, creased paper above the sea. */
+#letter {
+  width: min(485px, 92vw);
+  max-height: 93vh;
+  max-height: 93dvh;
+  padding: 0;
+  margin: auto;
+  background: transparent;
+  color: #253f3c;
+  font: 400 16px/1.75 var(--song);
+  overflow: auto;
+  scrollbar-width: thin;
+  filter: drop-shadow(0 16px 21px #00263659);
+}
+#letter::backdrop {background: #032d3bbd; backdrop-filter: blur(9px)}
+.letter-paper {
+  position: relative;
+  isolation: isolate;
+  padding: 49px clamp(28px, 8.3vw, 51px) 41px;
+  background: #f5dfb8;
+  clip-path: polygon(.4% .6%,8% .1%,17% .5%,35% 0,51% .35%,68% .15%,84% .58%,99.7% .25%,
+    99.45% 12%,100% 29%,99.65% 48%,99.94% 72%,99.6% 92%,99.8% 99.55%,89% 100%,71% 99.48%,
+    59% 99.8%,43% 99.6%,22% 100%,13% 99.54%,.3% 99.88%,0 80%,.4% 65%,.12% 51%,.42% 33%,0 16%);
+}
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url(assets/kraft.webp) 50% 50% / cover;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: grayscale(.83) brightness(2.05);
+  opacity: .55;
+}
+.letter-paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 52% 42%, #fff2da85, #ffedce44 56%, transparent 85%);
+  box-shadow: inset 0 0 24px #82481624;
+}
+#letter .close {top: 3px; right: 3px; color: #594328; font: 300 26px/44px Georgia, serif; z-index: 1}
+#letter .close:focus-visible {outline-offset: -6px}
+.letter-head, .to-us {display: flex; align-items: center; gap: 12px; position: relative}
+.letter-head i {font: 400 clamp(39px, 10vw, 53px)/1 var(--script); transform: rotate(-5deg); color: #824126}
+#letter .letter-head svg, .to-us svg {
+  width: 31%;
+  height: auto;
+  aspect-ratio: 141/76;
+  margin: 0 0 0 auto;
+  color: #995132;
+  opacity: .83;
+  transform: rotate(10deg);
+}
+#letter figure {margin: 28px 0 36px; padding: 0}
+#letter-quote {
+  margin: 0 -.42em;
+  font: 400 clamp(15px,4.6vw,22px)/1.95 var(--song);
+  white-space: pre-line;
+  letter-spacing: .023em;
+  display: grid;
+  place-content: center;
+  min-height: 5.85em;
+  text-wrap: balance;
+  line-break: strict;
+}
+#letter-film {margin-top: 14px; font: 400 14px/1.65 var(--song); letter-spacing: .09em; color: #664a36; text-align: right}
+.sign-off {position: relative; padding-top: 20px; font-size: 17px; letter-spacing: .16em}
+.sign-off::before {content: ""; display: block; width: 42px; border-top: 1px solid #86694591; position: absolute; top: 0; left: calc(50% - 21px)}
+#letter .sign-off img {width: min(220px,80%); height: auto; margin: 14px auto 0; mix-blend-mode: multiply}
+#another-letter {
+  color: #fffae9; background: #08343d85; border: 1px solid #fff7dc94;
+  display: flex; align-items:center; justify-content: center;
+  gap: 7px; border-radius: 40px; font: 16px/1.5 var(--song);
+  padding: 7px 20px 7px 14px; letter-spacing: .14em; min-height: 46px;
+  margin: 20px auto 8px;
+}
+#another-letter:hover {background: #0e454c; color: var(--lemon)}
+#another-letter svg {width: 29px; height: 29px; margin: 0}
+@media(max-width:550px), (max-height:625px) {
+  .letter-paper {padding-block: 41px 31px}
+  #letter figure {margin: 24px 0}
+  #letter-quote {line-height: 1.82; min-height: 5.46em}
+  .sign-off {font-size: 16px}
+  #letter-film {margin-top: 10px; font-size: 13px}
+}
+@media(max-height:625px) {
+  .letter-paper {padding-block: 32px 24px}
+  .letter-head i {font-size: 34px}
+  #letter .letter-head svg {width: 85px}
+  #letter figure {margin: 14px 0}
+  #letter-quote {font-size: 17px; line-height: 1.75; min-height: 3.5em}
+  #letter .sign-off img {width: 158px; margin-top: 8px}
+  #another-letter {margin-top: 11px}
+}
+
+/* The writing desk and the letters that have drifted ashore. */
+.notes {
+  overflow: clip;
+  background: radial-gradient(ellipse at 11% 12%, #f0f8f7aa, transparent 55%),
+              linear-gradient(154deg, #d5e9ee, #c8e6e6 80%, #c2e3e3);
+}
+.notes .eyebrow {font-size: 12px; letter-spacing: .23em; color: #406e71; margin-bottom: 12px}
+.notehead > svg {color: #4b8588}
+.notes .board-grid {
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  gap: clamp(44px, 8vw, 118px);
+  padding: clamp(35px, 4vw, 62px) 0 0;
+}
+#post {position: relative; min-width: 0; --edge: clamp(25px, 3.2vw, 56px)}
+.stationery {
+  position: relative;
+  isolation: isolate;
+  padding: 26px var(--edge) 34px;
+  color: #214b50;
+  box-shadow: 0 9px 25px #14505b12, 0 1px 2px #12373609;
+}
+.stationery::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 2px -2px -3px -2px;
+  background: #faf4e4;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 6px 16px #0f4d5516;
+}
+.stationery::before {
+  background: linear-gradient(#fffaf0ee,#fffaf0ec), url(assets/kraft.webp) center/cover;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  box-shadow: 0 1px 7px #0f4d5512;
+}
+.to-us {font: 400 clamp(19px,1.6vw,24px)/1.5 var(--song); letter-spacing: .08em}
+.to-us i, .pen-name i {font: 400 40px/1 var(--script); letter-spacing: 0; margin-right: 3px}
+.to-us svg {width: min(113px, 33%); color: #a45135; transform: rotate(9deg)}
+#post .stationery label {margin: 0}
+#post textarea, #post .pen-name input {
+  color: #204347; font-family: var(--song); font-size: 17px; line-height: 36px; letter-spacing: .03em;
+  border: 0; border-radius: 0; padding: 0; margin: 0; width: 100%;
+}
+#post textarea {
+  background: repeating-linear-gradient(transparent 0 35px, #89a9a563 35px 36px);
+  height: 144px; min-height: 108px; margin: 20px 0;
+}
+#post textarea::placeholder,#post input::placeholder {color: #546f6e; font-size: 16px; opacity: 1}
+#post .pen-name {display: flex; align-items: center; gap: 11px; padding-right: 14%}
+#post .pen-name i {font-size: 35px}
+#post .pen-name input {border-bottom: 1px solid #89a9a563; min-width: 0}
+#post .pen-name input::placeholder {font: 14px/36px Arial,sans-serif; letter-spacing: 0}
+#post :is(input,textarea):focus-visible {outline: 1px dashed #38706f; outline-offset: 4px}
+.launch {position: relative; min-height: 136px; padding: 0 32% 0 0}
+.launch .solid {margin-top: 32px; padding: 12px 27px; width: auto; display: inline-flex; align-items: center; justify-content: center; gap: 11px; letter-spacing: .1em}
+.launch .solid::after {content: ""; width: 23px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1 7h22m-7-6 7 6-7 6' fill='none' stroke='%23fffde9' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.launch .notice {margin: 14px 0; line-height: 1.6}
+#post > .note {font-size: 13px; letter-spacing: .02em; color: #3a5f61}
+.drift {
+  pointer-events: none;
+  position: absolute;
+  right: -5%; top: 0;
+  transform: translateY(-42%);
+  width: min(39%,226px);
+  filter: drop-shadow(3px 5px 3px #245b6016);
+}
+.float-glass {transform-origin: 104px 202px; animation: drift 6s ease-in-out infinite}
+@keyframes drift {0%,100% {transform: rotate(-2deg)} 50% {transform: translateY(-4px) rotate(2deg)}}
+@keyframes drop-in {
+  0%, 8% {transform: translate(-102px,-136px) rotate(-40deg) scale(.75); opacity: 0}
+  18% {transform: translate(-75px,-163px) rotate(-26deg) scale(.75); opacity: 1}
+  33% {transform: translateY(-163px) rotate(10deg) scaleX(.72)}
+  54% {transform: translateY(-42px) rotate(10deg) scaleX(.72)}
+  65% {transform: translateY(2px)}
+  78%,100% {transform: none}
+}
+@keyframes open-cork {
+  0%,75%,100% {transform: none}
+  15%,59% {transform: translate(46px,-6px) rotate(29deg)}
+}
+@keyframes sail {
+  0%,65% {transform: none}
+  80% {transform: translateY(5px) rotate(6deg)}
+  90% {transform: translateY(-6px) rotate(-4deg)}
+  100% {transform: none}
+}
+@keyframes tide {
+  0%,62%,100% {transform: none; opacity: 1}
+  87% {transform: scale(1.28,1.22); opacity: .65}
+}
+.bottle-sent .float-glass {animation: sail 2.4s ease-in-out}
+.bottle-sent .bottle-scroll {transform-origin: 120px 145px; animation: drop-in 2.4s ease-in-out}
+.bottle-sent .bottle-cork {transform-origin: 120px 23px; animation: open-cork 2.4s ease-in-out}
+.bottle-sent .ripples {transform-origin: 120px 200px; animation: tide 2.4s ease-in-out}
+.notes .wall {
+  padding: 0 12px 12px;
+  margin: 0 -12px;
+  background: none;
+  box-shadow: none;
+  max-height: 568px;
+  scrollbar-color: #64989966 transparent;
+  scrollbar-width: thin;
+}
+.wall-nav {border: none; padding: 0 0 6px}
+.wall-nav h3 {font-size: 23px; letter-spacing: .05em}
+.wall-nav .link {padding-block: 5px}
+#posts article {
+  position: relative;
+  margin-top: 15px;
+  padding: 21px clamp(22px, 2.25vw, 36px) 24px;
+  background: #fffdf6;
+  box-shadow: 1px 5px 10px #123f4409;
+  border: 0;
+}
+#posts article::after {content: ""; position: absolute; right: 0; bottom: 0; border: 8px solid #ede7d7; border-color: #e7e1cf #cbe6e6 #cbe6e6 #e7e1cf}
+#posts article:nth-child(even) {background: #f5faf7}
+#posts article header {align-items: center; font-weight: 400; margin-bottom: 10px}
+#posts article b {font-weight: 500; color: #19595d}
+#posts article b::before {content: "From"; display: inline-block; font: 26px/1 var(--script); color: #895140; margin-right: 10px; transform: rotate(-5deg)}
+#posts article time {font: 13px/1.5 Arial, sans-serif; letter-spacing: .035em}
+#posts article p {white-space: pre-wrap; letter-spacing: .02em}
+@media(max-width: 980px) {
+  #post {--edge: 23px}
+  .notes .board-grid {gap: 6vw}
+  #post .pen-name {padding-right: 9%}
+}
+@media(max-width: 790px) {
+  #notes {padding-block: 68px}
+  .notes .wall {margin-top: 48px}
+  .stationery {padding-block: 23px 31px}
+  .launch {min-height: 110px}
+  .launch .solid {font-size: 15px; padding: 12px 24px; min-height: 47px}
+  #post textarea {font-size: 16px; margin: 16px 0 20px}
+  #post .pen-name {gap: 5px; padding-right: 12%}
+  #post .pen-name i {font-size: 32px}
+  #post .pen-name input::placeholder {font-size: 13px}
+  #post > .note {letter-spacing: 0}
+  .drift {width: min(42%,191px); right: -6%; transform: translateY(-43%)}
+  .notes .eyebrow {letter-spacing: .18em}
+  #notes .board-grid {padding-top: 31px}
+  .wall-nav h3 {font-size: 21px}
+  #posts article {padding: 19px 20px}
+  #posts article p {font-size: 16px}
+}
+@media(max-width: 380px) {
+  #post {--edge: 16px}
+  #post .pen-name {padding-right: 0}
+  .notehead > svg {width: 33px}
+  .to-us {font-size: 17px; gap: 8px}
+  .launch .solid {font-size: 14px; padding-inline: 18px}
+  .drift {right: -4%; transform: translateY(-38%)}
+}
