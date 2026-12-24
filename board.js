@@ -266,25 +266,31 @@
  id('before').onclick = () => list(page-1,'turn')
  id('after').onclick = () => list(page+1,'turn')
  const large = id('large'), download = id('download')
+ let request, shareFile, objectURL
  // Save the exact signed JPEG already approved and displayed, never a path to storage.
  const ios = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
  const inWeChat = /MicroMessenger/i.test(navigator.userAgent)
+ function shareablePhoto(bytes) {
+  if ((ios || inWeChat) && navigator.canShare && navigator.share) {
+   try {
+    const file = new File([bytes],download.download,{type:'image/jpeg'})
+    if (navigator.canShare({files:[file]})) return file
+   } catch {}
+  }
+  return null
+ }
  download.onclick = async event => {
   if (!active || !viewer.hasAttribute('open') || download.hidden || large.hidden) {
    event.preventDefault()
    return
   }
   // iOS lets the guest save to Photos via the native share sheet.
-  if ((ios || inWeChat) && navigator.canShare && navigator.share) {
+  if (shareFile) {
    const ticket = looking
+   event.preventDefault()
    try {
-    const bytes = Uint8Array.from(atob(large.src.split(',')[1]), char => char.charCodeAt(0))
-    const file = new File([bytes],download.download,{type:'image/jpeg'})
-    if (navigator.canShare({files:[file]})) {
-     event.preventDefault()
-     await navigator.share({files:[file]})
-     return
-    }
+    await navigator.share({files:[shareFile]})
+    return
    } catch (error) {
     if (ticket !== looking || error.name === 'AbortError') return
    }
@@ -295,6 +301,8 @@
  }
  function blankPhoto() {
   ++looking
+  request?.abort()
+  request = shareFile = null
   lookingAt?.panel.remove()
   lookingAt = null
   download.hidden = true
@@ -302,6 +310,8 @@
   say('save-tip')
   large.hidden = true
   large.removeAttribute('src')
+  if (objectURL) URL.revokeObjectURL(objectURL)
+  objectURL = null
   large.alt = ''
   id('reload').hidden = true
   for (const key of ['author','story','position','loading']) id(key).textContent = ''
@@ -316,15 +326,36 @@
   id('position').textContent = ((page-1)*6+i+1) + ' / ' + total
   say('loading','正在加载照片…')
   try {
-   const result = await window.weddingRequest('/guest/photo',{id:item.id})
+   request = new AbortController()
+   const result = await window.weddingRequest('/guest/photo',{id:item.id,signal:request.signal})
    if (result.state !== 'published' || !result.photo) throw Error()
    if (ticket !== looking || !viewer.hasAttribute('open')) return
-   large.src = jpeg(result.photo)
+   download.download = 'CH0301-' + item.id.replace(/[^a-z0-9]/gi,'').slice(0,12) + '.jpg'
+   if (result.photo instanceof Blob) {
+    shareFile = shareablePhoto(result.photo)
+    if (inWeChat && !shareFile) {
+     // Keep long-press save working in embedded browsers without native file sharing.
+     const data = await new Promise((resolve,reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result)
+      reader.onerror = reader.onabort = () => reject(Error())
+      reader.readAsDataURL(result.photo)
+     })
+     if (ticket !== looking || !viewer.hasAttribute('open')) return
+     large.src = data
+    } else {
+     objectURL = URL.createObjectURL(result.photo)
+     large.src = objectURL
+    }
+   } else {
+    large.src = jpeg(result.photo)
+    if ((ios || inWeChat) && navigator.canShare && navigator.share)
+     shareFile = shareablePhoto(Uint8Array.from(atob(result.photo), char => char.charCodeAt(0)))
+   }
    if (large.decode) await large.decode()
    if (ticket !== looking || !viewer.hasAttribute('open')) return
    large.alt = result.caption || result.name + '拍摄的照片'
    large.hidden = false
-   download.download = 'CH0301-' + item.id.replace(/[^a-z0-9]/gi,'').slice(0,12) + '.jpg'
    download.href = large.src
    download.hidden = false
    id('author').textContent = '摄影 · ' + result.name
