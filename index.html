@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="arrival.css?v=party-1">
 <link rel="stylesheet" href="music.css?v=party-1">
 <link rel="stylesheet" href="bottles.css?v=glass-1">
-<link rel="stylesheet" href="days.css?v=paws-1">
+<link rel="stylesheet" href="days.css?v=paws-2">
 <script src="island.js?v=live-3" defer></script>
 <script src="transfers.js?v=reef-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
@@ -27,7 +27,7 @@
 <script src="album.js?v=1" defer></script>
 <script src="music.js?v=party-1" defer></script>
 <script src="bottles.js?v=glass-1" defer></script>
-<script src="days.js?v=bay-1" defer></script>
+<script src="days.js?v=paws-2" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,6 +35,10 @@
   <g transform="rotate(-9 12 12)" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
    <path d="M4 3h16v12l-6 6H4z" fill="#fffdf4"/><path d="M8 8h8m-8 4h5m7 3h-6v6" />
   </g>
+ </symbol>
+ <symbol id="pet-love" viewBox="0 0 128 102">
+  <path fill="#df7160" stroke="#fffef8" stroke-width="7" stroke-linejoin="round" d="M66 80C54 72 13 39 39 23Q55 14 66 33Q84 9 99 28C114 48 77 72 66 80Z"/>
+  <path fill="#ffe18c" stroke="#fffef8" stroke-width="4" stroke-linejoin="round" d="M17 53Q20 70 33 72Q20 74 17 91Q14 74 2 72Q14 70 17 53ZM108 54Q111 67 121 69Q111 71 108 84Q105 71 95 69Q105 67 108 54Z"/>
  </symbol>
  <symbol id="day-plane" viewBox="0 0 32 32"><path d="m3 17 10-2L24 5q5-4 4 1c0 2-4 6-7 9l-1 12-3 2-3-10-6 3-1 4-2-1-2-6zM13 15 4 9l4-1 9 3"/></symbol>
  <symbol id="day-key" viewBox="0 0 32 32"><circle cx="21.4" cy="10.7" r="7"/><circle cx="23.5" cy="8.6" r="1.35"/><path d="m16.5 15.6-13 13m3-3 3 3 2-2-3-3m3-3 2.8 2.8"/></symbol>
@@ -439,17 +443,20 @@
    <div class="day-scene">
     <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#fronds"/></svg>
     <h3 id="sunday-title" tabindex="-1"><i lang="en">Sunday</i><time datetime="2027-02-28">2 月 28 日　周日</time></h3>
-    <figure class="day-pet">
+    <button type="button" class="day-pet" aria-label="换一张喳喳的照片">
      <svg viewBox="0 0 400 348" role="img" aria-label="歪着头、露出小爪子的蓝眼睛猫咪">
       <defs>
+       <path data-photo="assets/zhazha-nap.webp" data-alt="枕着毯子熟睡的喳喳" d="M31 279Q33 251 115 227Q119 181 145 158L143 156Q160 146 168 109C163 87 164 50 180 41Q204 61 220 84Q233 101 277 124L273 127Q319 145 322 193L319 190Q334 238 316 269Q304 286 278 286Q242 279 179 301L132 294Q78 298 31 279Z"/>
+       <path data-photo="assets/zhazha-stretch.webp" data-alt="仰着脸举起两只小爪子的喳喳" d="M41 177L27 110Q18 87 42 69Q61 61 73 76Q88 73 103 96Q123 84 169 88Q187 65 207 64Q215 76 205 121Q212 146 207 178L232 214Q251 207 299 162Q315 137 347 141C380 140 384 165 364 184Q356 192 331 194Q312 197 301 218L254 274L249 289Q224 337 146 328Q60 317 52 269L41 224Z"/>
        <path id="zhazha-edge" d="M109 165 Q133 136 161 124 L158 122 Q177 117 196 105 Q207 100 226 103 C240 72 251 24 272 21 C298 18 319 89 306 132 Q348 151 350 202 L347 201 L349 233 C374 233 385 264 370 289 Q351 322 302 325 C263 331 224 320 195 321 Q138 325 115 294 Q99 265 104 222 Q59 209 25 175 Q20 168 38 164 Q69 155 109 165Z"/>
        <clipPath id="zhazha-mask"><use href="#zhazha-edge"/></clipPath>
       </defs>
       <use href="#zhazha-edge" class="pet-rim"/>
       <image href="assets/zhazha.webp" width="400" height="348" clip-path="url(#zhazha-mask)"/>
+      <use class="pet-love" href="#pet-love" x="15" y="26" width="128" height="102"/>
      </svg>
-     <figcaption><svg aria-hidden="true"><use href="#paw"/></svg>喳喳</figcaption>
-    </figure>
+     <span class="pet-name"><svg aria-hidden="true"><use href="#paw"/></svg>喳喳</span>
+    </button>
    </div>
    <div class="day-copy">
     <section>
@@ -488,17 +495,21 @@
    <div class="day-scene">
     <svg viewBox="0 0 520 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#coastline"/><use href="#festoon"/></svg>
     <h3 id="monday-title" tabindex="-1"><i lang="en">Monday</i><time datetime="2027-03-01">3 月 1 日　周一</time></h3>
-    <figure class="day-pet">
+    <button type="button" class="day-pet" aria-label="换一张巧克力的照片">
      <svg viewBox="0 0 400 322" role="img" aria-label="抬着头笑的棕色小狗">
       <defs>
+       <path data-photo="assets/chocolate-nap.webp" data-alt="把鼻子凑近镜头打盹的巧克力" d="M44 205Q43 152 77 123L73 119L106 106L92 93L127 95L114 78L149 90L147 70L161 78L178 55L187 72L196 49L205 75L226 57L222 82Q266 65 300 85Q358 58 374 97Q355 110 332 112L325 139Q303 154 321 167L315 168Q327 187 307 227Q297 287 239 292L214 305Q141 321 96 284Q49 268 44 205Z"/>
+       <path data-photo="assets/chocolate-tilt.webp" data-alt="歪着头看你的巧克力" d="M54 149Q71 92 160 80Q183 46 237 40L234 37Q252 28 286 39L283 34Q342 49 368 100Q394 137 382 175L378 171Q393 203 386 274Q376 307 347 296L339 301Q313 291 289 270Q250 312 212 301Q166 301 144 277Q128 253 126 199L130 188Q84 187 54 149Z"/>
+       <path data-photo="assets/chocolate-look.webp" data-alt="坐在窝里望着镜头的巧克力" d="M32 167Q37 112 121 92Q148 54 199 55L196 51L224 57L222 53Q289 69 310 139Q358 151 366 202L362 199Q378 236 340 250Q300 270 263 252Q243 285 195 285L199 281Q145 285 103 217Q75 216 45 197L48 195Q29 186 32 167Z"/>
        <path id="chocolate-edge" d="M100 158 Q120 110 132 84 Q142 60 176 47 L171 44 Q204 29 220 26 L217 22 Q270 19 295 32 L295 28 C355 49 358 87 361 134 L379 171 L374 169 C385 194 377 215 365 234 Q359 272 326 289 Q311 310 283 304 L285 308 Q260 302 237 295 Q197 315 155 295 L155 299 Q132 287 122 270 Q86 299 45 275 L47 271 Q24 263 21 248 L25 249 Q21 221 74 181Z"/>
        <clipPath id="chocolate-mask"><use href="#chocolate-edge"/></clipPath>
       </defs>
       <use href="#chocolate-edge" class="pet-rim"/>
       <image href="assets/chocolate.webp" width="400" height="322" clip-path="url(#chocolate-mask)"/>
+      <use class="pet-love" href="#pet-love" x="8" y="30" width="128" height="102"/>
      </svg>
-     <figcaption><svg aria-hidden="true"><use href="#paw"/></svg>巧克力</figcaption>
-    </figure>
+     <span class="pet-name"><svg aria-hidden="true"><use href="#paw"/></svg>巧克力</span>
+    </button>
    </div>
    <div class="day-copy">
     <section>

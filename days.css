@@ -118,17 +118,39 @@
 /* The edge of each portrait follows the pet's ears and paws in the original photo. */
 .day-pet {
   position: absolute;
+  z-index: 1;
+  display: block;
+  appearance: none;
+  margin: 0;
   bottom: -33px;
   right: 4.8%;
   width: 23%;
   transform: rotate(4deg);
   filter: drop-shadow(0 2px 2px #2e37332b);
-  pointer-events: none;
 }
 #plan-monday .day-pet {transform: rotate(-4deg)}
-.day-pet > svg {width: 100%; height: auto; overflow: visible}
+.day-pet:focus-visible {outline: 2px dashed var(--day-ink); outline-offset: 3px; border-radius: 18%}
+.day-pet > svg {width: 100%; height: auto; overflow: visible; transform-origin: 50% 88%}
 .pet-rim {fill: #fffef8; stroke: #fffef8; stroke-width: 26; stroke-linejoin: round}
-.day-pet figcaption {
+.pet-love {opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none}
+@media (prefers-reduced-motion: no-preference) {
+  .day-pet.is-popping > svg {animation: pet-hop .48s ease-out}
+  .day-pet.is-popping .pet-love {animation: pet-heart .55s ease-out}
+  @keyframes pet-hop {
+    0%,100% {transform: none}
+    14% {transform: scale(1.05,.88) rotate(3deg)}
+    43% {transform: translateY(-7%) rotate(-8deg) scale(1.05,1.1)}
+    70% {transform: rotate(4deg) scale(1.03,.97)}
+    87% {transform: rotate(-2deg)}
+  }
+  @keyframes pet-heart {
+    0%,14% {opacity: 0; transform: translateY(45%) rotate(8deg) scale(.3)}
+    40% {opacity: 1; transform: translateY(0) rotate(-12deg) scale(1.09)}
+    68% {opacity: 1}
+    100% {opacity: 0; transform: translateY(-45%) rotate(-20deg) scale(.7)}
+  }
+}
+.pet-name {
   width: max-content;
   position: relative;
   display: flex;
@@ -144,8 +166,8 @@
   clip-path: polygon(0 2%,100% 0%,97% 24%,100% 48%,97% 73%,100% 98%,0 100%,3% 73%,0 49%,3% 24%);
   transform: rotate(-8deg);
 }
-#plan-monday .day-pet figcaption {transform: rotate(7deg); margin-top: -5%}
-.day-pet figcaption svg {width: 1em; height: 1em; transform: rotate(-18deg)}
+#plan-monday .pet-name {transform: rotate(7deg); margin-top: -5%}
+.pet-name svg {width: 1em; height: 1em; transform: rotate(-18deg)}
 .day-scene h3 {
   position: absolute;
   top: 12%;
@@ -227,7 +249,7 @@
 @media(max-width:365px) {
   #day-note article {--gutter: 17px}
   .day-pet {width: 21.5%; right: 6.5%}
-  .day-pet figcaption {padding-inline: 7px; gap: 3px}
+  .pet-name {padding-inline: 7px; gap: 3px}
   .day-copy h4 {font-size: 16px}
   .day-copy aside h4 {font-size: 15px; letter-spacing: 0}
   .day-copy h4 small {font-size: 13px}
