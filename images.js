@@ -163,23 +163,6 @@
     return result;
   }
 
-  function sign(sheet, name) {
-    const author = Array.from(String(name || '').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, '').trim()).slice(0, 24).join('');
-    const label = author ? '岛上见闻 · ' + author : '岛上见闻';
-    const {width, height} = sheet;
-    const ctx = sheet.getContext('2d');
-    const size = Math.min(height / 12, Math.max(width, height) * 0.022);
-    const margin = Math.min(width * 0.035, size * 1.2);
-    ctx.font = '500 ' + size + 'px "Songti SC", "Noto Serif CJK SC", "PingFang SC", serif';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    ctx.shadowColor = 'rgba(12,34,39,.78)';
-    ctx.shadowBlur = size * 0.21;
-    ctx.shadowOffsetY = size * 0.05;
-    ctx.fillStyle = 'rgba(255,253,245,.90)';
-    ctx.fillText(label, width - margin, height - margin, width * 0.58);
-  }
-
   async function encode(sheet, quality) {
     const blob = await new Promise(resolve => sheet.toBlob(resolve, 'image/jpeg', quality));
     if (!blob || !blob.size || blob.type !== 'image/jpeg') throw new Error(failed);
@@ -242,7 +225,7 @@
     }
   }
 
-  window.prepareIslandPhoto = async function prepareIslandPhoto(file, mode, name = '') {
+  window.prepareIslandPhoto = async function prepareIslandPhoto(file, mode) {
     if (mode !== 'board' && mode !== 'portrait') throw new Error('请选择照片用途。');
     const board = mode === 'board';
     const hd = window.islandHD === true;
@@ -254,7 +237,6 @@
       if (source.close) source.close();
       if (source instanceof HTMLCanvasElement) source.width = 0;
       source = null;
-      if (board) sign(display, name);
       thumbnail = resize(display, 384);
       const thumb = await jpeg(thumbnail, 38 * KiB, 0.81);
       thumbnail.width = 0;

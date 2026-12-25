@@ -267,7 +267,7 @@
  id('after').onclick = () => list(page+1,'turn')
  const large = id('large'), download = id('download')
  let request, shareFile, objectURL
- // Save the exact signed JPEG already approved and displayed, never a path to storage.
+ // Save the same approved JPEG that is on display. The byline stays outside the image.
  const ios = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
  const inWeChat = /MicroMessenger/i.test(navigator.userAgent)
  function shareablePhoto(bytes) {
@@ -478,7 +478,7 @@
    entry.status.className = ''
    entry.status.textContent = '处理中…'
    try {
-    const {photo,thumb} = await window.prepareIslandPhoto(entry.file,'board',author)
+    const {photo,thumb} = await window.prepareIslandPhoto(entry.file,'board')
     if (ticket !== session) return
     entry.img.src = jpeg(thumb); entry.img.hidden=false
     entry.status.textContent = '上传中…'

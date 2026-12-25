@@ -123,7 +123,7 @@ function ask(action,single){
   const count=picked.length;
   const who=count===1?'「'+(picked[0].name||'宾客')+'」的照片':count+' 张照片';
   by('question').textContent='确认'+label(action)+(state==='private'?count+' 张私密回执照片':who)+'？';
-  by('warning').textContent=action==='publish'?'受邀的朋友可以查看署名和说明，下载带署名的照片。':
+  by('warning').textContent=action==='publish'?'受邀的朋友可以查看和下载照片，摄影师姓名和说明会显示在照片下方。':
     action==='hide'?'隐藏后，照片仅管理员可见。之后可以重新公开。':
     state==='private'?'将永久删除回执照片，无法恢复。请先确认已保存所需照片。':
     '将永久删除所选照片和说明，无法恢复。';
