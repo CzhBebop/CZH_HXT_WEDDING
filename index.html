@@ -14,12 +14,12 @@
 <link rel="preload" href="assets/BodoniModa-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
-<link rel="stylesheet" href="board.css?v=reef-1">
-<link rel="stylesheet" href="arrival.css?v=road-1">
+<link rel="stylesheet" href="board.css?v=shore-2">
+<link rel="stylesheet" href="arrival.css?v=road-2">
 <link rel="stylesheet" href="music.css?v=breeze-1">
 <link rel="stylesheet" href="bottles.css?v=glass-1">
 <link rel="stylesheet" href="days.css?v=paws-2">
-<script src="island.js?v=road-1" defer></script>
+<script src="island.js?v=road-2" defer></script>
 <script src="transfers.js?v=lagoon-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
 <script src="images.js?v=reef-1" defer></script>
@@ -230,9 +230,13 @@
    <h2 id="board-title">岛上见闻展览板</h2>
    <p class="lead">晒一晒你眼里的海南吧。路边的椰子摊、婚礼上的笑脸，都拿来馋一馋没来成的同学。</p>
    <p class="note">喜欢哪张就点开下载吧，照片上会留着摄影师的署名。图片经过压缩，想要原图请联系署名摄影师。</p>
+   <p class="ib-network" id="ib-network">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>照片通过腾讯云国内节点上传和下载。VPN 设为「国内直连」时，通常不占 VPN 流量。全局代理模式下可能会计入流量。</span>
+   </p>
   </div>
   <div class="ib-actions">
-   <button id="ib-open" type="button" class="solid" aria-haspopup="dialog" disabled>
+   <button id="ib-open" type="button" class="solid" aria-haspopup="dialog" aria-describedby="ib-network" disabled>
     <svg viewBox="0 0 28 24" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6h5l2-3h8l2 3h5q1 0 1 1v13q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="14" cy="13" r="5"/><path d="M21 9h2"/></g></svg>
     <span>分享我的照片</span>
    </button>
@@ -369,12 +373,18 @@
        </fieldset>
        <fieldset class="trip-question">
         <legend>最想租哪种车？</legend>
-        <p>括号里是整辆车一天的参考租金。</p>
+        <p>这是我们在携程查到的 3 月 2 日至 6 日的整车日租价，仅供参考。油费或充电费另算，报价可能不含保险，额外保障可按需选购。</p>
         <div class="choices" id="trip-car"></div>
         <input name="otherCar" aria-label="期望的车型或品牌" placeholder="写下你喜欢的车型或品牌" autocomplete="off" maxlength="48" required hidden disabled>
         <details class="trip-source">
-         <summary>这些价格是怎么算的？</summary>
-         <p>经济轿车和 SUV 参考<a href="https://k.sina.com.cn/article_7880068250_1d5b04c9a01901h460.html" target="_blank" rel="noopener noreferrer">海南淡季行情</a>，七座参考<a href="https://www.pcauto.com.cn/note/861347974562713365.html" target="_blank" rel="noopener noreferrer">三亚淡季报价</a>。<a href="https://travelnews.qunar.com/qa_strategy/sanya-seaside-car-rental-travel-guide" target="_blank" rel="noopener noreferrer">比亚迪海豚</a>按 4 天 400 元折算，<a href="https://you.ctrip.com/travels/Sanya61/4007176.html" target="_blank" rel="noopener noreferrer">敞篷 MINI</a>按携程游记里 2 天 700–900 元折算。双座跑车参考<a href="https://www.wagons.cn/vehicle-models?city=三亚" target="_blank" rel="noopener noreferrer">三亚门店</a>的保时捷 718 日租价。这里只是估预算，三月的实际价格以订车时为准。</p>
+         <summary>看看具体车型和 4 天总价</summary>
+         <p>三亚凤凰机场 T1，2027 年 3 月 2 日上午 10 点取车，6 日上午 10 点还车。部分报价含会员优惠。日租价乘以 4 可能和总价不同，实际费用以预订时为准。</p>
+         <p>经济轿车和 SUV 标的是分类起价，电动小车参考新能源类起价。七座商务车和敞篷车按下表同座位数的最低日租价估算。</p>
+         <table class="trip-rates" aria-label="携程三亚机场租车参考价，单位为人民币">
+          <thead><tr><th scope="col">车型</th><th scope="col">日均租金</th><th scope="col">4 天总价</th></tr></thead>
+          <tbody id="trip-models"></tbody>
+         </table>
+         <p>有中意的车？选「其他车型或品牌」，把名字写给我们就好。</p>
         </details>
        </fieldset>
        <fieldset class="trip-question">

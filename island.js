@@ -142,10 +142,51 @@ group('#picks','checkbox','activities',picks);
 const chosen=()=>$$('#picks input:checked').map(x=>x.value);
 // One answer per travelling group. Never submit answers from hidden branches.
 const tripPlan=$('#trip-plan'),motoring=$('#trip-motoring'),driverList=$('#trip-drivers');
+// Ctrip, SYX T1, 2–6 March 2027 at 10:00. Listed 4-day totals are independent
+// of the displayed daily rates. Only compare cars with the stated seat count.
+const tripModels=[
+ ['舒适轿车',[
+  ['大众帕萨特',64,431],['奥迪 A3L',64,431],['大众 ID.7 VIZZION',118,648,false],['小米 SU7',135,547]
+ ]],
+ ['豪华轿车',[
+  ['宝马 3 系（24 款及以前）',155,827],['奥迪 A6L（24 款及以前）',157,982],['奔驰 C 级',200,838],['雷克萨斯 ES',216,1058,false]
+ ]],
+ ['SUV',[
+  ['大众与众 06',100,533],['理想 L8',125,653],['小米 YU7 四驱（25 款）',158,781]
+ ]],
+ ['七座商务车',[
+  ['别克 GL8（23–25 款）',131,704],['丰田格瑞维亚（24 款）',189,929],['岚图梦想家（24 款及以前）',226,1077]
+ ]],
+ ['四座敞篷车',[
+  ['奔驰 E 级进口敞篷版',185,1015],['宝马 4 系敞篷版',220,1007]
+ ]],
+ ['双座敞篷跑车',[
+  ['保时捷 718 Boxster',158,906],['宝马 Z4',166,899]
+ ]]
+];
+const modelFloor=new Map(),tripRows=document.createDocumentFragment();
+for(const [category,models] of tripModels){
+ modelFloor.set(category,Math.min(...models.map(([,daily])=>daily)));
+ const groupRow=el('tr'),heading=el('th',category);
+ heading.colSpan=3;groupRow.className='rate-group';groupRow.append(heading);
+ tripRows.append(groupRow);
+ for(const [model,daily,total,from=true] of models){
+  const row=el('tr'),title=el('th',model);title.scope='row';
+  row.append(title,el('td','¥'+daily+(from?' 起':'')),el('td','¥'+total));
+  tripRows.append(row)
+ }
+}
+$('#trip-models')?.append(tripRows);
 const tripOptions={
  drive:[['yes','愿意自驾'],['maybe','再商量'],['no','不想自驾']],
  driver:[['yes','愿意开车'],['licensed','有驾照，不便开'],['no','没人能开'],['maybe','还没确定']],
- car:[['经济轿车','经济轿车',80],['电动小车','电动小车',100],['SUV','SUV',200],['七座商务车','七座商务车',350],['敞篷车','敞篷 MINI',350],['双座敞篷跑车','双座敞篷跑车',670],['不限','都可以'],['其他','其他车型或品牌']],
+ car:[
+  ['经济轿车','经济轿车',37],['电动小车','电动小车',37],['SUV','SUV',47],
+  ['七座商务车','七座商务车',modelFloor.get('七座商务车')],
+  ['敞篷车','四座敞篷车',modelFloor.get('四座敞篷车')],
+  ['双座敞篷跑车','双座敞篷跑车',modelFloor.get('双座敞篷跑车')],
+  ['不限','都可以'],['其他','其他车型或品牌']
+ ],
  rental:[['≤50','50 元以内'],['51–100','51–100 元'],['101–150','101–150 元'],['151–200','151–200 元'],['201+','超过 200 元'],['不限','都可以']],
  hotel:[['≤200','200 元以内'],['201–300','201–300 元'],['301–400','301–400 元'],['401–600','401–600 元'],['601+','超过 600 元'],['不限','都可以']]
 };
@@ -153,7 +194,7 @@ function tripChoice(container,name,value,label,price){
  const tag=el('label'),input=el('input'),caption=el('span',label);
  input.type=name==='drivers'?'checkbox':'radio';input.required=input.type==='radio';
  input.name=name;input.value=value;
- if(price)caption.append(el('small','（¥'+price+' 起）'));
+ if(price)caption.append(el('small',(value==='电动小车'?'新能源类 ':'')+'¥'+price+' 起'));
  tag.append(input,caption);container.append(tag);return input
 }
 for(const [name,items] of Object.entries(tripOptions)){
@@ -179,12 +220,18 @@ function tripConditions(){
  motoring.disabled=motoring.hidden=tripPlan.disabled||fields.drive.value!=='yes';
  fields.otherCar.disabled=fields.otherCar.hidden=motoring.disabled||fields.car.value!=='其他';
  syncDrivers();
- const price=tripOptions.car.find(([value])=>value===fields.car.value)?.[2];
- const daily=price||200;
- const split=fields.car.value==='双座敞篷跑车'
-  ?'双座车按 2 人分，每人约 '+price/2+' 元。'
-  :(price?'按所选车型 ':'比如一辆车 ')+daily+' 元一天，2–4 人分，每人约 '+Math.round(daily/4)+'–'+daily/2+' 元。';
- $('#trip-share').textContent=split+'油电、停车和额外保险另算。'
+ const car=fields.car.value;
+ const price=tripOptions.car.find(([value])=>value===car)?.[2];
+ const share=$('#trip-share');
+ if(!price){
+  share.textContent='只算租金，先按每辆车坐 2–4 人来估，双座跑车按 2 人算。';
+ }else if(car==='双座敞篷跑车'){
+  share.textContent='按每天 ¥'+price+' 的租金算，双座车两人平摊，每人每天 ¥'+price/2+'。';
+ }else{
+  const amounts=el('span');amounts.className='trip-split';
+  for(const n of [2,3,4])amounts.append(el('span',n+' 人同行'),el('span','¥'+Number((price/n).toFixed(2))));
+  share.replaceChildren('按整车日租 ¥'+price+' 估算，每人每天约付',amounts)
+ }
 }
 function recallTrip(p={}){
  for(const name of Object.keys(tripOptions)){

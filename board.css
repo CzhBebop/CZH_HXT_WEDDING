@@ -1,6 +1,8 @@
 #board{background:#fbf6e8;padding:calc(.8 * var(--space)) 0;overflow:clip;--ink:#32646c}
 #board-frame{display:grid;gap:25px;align-items:center}
 .ib-intro .lead{margin:15px 0 12px;line-height:1.9}
+.ib-network{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:var(--dim);font-size:13px;line-height:1.7;text-wrap:pretty}
+.ib-network svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--ink);stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .ib-actions{display:flex;gap:24px;align-items:center}
 #ib-open{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;padding-inline:22px;width:auto}
 #ib-open svg{width:24px;height:22px}

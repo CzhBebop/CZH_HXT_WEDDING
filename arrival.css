@@ -71,7 +71,14 @@
 .trip-source{margin-top:10px;font-size:13px;color:var(--dim)}
 .trip-source summary{cursor:pointer;display:list-item;width:fit-content;padding:4px 0}
 #trip-plan .trip-source p{font-size:13px;margin-top:3px}
-.trip-source a{text-decoration:underline;text-underline-offset:3px}
+.trip-rates{width:100%;border-collapse:collapse;margin:14px 0 10px;line-height:1.55;font-variant-numeric:tabular-nums}
+.trip-rates th,.trip-rates td{padding:6px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.trip-rates thead th,.trip-rates .rate-group th{color:var(--sea);font-weight:500}
+.trip-rates .rate-group th{padding:14px 0 3px;letter-spacing:.08em;border:0;font-family:var(--song)}
+.trip-rates td,.trip-rates thead th:not(:first-child){white-space:nowrap;text-align:right;padding-left:10px;width:23%}
+.trip-split{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;margin-top:7px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.trip-split span:nth-child(even){font-size:15px;color:var(--sea)}
+.trip-split span:nth-child(n+3){border-left:1px solid var(--line)}
 @container (min-width:318px){.trip-question .trip-budget{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:318px) and (max-width:407px){.trip-question .trip-budget span{font-size:13px;padding-inline:0}}
 @container (max-width:325px){.trip-question .choices span{font-size:14px}.trip-question .choices{gap:7px}.trip-question .choices small{font-size:12px}}
