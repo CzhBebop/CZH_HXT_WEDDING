@@ -34,7 +34,7 @@
  let page = 1, pages = 1, items = [], total = 0, index = 0
  const grid = id('grid')
  // A browser can change its own reaction without entering a name. Never reuse the RSVP key.
- const symbols = ['❤️','😂','😍','😮','👏','🥹']
+ const symbols = ['❤️','😂','😍','😮','👏','😭']
  const labels = ['喜欢','笑哭','心动','惊喜','鼓掌','感动']
  const visitor = (() => {
   const storageKey = 'ch.island.reactions.v1'

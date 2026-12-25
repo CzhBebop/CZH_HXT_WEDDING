@@ -23,7 +23,7 @@
 <script src="transfers.js?v=lagoon-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
 <script src="images.js?v=reef-1" defer></script>
-<script src="board.js?v=lagoon-1" defer></script>
+<script src="board.js?v=lagoon-2" defer></script>
 <script src="album.js?v=breeze-1" defer></script>
 <script src="music.js?v=breeze-1" defer></script>
 <script src="bottles.js?v=glass-1" defer></script>
@@ -232,7 +232,7 @@
    <p class="note">喜欢哪张就点开下载吧，照片上会留着摄影师的署名。图片经过压缩，想要原图请联系署名摄影师。</p>
    <p class="ib-network" id="ib-network">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
-    <span>照片通过腾讯云国内节点上传和下载。VPN 设为「国内直连」时，通常不占 VPN 流量。全局代理模式下可能会计入流量。</span>
+    <span>用了VPN的同学放心下载。照片通过国内节点上传和下载。VPN 设为「智能路由」时，通常不占 VPN 流量哟~</span>
    </p>
   </div>
   <div class="ib-actions">
@@ -275,7 +275,7 @@
    <label>照片说明 <small>选填，这组照片共用</small><input id="ib-caption" maxlength="60" placeholder="那天，海边发生了什么？"></label>
    <input type="file" id="ib-files" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
    <button type="button" id="ib-add" aria-describedby="ib-types">＋　选择照片</button>
-   <p class="note" id="ib-types">一次最多 9 张，原图每张可选 20 MB 以内。上传时尽量保留清晰度，每张最多 10 MB。支持 JPG、PNG、WebP、HEIC 和 HEIF。</p>
+   <p class="note" id="ib-types">一次最多 9 张，原图每张可选 20 MB 以内。支持 JPG、PNG、WebP、HEIC 和 HEIF。</p>
    <div id="ib-chosen"></div>
    <p class="note" id="ib-consent">上传照片后我们会审核后公开，以防有人丑照被曝光😝😝</p>
    <p class="notice" role="status" id="ib-progress"></p>
@@ -324,7 +324,7 @@
     <fieldset class="row"><legend>婚礼后能请到年假，一起玩海南吗？</legend>
     <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
     <fieldset id="portrait" class="row" hidden disabled>
-     <legend>每人留一张照片，好吗？ <small>选填</small></legend>
+     <legend>每人留一张帅照，好吗？ <small>选填</small></legend>
      <p>最好是全身照，婚礼当天会用到。至于做什么，先让我们保个密。</p>
      <p class="note">照片只给我们看，不上展板。可以先交回执，以后再补。</p>
      <div id="portrait-list"></div>
@@ -344,7 +344,7 @@
       </div>
      </template>
      <p class="note" id="portrait-hint"></p>
-     <p class="note">JPG、PNG、WebP、HEIC、HEIF。原图每张可选 20 MB 以内，上传后每张最多 10 MB。</p>
+     <p class="note">JPG、PNG、WebP、HEIC、HEIF。原图每张可选 20 MB 以内。</p>
     </fieldset>
 
     <fieldset id="vacation" hidden disabled>
