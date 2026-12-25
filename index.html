@@ -15,11 +15,11 @@
 <link rel="preload" href="assets/MrsSaintDelafield-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="island.css?v=album-1">
 <link rel="stylesheet" href="board.css?v=reef-1">
-<link rel="stylesheet" href="arrival.css?v=party-1">
+<link rel="stylesheet" href="arrival.css?v=road-1">
 <link rel="stylesheet" href="music.css?v=breeze-1">
 <link rel="stylesheet" href="bottles.css?v=glass-1">
 <link rel="stylesheet" href="days.css?v=paws-2">
-<script src="island.js?v=live-3" defer></script>
+<script src="island.js?v=road-1" defer></script>
 <script src="transfers.js?v=lagoon-1" defer></script>
 <script src="arrival.js?v=reef-1" defer></script>
 <script src="images.js?v=reef-1" defer></script>
@@ -131,6 +131,7 @@
    <input id="invite" aria-label="四位邀请码" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required placeholder="· · · ·">
    <button type="submit" class="solid" id="go-island" disabled>登岛　→</button>
    <p id="entry-info" role="status">正在准备登机牌…</p>
+   <p class="entry-tip">本站托管在 GitHub，卡顿可试试常用 VPN「梯子」</p>
    <noscript>请开启 JavaScript 后进入。</noscript>
   </form>
  </div>
@@ -346,6 +347,48 @@
      <fieldset class="row"><legend>大概能再留几天？</legend><div class="choices" id="days"></div></fieldset>
      <fieldset class="row"><legend>你最想玩什么？ <small id="pick-count">可选 1–3 项</small></legend><div class="choices" id="picks"><label><input type="checkbox" name="activities" value="退潮赶海"><span>退潮赶海</span></label></div>
       <input name="ideas" maxlength="100" aria-label="其他想玩的项目" placeholder="还有什么想试的？" hidden disabled required></fieldset>
+     <fieldset id="trip-plan" aria-labelledby="trip-heading" hidden disabled>
+      <div class="trip-intro">
+       <div class="trip-mark"><svg aria-hidden="true"><use href="#waves"/></svg> ROAD TRIP　/　海南</div>
+       <h3 id="trip-heading">一起玩，怎么安排？</h3>
+       <p>婚礼后的旅行，费用大家 AA。想先听听你们的想法，等人数齐了再一起定行程。</p>
+      </div>
+      <fieldset class="trip-question">
+       <legend>愿意和大家结伴自驾吗？</legend>
+       <p>赶路走 G98 环岛高速，想看海就沿环岛旅游公路慢慢开。海南岛内上高速不用另交过路费，汽油车的通行附加费已含在油价里。</p>
+       <div class="choices trip-three" id="trip-drive"></div>
+      </fieldset>
+      <fieldset id="trip-motoring" hidden disabled>
+       <fieldset class="trip-question">
+        <legend>你或同伴有驾照、会开车，也愿意当司机吗？</legend>
+        <div class="choices" id="trip-driver"></div>
+        <fieldset id="trip-names" hidden disabled>
+         <legend>谁愿意开？<small>可多选</small></legend>
+         <div class="choices" id="trip-drivers"></div>
+        </fieldset>
+       </fieldset>
+       <fieldset class="trip-question">
+        <legend>最想租哪种车？</legend>
+        <p>括号里是整辆车一天的参考租金。</p>
+        <div class="choices" id="trip-car"></div>
+        <input name="otherCar" aria-label="期望的车型或品牌" placeholder="写下你喜欢的车型或品牌" autocomplete="off" maxlength="48" required hidden disabled>
+        <details class="trip-source">
+         <summary>这些价格是怎么算的？</summary>
+         <p>经济轿车和 SUV 参考<a href="https://k.sina.com.cn/article_7880068250_1d5b04c9a01901h460.html" target="_blank" rel="noopener noreferrer">海南淡季行情</a>，七座参考<a href="https://www.pcauto.com.cn/note/861347974562713365.html" target="_blank" rel="noopener noreferrer">三亚淡季报价</a>。<a href="https://travelnews.qunar.com/qa_strategy/sanya-seaside-car-rental-travel-guide" target="_blank" rel="noopener noreferrer">比亚迪海豚</a>按 4 天 400 元折算，<a href="https://you.ctrip.com/travels/Sanya61/4007176.html" target="_blank" rel="noopener noreferrer">敞篷 MINI</a>按携程游记里 2 天 700–900 元折算。双座跑车参考<a href="https://www.wagons.cn/vehicle-models?city=三亚" target="_blank" rel="noopener noreferrer">三亚门店</a>的保时捷 718 日租价。这里只是估预算，三月的实际价格以订车时为准。</p>
+        </details>
+       </fieldset>
+       <fieldset class="trip-question">
+        <legend>租车平摊后，每人每天多少合适？</legend>
+        <p id="trip-share" aria-live="polite"></p>
+        <div class="choices trip-budget" id="trip-rental"></div>
+       </fieldset>
+      </fieldset>
+      <fieldset class="trip-question">
+       <legend>双人间每晚多少合适？</legend>
+       <p>按整间房算。两人住一间 300 元的房，每人 150 元。</p>
+       <div class="choices trip-budget" id="trip-hotel"></div>
+      </fieldset>
+     </fieldset>
     </fieldset>
    </fieldset>
    <p class="note" id="portrait-warn" hidden>改为待定或不出席并提交后，将移除这份回执中所有人的照片。</p>

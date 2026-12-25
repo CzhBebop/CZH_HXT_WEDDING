@@ -31,8 +31,30 @@ const blobs=new Set();
 
 const el=id=>document.getElementById(id),node=(tag,str,cls)=>{let n=document.createElement(tag);n.textContent=str||'';if(cls)n.className=cls;return n}
 const when=n=>new Date(/^\d+$/.test(String(n))?Number(n):n).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})
-const heads=['姓名','同伴','出席','出发地','婚后同行','可玩天数','想玩项目','其他项目','更新时间']
-const text=r=>[r.name,r.companions.join('、'),{yes:'确定',no:'无法参加',maybe:'待定'}[r.attendance],r.departure,{yes:'能请假',maybe:'协调中',no:'不同行',na:'—'}[r.leave],r.days,r.activities.join('、'),r.ideas,when(r.updated)]
+const tripColumns=[
+ ['drive','结伴自驾'],['driver','持证司机'],['drivers','愿意开车的人'],
+ ['rental','租车（元/人/天）'],['car','偏好车型'],['otherCar','其他车型或品牌'],
+ ['hotel','双人间（元/间/晚）']
+]
+const joining=r=>r.leave==='yes'&&r.attendance!=='no'
+function preferences(r){
+ if(!joining(r)||!r.tripPrefs)return {}
+ const p=r.tripPrefs
+ const values={drive:({yes:'接受',maybe:'待定',no:'不接受'})[p.drive],hotel:p.hotel}
+ if(p.drive==='yes'){
+  values.driver=({yes:'有人愿意开',licensed:'有驾照，不便开',no:'没人能开',maybe:'待定'})[p.driver]
+  if(p.driver==='yes'&&Array.isArray(p.drivers))values.drivers=p.drivers.join('、')
+  values.rental=p.rental
+  values.car=p.car
+  if(p.car==='其他')values.otherCar=p.otherCar
+ }
+ return values
+}
+const heads=['姓名','同伴','出席','出发地','婚礼后同行','可玩天数','想玩项目','其他项目','更新时间',...tripColumns.map(([,label])=>label)]
+function text(r){
+ const prefs=preferences(r)
+ return [r.name,r.companions.join('、'),{yes:'确定',no:'无法参加',maybe:'待定'}[r.attendance],r.departure,{yes:'能请假',maybe:'协调中',no:'不同行',na:'—'}[r.leave],r.days,r.activities.join('、'),r.ideas,when(r.updated),...tripColumns.map(([key])=>prefs[key]||'')]
+}
 heads.forEach(k=>el('labels').append(node('th',k)))
 let forms=[],posts=[]
 const people=list=>list.reduce((n,r)=>n+1+r.companions.length,0)
@@ -62,8 +84,8 @@ function stats(){
   let box=node('div');box.append(node('small',label),node('strong',String(n)));list.append(box)
  }
 }
-function chart(id,items,unit){
- let total=new Map(),box=el(id);box.replaceChildren()
+function chart(box,items,unit){
+ let total=new Map();box.replaceChildren()
  for(const [place,n]of items)total.set(place,(total.get(place)||0)+n)
  let list=[...total].sort((a,b)=>b[1]-a[1])
  if(!list.length)box.append(node('p','暂无数据','empty'))
@@ -71,8 +93,23 @@ function chart(id,items,unit){
 }
 function charts(){
  const v=el('trip').value
- chart('picks',forms.filter(r=>v?r.leave===v:['yes','maybe'].includes(r.leave)).flatMap(r=>r.activities.map(a=>[a,1])),'票')
- chart('places',forms.filter(r=>r.attendance==='yes').map(r=>[r.departure,1+r.companions.length]),'人')
+ chart(el('picks'),forms.filter(r=>v?r.leave===v:['yes','maybe'].includes(r.leave)).flatMap(r=>r.activities.map(a=>[a,1])),'票')
+ chart(el('places'),forms.filter(r=>r.attendance==='yes').map(r=>[r.departure,1+r.companions.length]),'人')
+}
+function tripCharts(){
+ const groups=forms.filter(joining)
+ const answered=groups.map(preferences).filter(p=>p.drive||p.hotel)
+ const n=groups.filter(r=>r.tripPrefs?.drive==='yes'&&r.tripPrefs.driver==='yes').length
+ el('trip-count').textContent='已填 '+answered.length+' / '+groups.length+' 组 · '+n+' 组有人愿意开车'
+ const root=el('trip-charts');root.replaceChildren()
+ if(!answered.length)return
+ for(const [key,label] of tripColumns){
+  if(key==='drivers'||key==='otherCar')continue
+  const part=node('div'),bars=node('div','','chart')
+  chart(bars,answered.filter(p=>p[key]).map(p=>[p[key],1]),'组')
+  part.append(node('h3',label),bars)
+  root.append(part)
+ }
 }
 function rows(){
  let root=el('records'),term=el('find').value.trim().toLowerCase(),att=el('att').value;root.replaceChildren()
@@ -113,7 +150,8 @@ function clearSession(reason=''){
  el('dashboard').hidden=true;
  el('dashboard-content').hidden=true;
  capacity();
- for(const id of ['stats','places','picks','posts','records','status','count','mod-status'])el(id).replaceChildren();
+ el('trip-plan').open=false;
+ for(const id of ['stats','places','picks','trip-count','trip-charts','posts','records','status','count','mod-status'])el(id).replaceChildren();
  for(const id of ['find','trip','att','username','password'])el(id).value='';
  el('export').disabled=true;
  el('reload').disabled=false;
@@ -156,7 +194,7 @@ async function load(){
   if(!active(current)||version!==loadVersion)return;
   if(!Array.isArray(data.forms)||!Array.isArray(data.posts))throw Error();
   forms=data.forms;posts=data.posts;
-  stats();charts();rows();board();capacity(data.storage);
+  stats();charts();tripCharts();rows();board();capacity(data.storage);
   el('unlock').hidden=true;
   el('dashboard').hidden=false;
   el('dashboard-content').hidden=false;

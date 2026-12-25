@@ -42,3 +42,36 @@
 @media(max-width:930px){.mast nav{gap:2.4vw}}
 @media(max-width:520px){.base{display:grid;gap:15px;grid-template-columns:1fr 1fr;text-align:center}.pass-meta{font-size:9px;letter-spacing:.12em}.pass-scene{height:clamp(212px,33svh,282px)}}
 @media(max-height:540px){#arrival{padding:15px}.pass-scene{height:148px}.pass-scene strong{font-size:68px}.pass-scene i{font-size:38px}#entry{padding-top:0}}
+
+/* Keep the gate hint independent from login progress and error messages. */
+#entry-info:empty{display:none}
+#entry #entry-info:empty ~ .music-toggle{margin-top:0}
+.entry-tip{margin:14px -11% 2px;font-size:clamp(11px,3.15vw,12px);line-height:1.7;color:var(--dim);text-wrap:balance}
+#entry-info:not(:empty)+.entry-tip{margin-top:6px}
+
+/* Post-wedding itinerary. Narrow pages keep a stable two-column rhythm. */
+#trip-plan{container-type:inline-size;margin:38px 0 32px;border-block:1px dashed #99b4b1}
+.trip-intro{padding:25px 0 0}
+.trip-mark{display:flex;align-items:center;gap:12px;font:600 11px/1.6 Arial,sans-serif;letter-spacing:.16em;color:#407478}
+.trip-mark svg{width:42px;height:17px}
+.trip-intro h3{font:500 clamp(22px,4.9vw,27px)/1.45 var(--song);margin-top:12px;letter-spacing:.035em}
+#trip-plan p{font-size:14px;color:var(--dim);margin-top:7px;line-height:1.75;text-wrap:pretty}
+.trip-question{margin:20px 0;padding-bottom:19px;border-bottom:1px solid var(--line)}
+#trip-plan>.trip-question:last-child{border:0;padding-bottom:0}
+.trip-question legend{font-weight:500;line-height:1.65;text-wrap:pretty}
+.trip-question .choices{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trip-question .trip-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trip-question .choices span{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:45px;padding:9px 4px;font-size:15px;line-height:1.45;border-radius:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.trip-question .choices small{color:inherit;font-size:13px;margin:2px 0 0;opacity:.86}
+#trip-car label:nth-last-child(-n+2) span{font-size:14px}
+#trip-names{margin-top:17px}
+#trip-names legend{font-size:15px}
+#trip-names .choices{margin-top:8px}
+#trip-names span{border-radius:24px}
+.trip-source{margin-top:10px;font-size:13px;color:var(--dim)}
+.trip-source summary{cursor:pointer;display:list-item;width:fit-content;padding:4px 0}
+#trip-plan .trip-source p{font-size:13px;margin-top:3px}
+.trip-source a{text-decoration:underline;text-underline-offset:3px}
+@container (min-width:318px){.trip-question .trip-budget{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:318px) and (max-width:407px){.trip-question .trip-budget span{font-size:13px;padding-inline:0}}
+@container (max-width:325px){.trip-question .choices span{font-size:14px}.trip-question .choices{gap:7px}.trip-question .choices small{font-size:12px}}

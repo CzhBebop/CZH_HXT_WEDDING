@@ -41,7 +41,23 @@ button.main:not(:disabled):hover{background:#226266}
 #logout{margin-inline-start:auto}
 .stats>div{display:grid;gap:5px}
 .stats strong{font-variant-numeric:tabular-nums}
+#trip-plan{margin-top:18px;border:1px solid #d8e4e1;border-radius:12px;padding:0 20px;background:white}
+#trip-plan summary{padding:16px 0;cursor:pointer;font-size:20px;font-weight:500}
+#trip-count{display:inline-block;margin-inline-start:12px;font-weight:400;font-variant-numeric:tabular-nums}
+#trip-plan>small{display:block;padding-bottom:16px}
+#trip-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px 24px}
+#trip-charts>div{padding-top:14px;border-top:1px solid #e4ebed}
+#trip-charts h3{font-size:15px;font-weight:600;margin:0}
+#trip-charts .chart{font-size:14px;font-variant-numeric:tabular-nums}
+#trip-charts .chart i{height:5px;background:#76b5ae}
+td:nth-child(12),td:nth-child(15){white-space:normal;min-width:150px;overflow-wrap:anywhere}
+th,td:first-child{z-index:1}
+th:first-child,td:first-child{position:sticky;left:0;min-width:92px;max-width:155px;white-space:normal;overflow-wrap:anywhere}
+th:first-child{z-index:2}
+td:first-child{background:white}
 @media(max-width:710px){
+ #trip-plan{padding:0 15px}
+ #trip-count{display:block;margin:4px 0 0}
  main{padding:14px}
  header .my{width:100%;gap:6px}
  .my button{padding:10px 12px;font-size:14px;min-height:44px}
@@ -54,7 +70,5 @@ button.main:not(:disabled):hover{background:#226266}
  #posts .row button{font-size:13px;white-space:nowrap}
  .scroller{max-height:58vh;overscroll-behavior-x:contain}
  th,td{padding:11px;font-size:14px}
- th:first-child,td:first-child{position:sticky;left:0;min-width:80px;max-width:112px;white-space:normal;overflow-wrap:anywhere}
- td:first-child{background:white}
- th{z-index:1}th:first-child{z-index:2}
+ th:first-child,td:first-child{min-width:80px;max-width:112px}
 }

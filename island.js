@@ -140,9 +140,86 @@ function group(container,type,name,items){
 group('#days','radio','days',['1 天','2 天','3 天','4 天及以上','待定']);
 group('#picks','checkbox','activities',picks);
 const chosen=()=>$$('#picks input:checked').map(x=>x.value);
+// One answer per travelling group. Never submit answers from hidden branches.
+const tripPlan=$('#trip-plan'),motoring=$('#trip-motoring'),driverList=$('#trip-drivers');
+const tripOptions={
+ drive:[['yes','愿意自驾'],['maybe','再商量'],['no','不想自驾']],
+ driver:[['yes','愿意开车'],['licensed','有驾照，不便开'],['no','没人能开'],['maybe','还没确定']],
+ car:[['经济轿车','经济轿车',80],['电动小车','电动小车',100],['SUV','SUV',200],['七座商务车','七座商务车',350],['敞篷车','敞篷 MINI',350],['双座敞篷跑车','双座敞篷跑车',670],['不限','都可以'],['其他','其他车型或品牌']],
+ rental:[['≤50','50 元以内'],['51–100','51–100 元'],['101–150','101–150 元'],['151–200','151–200 元'],['201+','超过 200 元'],['不限','都可以']],
+ hotel:[['≤200','200 元以内'],['201–300','201–300 元'],['301–400','301–400 元'],['401–600','401–600 元'],['601+','超过 600 元'],['不限','都可以']]
+};
+function tripChoice(container,name,value,label,price){
+ const tag=el('label'),input=el('input'),caption=el('span',label);
+ input.type=name==='drivers'?'checkbox':'radio';input.required=input.type==='radio';
+ input.name=name;input.value=value;
+ if(price)caption.append(el('small','（¥'+price+' 起）'));
+ tag.append(input,caption);container.append(tag);return input
+}
+for(const [name,items] of Object.entries(tripOptions)){
+ for(const item of items)tripChoice($('#trip-'+name),name,...item)
+}
+const companionNames=s=>s.split(/[、,，;；/\n]/).map(x=>x.trim()).filter(Boolean);
+function availableDrivers(){
+ const names=[fields.guest.value.trim(),...companionNames(fields.friends.value)].filter(Boolean);
+ if(new Set(names).size===names.length)return names;
+ return names.map((n,i)=>n+(i?'（同伴 '+i+'）':'（本人）'))
+}
+function syncDrivers(selected){
+ const people=availableDrivers(),old=[...driverList.querySelectorAll('input')];
+ const hide=motoring.disabled||fields.driver.value!=='yes'||people.length<2;
+ $('#trip-names').hidden=$('#trip-names').disabled=hide;
+ if(selected===undefined&&old.length===people.length&&old.every((x,i)=>x.value===people[i]))return;
+ const keep=selected??old.filter(x=>x.checked).map(x=>x.value);
+ driverList.replaceChildren();
+ for(const name of people)tripChoice(driverList,'drivers',name,name).checked=keep.includes(name)
+}
+function tripConditions(){
+ tripPlan.disabled=tripPlan.hidden=vacation.disabled||fields.leave.value!=='yes';
+ motoring.disabled=motoring.hidden=tripPlan.disabled||fields.drive.value!=='yes';
+ fields.otherCar.disabled=fields.otherCar.hidden=motoring.disabled||fields.car.value!=='其他';
+ syncDrivers();
+ const price=tripOptions.car.find(([value])=>value===fields.car.value)?.[2];
+ const daily=price||200;
+ const split=fields.car.value==='双座敞篷跑车'
+  ?'双座车按 2 人分，每人约 '+price/2+' 元。'
+  :(price?'按所选车型 ':'比如一辆车 ')+daily+' 元一天，2–4 人分，每人约 '+Math.round(daily/4)+'–'+daily/2+' 元。';
+ $('#trip-share').textContent=split+'油电、停车和额外保险另算。'
+}
+function recallTrip(p={}){
+ for(const name of Object.keys(tripOptions)){
+  for(const item of fields[name])item.checked=item.value===p[name]
+ }
+ fields.otherCar.value=p.otherCar||'';
+ syncDrivers(p.drivers||[])
+}
+function collectTrip(data,form){
+ for(const name of [...Object.keys(tripOptions),'drivers','otherCar'])delete data[name];
+ if(tripPlan.disabled)return true;
+ const prefs=data.tripPrefs={drive:form.get('drive'),hotel:form.get('hotel')};
+ if(prefs.drive!=='yes')return true;
+ for(const name of ['driver','rental','car'])prefs[name]=form.get(name);
+ if(prefs.driver==='yes'){
+  const people=availableDrivers();
+  prefs.drivers=people.length===1?people:form.getAll('drivers').filter(name=>people.includes(name));
+  if(!prefs.drivers.length){
+   notice(rstatus,'请选一下愿意开车的朋友。',true);
+   driverList.querySelector('input')?.focus();return false
+  }
+ }
+ if(prefs.car==='其他'){
+  prefs.otherCar=form.get('otherCar').trim();
+  if(!prefs.otherCar){
+   notice(rstatus,'请写下你喜欢的车型或品牌。',true);
+   fields.otherCar.focus();return false
+  }
+ }
+ return true
+}
 function conditions(){
  going.disabled=going.hidden=fields.attendance.value==='no';
  vacation.disabled=vacation.hidden=going.disabled||!['yes','maybe'].includes(fields.leave.value);
+ tripConditions();
  const selected=chosen();
  fields.ideas.hidden=fields.ideas.disabled=!selected.includes('其他');
  $$('#picks input').forEach(i=>{i.disabled=!i.checked&&selected.length>=3});
@@ -164,6 +241,7 @@ forget.onclick=()=>{
  saved=token='';rsvp.reset();conditions();my.hidden=receipt.hidden=forget.hidden=true;rsvp.hidden=false;send.textContent='提交回执';
  notice(rstatus,'此设备的凭证已清除。之前的回执已保留，无需重复提交。')
 }
+rsvp.addEventListener('input',e=>{if(e.target===fields.guest||e.target===fields.friends)syncDrivers()});
 rsvp.addEventListener('change',conditions);conditions();
 async function recall(){
  const k=saved||token;if(!k)return;
@@ -172,6 +250,7 @@ async function recall(){
  fields.guest.value=f.name;fields.friends.value=f.companions.join('、');fields.attendance.value=f.attendance;
  fields.departure.value=f.departure;fields.leave.value=f.leave;fields.days.value=f.days;
  $$('#picks input').forEach(i=>i.checked=f.activities.includes(i.value));fields.ideas.value=f.ideas;
+ recallTrip(f.tripPrefs||{});
  token=k;conditions();rsvp.hidden=false;my.hidden=receipt.hidden=true;send.textContent='更新回执';notice(rstatus);
  rsvp.scrollIntoView({behavior:'instant',block:'start'})
  }catch(e){notice(rstatus,e.message,true)}finally{forget.disabled=false}
@@ -180,12 +259,13 @@ $('#recall').onclick=$('#revise').onclick=recall;
 rsvp.onsubmit=async e=>{
  e.preventDefault();if(send.disabled)return;
  const f=new FormData(rsvp),data=Object.fromEntries(f);
- data.name=f.get('guest').trim();data.companions=(f.get('friends')||'').split(/[、,，;；/\n]/).map(s=>s.trim()).filter(Boolean);
+ data.name=f.get('guest').trim();data.companions=companionNames(f.get('friends')||'');
  data.activities=f.getAll('activities');delete data.guest;delete data.friends;
  if(!data.name){notice(rstatus,'请填上你的姓名。',true);fields.guest.focus();return}
  if(!going.disabled&&!data.departure.trim()){notice(rstatus,'请写下出发的城市或机场。',true);fields.departure.focus();return}
  if(data.companions.length>10||data.companions.some(x=>x.length>32)){notice(rstatus,'一份回执最多填写 10 位同伴，每人姓名不超过 32 个字。',true);return}
  if(!vacation.disabled&&!data.activities.length){notice(rstatus,'请至少选一项想玩的活动。',true);$('#picks input').focus();return}
+ if(!collectTrip(data,f))return;
  if(!token)token=newKey();data.key=token;
  const old=send.textContent;send.disabled=true;send.textContent='正在提交…';notice(rstatus);
  try{
