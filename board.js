@@ -3,6 +3,37 @@
  const id = key => document.getElementById('ib-' + key)
  const frame = document.getElementById('board-frame'), compose = id('compose'), viewer = id('view')
  const jpeg = bytes => 'data:image/jpeg;base64,' + bytes
+ // The first 11 board photos were flattened with a credit before upload.
+ // Limit the display crop to that batch. Never modify stored or cached bytes.
+ const firstBatchStart = Date.parse('2026-12-23T08:31:00Z')
+ const firstBatchEnd = Date.parse('2026-12-23T09:23:06Z')
+ const hasPrintedCredit = item => item.sent >= firstBatchStart && item.sent < firstBatchEnd
+ async function withoutPrintedCredit(bytes, thumbnail = false) {
+  const image = new Image()
+  const url = bytes instanceof Blob ? URL.createObjectURL(bytes) : null
+  const canvas = document.createElement('canvas')
+  try {
+   await new Promise((resolve,reject) => {
+    image.onload = resolve
+    image.onerror = () => reject(Error())
+    image.src = url || jpeg(bytes)
+   })
+   const w = image.naturalWidth, h = image.naturalHeight
+   // Margin and type size in the old uploader were relative to the long edge.
+   const height = h - Math.ceil(Math.max(w,h) * .054)
+   if (height < 1) throw Error()
+   canvas.width = w
+   canvas.height = height
+   canvas.getContext('2d').drawImage(image,0,0)
+   if (thumbnail) return canvas.toDataURL('image/jpeg',.98)
+   return await new Promise((resolve,reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(Error()),'image/jpeg',.99)
+   })
+  } finally {
+   if (url) URL.revokeObjectURL(url)
+   canvas.width = 0
+  }
+ }
  const el = (tag, text = '') => {
   const node = document.createElement(tag)
   node.textContent = text
@@ -216,7 +247,10 @@
    button.setAttribute('aria-label','查看' + item.name + '的照片，' + (item.caption || '第 ' + (i+1) + ' 张'))
    img.alt = ''
    img.draggable = false
-   img.src = jpeg(item.thumb)
+   if (hasPrintedCredit(item)) {
+    withoutPrintedCredit(item.thumb,true).then(src => { img.src = src })
+     .catch(() => { img.alt = '轻点查看大图' })
+   } else img.src = jpeg(item.thumb)
    button.append(img, el('span','摄影 · ' + item.name))
    button.onclick = () => {
     if (busy || !active) return
@@ -330,6 +364,10 @@
    const result = await window.weddingRequest('/guest/photo',{id:item.id,signal:request.signal})
    if (result.state !== 'published' || !result.photo) throw Error()
    if (ticket !== looking || !viewer.hasAttribute('open')) return
+   if (hasPrintedCredit(item)) {
+    result.photo = await withoutPrintedCredit(result.photo)
+    if (ticket !== looking || !viewer.hasAttribute('open')) return
+   }
    download.download = 'CH0301-' + item.id.replace(/[^a-z0-9]/gi,'').slice(0,12) + '.jpg'
    if (result.photo instanceof Blob) {
     shareFile = shareablePhoto(result.photo)
