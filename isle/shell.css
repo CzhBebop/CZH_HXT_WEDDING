@@ -18,3 +18,4 @@
 #wedding.isle-book>main>section{scroll-margin-top:calc(54px + env(safe-area-inset-top))}
 #wedding.isle-book .music-floating{top:calc(64px + env(safe-area-inset-top))}
 @media(max-width:385px){#isle-title{letter-spacing:0;font-size:12px}#isle-return{font-size:13px;padding-inline:6px}#isle-return button{padding-inline:2px}}
+.info .solid{display:inline-block;text-align:center}
