@@ -2,7 +2,7 @@
 ;(() => {
  'use strict'
  const params=new URLSearchParams(location.search)
- if(window!==window.top||params.get('channel')==='desk'||params.has('check')||params.get('view')==='classic')return
+ if(window.isleHost||params.get('channel')==='desk'||params.has('check')||params.get('view')==='classic')return
  const by=id=>document.getElementById(id)
  const site=by('wedding'),area=by('isle-window'),bar=by('isle-return'),wait=by('isle-wait')
  const retry=by('isle-retry'),line=by('voyage-line')
@@ -93,8 +93,11 @@
      if(section!=='stay')render('stay',book)
      return
    }
-   if(!id||id==='isle')return render('isle')
-   render(valid(id)?id:'top',!!history.state?.isleBook)
+   // Only an explicit in-page choice opens the full invitation. Shared
+   // links may carry an unrelated fragment, or a stale bookmark for #top.
+   if(valid(id))return render(id,!!history.state?.isleBook)
+   if(id==='top'&&frame&&history.state?.isleBook)return render('top')
+   render('isle')
  }
  for(const id of ['letter','photos','day-note']){
    by(id)?.addEventListener('close',()=>{if(active)pause()})

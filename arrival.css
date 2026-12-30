@@ -82,3 +82,7 @@
 @container (min-width:318px){.trip-question .trip-budget{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container (min-width:318px) and (max-width:407px){.trip-question .trip-budget span{font-size:13px;padding-inline:0}}
 @container (max-width:325px){.trip-question .choices span{font-size:14px}.trip-question .choices{gap:7px}.trip-question .choices small{font-size:12px}}
+
+/* The invitation must stay out of view if the island stylesheet is delayed. */
+#isle-window,#isle-frame,#isle-wait{position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;background:#f7e6d6}
+#wedding.isle-on>header,#wedding.isle-on>main,#wedding.isle-on>footer{display:none}

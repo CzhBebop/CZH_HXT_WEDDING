@@ -62,11 +62,36 @@
   go.textContent=busy?'正在核对…':'登岛　→'
   say(info,msg,err)
  }
+ // A cached ticket can be verified before the deferred scene script arrives.
+ // Keep the loader in front even when that request needs a second try.
+ function prepareIsland(){
+  const src=by('isle-router')?.src,params=new URLSearchParams(location.search)
+  if(!src||window.isleHost||params.has('check')||params.get('view')==='classic'||params.get('channel')==='desk')return
+  shell.classList.add('isle-on')
+  by('isle-window').hidden=false
+  const retry=by('isle-retry')
+  const delayed=()=>{
+   if(window.isleHost||shell.hidden)return
+   by('voyage-line').textContent='海岛还在加载中'
+   retry.hidden=false
+  }
+  retry.onclick=()=>location.reload()
+  setTimeout(delayed,20000)
+  function recover(){
+   if(window.isleHost||shell.hidden)return
+   const script=document.createElement('script')
+   script.src=src+'&retry=1'
+   script.onerror=delayed
+   document.head.append(script)
+  }
+  setTimeout(recover,1200)
+ }
  function open(pass){
   ticket=pass
   try{sessionStorage.setItem(sessionKey,pass)}catch{}
   code.value=''
   entrance.hidden=true
+  prepareIsland()
   shell.hidden=false
   shell.removeAttribute('inert')
   window.dispatchEvent(new Event('island:open'))
