@@ -48,9 +48,10 @@ function start(){
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
  const targets=Object.fromEntries(places.map(([key,label,p,k,object,about],i)=>{
   let b=document.createElement('button');b.className='pin';b.dataset.key=key;b.setAttribute('aria-label',label+' · '+object)
-  b.innerHTML='<i></i><small></small><b>'+icon(k)+label+'</b>';pins.append(b)
+  const line=document.createElement('i');pins.prepend(line)
+  b.innerHTML='<small></small><b>'+icon(k)+label+'</b>';pins.append(b)
   let l=document.createElement('button');l.dataset.key=key;l.innerHTML=icon(k)+'<span>'+label+'<small>'+about+'</small></span>';$('#links').append(l)
-  return [key,{b,label,i,p:V(...p),line:b.firstChild,spot:b.children[1]}]
+  return [key,{b,label,i,p:V(...p),line,spot:b.firstChild}]
  }))
  const host=parent.isleHost
  let sounding=false,paused=false
@@ -114,7 +115,7 @@ function start(){
   guide.showModal();guide.scrollTop=0
  }
  $('#eye').onclick=()=>{
-  pins.hidden=!pins.hidden;const b=$('#eye')
+  resetLabels();pins.hidden=!pins.hidden;const b=$('#eye')
   b.innerHTML=icon(pins.hidden?'off':'eye');b.title=pins.hidden?'显示互动提示':'隐藏互动提示';b.setAttribute('aria-label',b.title)
   $('#placard').hidden=$('#instructions').hidden=pins.hidden;arrange()
  }
@@ -271,13 +272,16 @@ function start(){
   }
   cam.zoom=live?zoom:1;cam.updateProjectionMatrix()
  }
+ function resetLabels(){for(const el of Object.values(targets))el.bx=null}
  function resize(){
+  resetLabels()
   if(!app.clientWidth||!app.clientHeight)return
   W=app.clientWidth;H=app.clientHeight;short=H<=560;compact=W<=740||short;vertical=W/H<.8
   if(live){renderer.setPixelRatio(M.min(devicePixelRatio||1,M.sqrt(2550000/(W*H)),2));renderer.setSize(W,H,false)}
   projection();redraw()
  }
  function go(i,instant=false){
+  resetLabels()
   const old=cam.position.clone(),oldQ=cam.quaternion.clone(),oldF=cam.fov
   const previous=idx
   idx=i;app.dataset.view=i;const view=views[i];cam.position.set(...view.eye);focus.set(...view.target);cam.fov=view.fov
@@ -405,95 +409,84 @@ function start(){
  window.addEventListener('keyup',e=>keys.delete(e.code))
  window.addEventListener('blur',()=>{held=0;keys.clear();pt.clear();stroking=null})
 
+ let lastYaw=0,lastPitch=0,lastZoom=1
  function arrange(){
   if(!W||pins.hidden||idx>=4)return
-  const width=compact?81:106,height=short?26:compact?30:33
-  const width2=width/2,height2=height/2
-  const occupied=[]
-  function occupy(x,y,w,h){occupied.push({x,y,w,h})}
-  occupy(0,0,compact?200:310,short?59:compact?68:104)
-  occupy(W-(compact?145:256),0,compact?145:256,short?61:compact?68:101)
-  occupy(W/2-(compact?170:246),H-(short?55:compact?102:121),compact?340:492,132)
-  occupy(W-(vertical?150:compact?59:88),H-(short?124:vertical?153:compact?235:173),150,235)
-  occupy(0,H-(walking&&live?(short?155:253):short?55:compact?151:78),compact?60:150,253)
-  if(idx===0&&!short){
-   if(vertical)occupy(0,0,W,H*(H<=715?.115:.14)+clamp(.12*W,39,54)+(H<=715?19:27))
-   else if(W>920)occupy(W/2-248,0,496,H*.038+clamp(.037*W,34,66)+8)
-  }
-  const home=[[0,-113],[-119,-71],[98,-87],[-15,76],[-74,51],[-88,-56],[84,-65],[60,78],[-85,62]]
-  const portrait=[[0,-1.31],[-1.07,-.99],[1.07,-.99],[.46,.92],[-.46,.92],[-1.44,-.44],[1.44,-.44],[1.46,.39],[-1.46,.39]]
+  const w=compact?81:106,h=short?26:compact?30:33
+  // Follow the order of the objects around the island, keeping each label on
+  // its own continuous path. The leader tip always uses the real projection.
+  const angles=[0,-43,43,145,-115,-79,79,112,-157]
   const indoors=[[0,-77],[-31,-64],[4,-61],[-10,64],[8,64],[-52,-55],[56,-51],[27,64],[23,62]]
-  // Project first. The nine positions around a portrait view belong to the
-  // screen, not to specific objects, since their order reverses as we orbit.
-  const visible=[],placed=[]
+  const cap=short?64:compact?72:105
+  const top=!idx&&vertical&&!short?H*(H<=715?.115:.14)+clamp(.12*W,39,54)+(H<=715?25:33):cap
+  const bottom=H-(vertical?154:short?62:compact?106:126)
+  const mx=w/2+8,my=h/2
+  const [cx,cy,s]=idx?[0,0,0]:projected(V(0,2.22,.99))
+  const rx=M.min(W/2-mx,M.max(1.9*w,5.1*s+.78*w))
+  const ry=M.min((bottom-top-h)/2,M.max((vertical?4:3)*h,(.72+4.3*sin(pitch))*s+2.3*h))
+  const mid=clamp(cy,top+my+ry,bottom-my-ry)
+  // Bound any extra movement caused by a neighbour entering or leaving the view.
+  const travel=M.max(W,H)*.5*(M.abs(yaw-lastYaw)+M.abs(pitch-lastPitch)+M.abs(zoom-lastZoom))
+  lastYaw=yaw;lastPitch=pitch;lastZoom=zoom
+  const visible=[]
   for(const el of Object.values(targets)){
+   const {x:oldX,y:oldY,bx,by}=el
    const o=el.p.clone().project(cam),i=el.i,x=el.x=(o.x+1)*W/2,y=el.y=(1-o.y)*H/2
-   el.b.hidden=slide||o.z>1||o.z< -1||x<3||y<4||x>W-3||y>H-4||
+   el.line.hidden=el.b.hidden=!!slide||o.z>1||o.z< -1||x<3||y<4||x>W-3||y>H-4||
     (idx===1&&i>=5&&M.abs(yaw)>2.6&&cam.position.z<5.54)||
     (idx===2&&i<3&&M.abs(yaw)<.99)
-   if(!el.b.hidden)visible.push(el)
-  }
-  const dist=(a,b)=>M.hypot(a.x-b.x,a.y-b.y)
-  const shorter=(a,b,c,d)=>dist(a,d)+dist(c,b)<dist(a,b)+dist(c,d)
-  // Segment AB against the label centred at C, including a small margin.
-  function cuts(a,b,c){
-   const x=b.x-a.x,y=b.y-a.y
-   return M.abs(a.x+b.x-2*c.x)<M.abs(x)+width+4&&M.abs(a.y+b.y-2*c.y)<M.abs(y)+height+4&&
-    M.abs(x*(c.y-a.y)-y*(c.x-a.x))<M.abs(x)*(height2+2)+M.abs(y)*(width2+2)
-  }
-  const left=(a,b,c)=>(b.x-a.x)*(c.y-a.y)>(b.y-a.y)*(c.x-a.x)
-  const crosses=(a,b,c,d)=>left(a,b,c)!==left(a,b,d)&&left(c,d,a)!==left(c,d,b)
-  const blocked=(a,b)=>placed.some(c=>c!==a&&(cuts(a,b,c.slot)||cuts(c,c.slot,b)||crosses(a,b,c,c.slot)))
-  function position(el,dx,dy,repair=false){
-   const {x,y}=el
-   let best=Infinity,slot
-   const steps=repair?24:12
-   for(let n=-1;n<steps*8;n++){
-    const a=n*2*M.PI/steps,r=M.floor(n/steps)-(repair&&vertical?.45:0)
-    const X=clamp(x+(n<0?dx:cos(a)*(width*.69+23*r)),width2+7,W-width2-7)
-    const Y=clamp(y+(n<0?dy:sin(a)*(height*1.34+24*r)),height2+6,H-height2-7)
-    const p={x:M.round(X-width2)+width2,y:M.round(Y-height2)+height2}
-    if(occupied.some(t=>p.x+width2+6>t.x&&p.x-width2-6<t.x+t.w&&p.y+height2+7>t.y&&p.y-height2-7<t.y+t.h)||
-       placed.some(t=>t!==el&&M.abs(t.slot.x-p.x)<width+6&&M.abs(t.slot.y-p.y)<height+7))continue
-    let cost=M.hypot(p.x-x-dx,p.y-y-dy)+.18*dist(p,el)
-    if(visible.some(t=>M.abs(p.x-t.x)<width2+10&&M.abs(p.y-t.y)<height2+10))cost+=500
-    if(cost>=best||repair&&(cost>=500||blocked(el,p)))continue
-    best=cost;slot=p
-    if(n<0&&cost<500)break
+   if(el.b.hidden){el.bx=null;continue}
+   el.fromX=bx;el.fromY=by
+   el.limit=bx==null?Infinity:M.max(5,travel,1.18*M.hypot(x-oldX,y-oldY))
+   if(!idx){
+    const a=yaw+angles[i]*M.PI/180
+    el.bx=.64*x+.36*cx+(.36*rx+.49*w)*sin(a)
+    el.by=.35*mid+.65*y-(.35*ry+1.45*h)*cos(a)
+   }else{
+    const [dx,dy]=indoors[i]
+    el.bx=x+dx*(compact?.72:1)
+    el.by=y+dy*(compact?.72:1)
    }
-   return slot
+   visible.push(el)
   }
-  for(const el of visible){
-   const {i,x,y}=el
-   let [dx,dy]=idx===0?home[i]:indoors[i]
-   if(i===1&&idx===1&&vertical){dx=-41;dy=-116}
-   if(compact){dx*=.69;dy*=.688}
-   if(vertical&&idx===0&&zoom<1.19){
-    dx=W*.5+portrait[i][0]*M.max(W*.262,100)-x;dy=H*.5+portrait[i][1]*M.min(.152*H,.344*W)-y
+  function keep(el){
+   el.bx=clamp(el.bx,mx,W-mx)
+   const left=clamp((mx+(compact?64:150)-el.bx)/50,0,1),right=clamp((el.bx+mx+(compact?85:105)-W)/50,0,1)
+   const foot=M.max(left*(walking&&live?(short?155:253):0),right*(short?125:vertical?155:compact?237:175))
+   el.by=clamp(el.by,top+my,M.min(bottom,H-foot)-my)
+  }
+  // Symmetric, local separation instead of swapping two labels.
+  for(let k=0;k<7;k++){
+   // Leave two passes after the movement cap to ease apart close buttons.
+   if(k===5)for(const el of visible){
+    if(el.fromX==null)continue
+    const dx=el.bx-el.fromX,dy=el.by-el.fromY,d=M.hypot(dx,dy)
+    if(d>el.limit){el.bx=el.fromX+dx*el.limit/d;el.by=el.fromY+dy*el.limit/d}
    }
-   el.slot=position(el,dx,dy)
-   if(el.slot)placed.push(el)
-   else el.b.hidden=true
-  }
-  // Uncross by exchanging label positions. Anchors and click targets stay paired.
-  for(let pass=0;pass<placed.length;pass++){
-   let changed=false
-   for(const a of placed)for(const b of placed){
-    if(a.i>=b.i)continue
-    if(shorter(a,a.slot,b,b.slot)){
-     const p=a.slot;a.slot=b.slot;b.slot=p;changed=true
+   for(const a of visible)keep(a)
+   if(k<2)for(const a of visible)for(const b of visible){
+    const dx=a.bx-b.x,dy=a.by-b.y
+    const d=M.hypot(dx/(w*.88),dy/(h*1.3))
+    if(d<1){
+     const f=(1-d)*.65
+     a.bx+=dx*f;a.by+=dy*f
     }
    }
-   if(!changed)break
+   for(const a of visible)for(const b of visible){
+    if(a.i>=b.i)continue
+    const dx=a.bx-b.bx,dy=a.by-b.by
+    const d=M.hypot(dx/(w*1.24),dy/(h*1.75))
+    if(d>=1||d===0)continue
+    const f=(1-d)/d*.5
+    a.bx+=dx*f;b.bx-=dx*f;a.by+=dy*f;b.by-=dy*f
+   }
   }
-  for(const a of placed)if(blocked(a,a.slot)){
-   a.slot=position(a,a.slot.x-a.x,a.slot.y-a.y,true)||a.slot
-  }
-  for(const el of placed){
-   const {x,y,b,slot:{x:bx,y:by}}=el
-   b.style.transform='translate3d('+(bx-width2)+'px,'+(by-height2)+'px,0)'
+  for(const el of visible){
+   keep(el)
+   const {x,y,b}=el,bx=M.round(el.bx-w/2)+w/2,by=M.round(el.by-h/2)+h/2
+   b.style.transform='translate3d('+(bx-w/2)+'px,'+(by-h/2)+'px,0)'
    el.line.style.width=M.hypot(y-by,x-bx)+'px'
-   el.line.style.transform='rotate('+M.atan2(y-by,x-bx)+'rad)'
+   el.line.style.transform='translate3d('+bx+'px,'+by+'px,0) rotate('+M.atan2(y-by,x-bx)+'rad)'
    el.spot.style.transform='translate(-50%,-50%) translate('+(x-bx)+'px,'+(y-by)+'px)'
   }
  }
