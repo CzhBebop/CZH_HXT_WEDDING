@@ -167,7 +167,7 @@ function start(){
  let memory=0,pt=new Map(),from=0,downX,downY,dragged=false,held=0,keys=new Set(),touchDist=0
  const presets=$$('#views button'),M=Math
  const petCare=$('#petCare'),shake=$('#shake'),feed=$('#feed'),treatCount=$('#treatCount'),nextTreat=$('#nextTreat')
- let refreshClock=null,interacting=false,serving=false,inRoom=0,endPlay=0
+ let refreshClock=null,interacting=false,serving=false,inRoom=0,endPlay=0,trickStarted=0
  const treats=makeTreats(showTreats)
  function tell(text){
    if(idx===4)$('#instructions').textContent=text
@@ -194,7 +194,7 @@ function start(){
    if(interacting||slide||idx!==4)return
    pendingPet=false;stroking=null;liteTouch=null
    kittyButton.style.removeProperty('--lean');kittyButton.classList.remove('loved')
-   manner=kind;petAt=elapsed;endPlay=petAt+(kind===3?2.78:3.54)
+   manner=kind;petAt=elapsed;trickStarted=performance.now();endPlay=petAt+(kind===3?2.78:3.54)
    interacting=true
    ;(kind===3?shake:feed).classList.add('pressed')
    $('#pet').disabled=true
@@ -523,7 +523,9 @@ function start(){
   const has=(a,b)=>keys.has(a)||keys.has(b)?1:0
   const f=held||has('KeyW','ArrowUp')-has('KeyS','ArrowDown'),s=has('KeyD','ArrowRight')-has('KeyA','ArrowLeft')
   if(f||s)move(f,s,dt)
-  if(!reduce||pendingPet||interacting||elapsed-petAt<2.5)elapsed+=dt
+  // Keep movement steps bounded, but let the trick follow the real animation clock.
+  if(interacting)elapsed=M.min(endPlay+.04,M.max(elapsed,petAt+(now-trickStarted)/1000))
+  else if(!reduce||pendingPet||elapsed-petAt<2.5)elapsed+=dt
   if(pendingPet&&!slide){pendingPet=false;rub();showTreats()}
   if(interacting&&elapsed>=endPlay){
     endTrick();dirty=true
