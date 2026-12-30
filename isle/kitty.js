@@ -39,12 +39,13 @@ function makeKitty(T,sc,random=Math.random){
    b(0,.397,-.049,.184,.181,.412,p=>C('#fff0d7').lerp(C('#ba8b6f'),.62*ease(.52+.69*p.y-.32*p.z)),0,0,0,16)
    b(0,.41,-.285,.181,.189,.2,p=>C('#f6dcc0').lerp(C('#bc886c'),.47*ease(.76*p.y+.66)),0,0,0,12)
  })
+ // Rotate the neck, collar and bell about the same pivot when she lowers her head.
  part(neck,(b,arc,shape)=>{
-   b(0,.49,.207,.153,.228,.17,p=>C('#ffefd5').lerp(C('#c09879'),.32*ease(.6-p.z)),0,0,.345,14)
-   shape(new T.TorusGeometry(.147,.018,5,20),'#23827b',0,.555,.245,1,1,1,PI*.5+.32)
-   b(0,.477,.398,.037,.04,.036,'#eaa130',0,0,0,9)
-   b(-.009,.485,.433,.011,.008,.003,'#fff3a8',0,0,0,6)
-   b(.002,.463,.431,.005,.005,.003,coffee,0,0,0,6)
+   b(0,0,0,.131,.228,.133,p=>C('#ffefd5').lerp(C('#c09879'),.32*ease(.6-p.z)),0,0,.345,14)
+   shape(new T.TorusGeometry(.139,.018,8,24),'#23827b',0,.061,.022,1,1,1,PI*.5+.345)
+   b(0,-.019,.162,.037,.04,.036,'#eaa130',0,0,0,9)
+   b(-.009,-.011,.197,.011,.008,.003,'#fff3a8',0,0,0,6)
+   b(.002,-.033,.195,.005,.005,.003,coffee,0,0,0,6)
  })
  // Both eyes are painted on concave-sided patches that hug the facial surface.
  // Their lids close across the iris, without any protruding geometry.
@@ -313,7 +314,8 @@ function makeKitty(T,sc,random=Math.random){
    body.position.set(bodySwing,rise,shift)
    trunk.scale.y=1+.018*breath+.046*press
    trunk.rotation.x=-.061*cuddle-.015*walk*sin(2*step)
-   neck.position.set(.012*lean,.004*breath-.019*nod,.012*press+.012*walk+.058*nod)
+   neck.position.set(.040*lean+.027*reach,.49+.004*breath-.045*nod-.008*walk-.021*cuddle-.016*reach,.207+.012*press+.012*walk+.037*nod-.008*cuddle)
+   neck.rotation.x=.34*walk+.30*nod+.18*cuddle+.115*reach
    head.position.set(.11*lean+.011*walk*stride,.716+.005*breath-.062*walk+.024*press-.05*cuddle+.011*pulse*sin(2*phase),.297+.073*walk+.046*press-.01*cuddle)
    head.position.x+=.036*reach
    head.position.y+=-.074*nod+.032*taste+.009*nibble+.30*pump-.014*reach

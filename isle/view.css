@@ -113,7 +113,7 @@ dialog .orb{box-shadow:none;width:35px;height:35px;background:#e3eeeb}
 #lightnotes i:nth-child(3){animation-delay:-1.6s;left:.7em;color:#ffdb76}
 @keyframes drift{0%{opacity:0;transform:translate(0,.1em) rotate(-15deg) scale(.6)}30%{opacity:1;transform:translate(-.3em,-.6em) rotate(16deg)}65%{opacity:.95;transform:translate(.3em,-1.65em) rotate(-8deg)}100%{opacity:0;transform:translate(.1em,-2.6em) rotate(12deg) scale(.72)}}
 #kitSprite{transform:translate(-50%,-80%);display:block;pointer-events:none}
-#kitSprite span{position:absolute;inset:0;display:block;background:url(kitty.webp) 0 0/800% 800% no-repeat;clip-path:inset(8% 3% 12%);pointer-events:auto}
+#kitSprite span{position:absolute;inset:0;display:block;background:url(kitty.webp?v=2) 0 0/800% 800% no-repeat;clip-path:inset(8% 3% 12%);pointer-events:auto}
 #app[data-view="4"] #kitSprite span{touch-action:none;transform-origin:50% 77%;transition:transform .18s ease-out}
 #kitSprite:before{content:"";position:absolute;inset:73% 25% 14%;background:radial-gradient(ellipse,#6d362e5e,transparent 68%)}
 #kitSprite i{position:absolute;top:27%;left:47%;font:700 clamp(18px,3vw,39px) Georgia;color:#f55775;opacity:0}
