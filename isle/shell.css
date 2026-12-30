@@ -1,17 +1,29 @@
 #isle-window,#isle-frame,#isle-wait{position:fixed;inset:0;width:100%;height:100%;border:0;margin:0;background:#f7e6d6}
 #isle-window{z-index:8;isolation:isolate}
 #isle-frame{display:block}
-#isle-wait{--horizon:54%;overflow:hidden;z-index:1;text-align:center;color:#15494f;background:linear-gradient(#adcddf,#f5d5cf 36%,#ffe8be var(--horizon),#a6dad5 var(--horizon),#5fabb2 71%,#286f7e)}
+#isle-wait{--horizon:54%;overflow:hidden;z-index:1;text-align:center;color:#15494f;background:linear-gradient(#adcddf,#f5d5cf 36%,#ffe8be var(--horizon),#a6dad5 var(--horizon),#5fabb2 68%,#347a84 81%,#215f70)}
 #isle-wait .bay{position:absolute;left:50%;top:var(--horizon);width:min(max(100%,510px),165vh);height:auto;overflow:visible;transform:translate(-50%,-50%)}
 .voyage-title,.voyage-status{position:absolute;left:0;right:0;z-index:1;transform:translateY(-50%)}
 .voyage-title{top:23%;font:500 clamp(24px,5.8vw,39px)/1.55 var(--song);letter-spacing:.12em}
 .voyage-title span{display:block;font:500 clamp(10px,1.3vw,12px)/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.23em;margin-bottom:clamp(9px,1.8vh,19px)}
 .voyage-title b{font-weight:500;margin-right:-.55em}
-.voyage-status{top:82%;font-size:clamp(14px,2.5vw,16px);letter-spacing:.15em;color:#fffef0;text-shadow:0 1px 4px #06434bb5}
+.voyage-status{top:82%;font-size:clamp(15px,2.5vw,17px);letter-spacing:.13em;color:#fffef0;text-shadow:0 1px 4px #06434b99}
+.voyage-tips{margin:9px auto 0;display:grid;overflow:hidden;font-size:clamp(13px,2vw,14px);line-height:1.8;letter-spacing:.04em;color:#f2fffc}
+.voyage-tips span{grid-area:1/1;animation:sea-tip 9s ease-in-out infinite}
+.voyage-tips span+span{animation-delay:-4.5s}
+@keyframes sea-tip{
+ 0%,42%,100%{transform:translateY(0);opacity:1}
+ 50%,88%{transform:translateY(-100%);opacity:0}
+ 89%,92%{transform:translateY(100%);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.voyage-tips span{grid-area:auto}}
+.voyage-actions{display:flex;align-items:center;justify-content:center;gap:18px;letter-spacing:.04em;font-size:14px}
+.voyage-actions>*{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:12px}
+#isle-fallback{background:var(--paper);color:var(--sea);text-shadow:none;padding:0 16px;border-radius:30px}
+#isle-retry{text-decoration:underline;text-underline-offset:5px}
 .sea-dots{display:inline-flex;gap:5px;margin-left:5px;vertical-align:middle}
 .sea-dots i{display:block;width:4px;height:4px;background:currentColor;border-radius:50%;animation:bob 1.5s ease-in-out infinite}
 .sea-dots i:nth-child(2){animation-delay:.17s}.sea-dots i:nth-child(3){animation-delay:.34s}
-#isle-retry{font-size:14px;letter-spacing:.09em;color:inherit;min-height:44px;text-decoration:underline;text-underline-offset:5px}
 .sailboat{animation:sail 3.5s ease-in-out infinite}
 .pennant{transform-origin:-6px -117px;animation:coast-flag 1s ease-in-out infinite alternate}
 .sea-drift{animation:ripple 4.8s ease-in-out infinite alternate}
@@ -26,10 +38,21 @@
 @keyframes glide{from{transform:translate(-15px,4px)}to{transform:translate(29px,-9px)}}
 @keyframes bob{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
 @media(min-aspect-ratio:6/5){.voyage-title{top:20%}}
-@media(max-height:480px){.voyage-title{top:18%;font-size:clamp(19px,5vh,26px)}.voyage-title span{margin-bottom:4px}.voyage-status{top:82%}#isle-wait .bay{width:min(max(100%,432px),152vh)}}
+@media(max-height:480px){
+ #isle-wait{--horizon:47%}
+ #isle-wait .bay{width:min(max(100%,432px),146vh)}
+ .voyage-title{top:16%;font-size:clamp(19px,5vh,26px)}
+ .voyage-title span{margin-bottom:4px}
+ .voyage-status{top:80%;font-size:14px}
+ .voyage-tips{margin-top:2px;line-height:1.5}
+ .voyage-actions>*{margin-top:4px}
+}
 #isle-return{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:54px;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));gap:4px;background:#fbfaf4f5;box-shadow:0 1px 0 #17444525;color:#17494b;font-size:14px}
 #isle-return button{min-height:44px;display:flex;align-items:center;gap:5px;padding:0 6px;justify-self:start;white-space:nowrap}
 #isle-return button:hover{color:#a44e3b}
+#isle-return #to-house{padding:0 15px 0 12px;gap:6px;border-radius:30px;background:#155457;color:#fffdf3;font-weight:600;letter-spacing:.04em;box-shadow:0 2px 6px #16474724}
+#isle-return #to-house svg{color:var(--lemon);stroke-width:2.2}
+#isle-return #to-house:hover,#isle-return #to-house:active{background:#0b4044}
 #isle-return svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
 #isle-return #to-book{justify-self:end}
 #isle-title{letter-spacing:.1em;font-size:13px;text-align:center}
@@ -39,5 +62,6 @@
 #wedding.isle-book>header{top:calc(54px + env(safe-area-inset-top))}
 #wedding.isle-book>main>section{scroll-margin-top:calc(54px + env(safe-area-inset-top))}
 #wedding.isle-book .music-floating{top:calc(64px + env(safe-area-inset-top))}
-@media(max-width:385px){#isle-title{letter-spacing:0;font-size:12px}#isle-return{font-size:13px;padding-inline:6px}#isle-return button{padding-inline:2px}}
+@media(max-width:440px){#wedding.isle-book #isle-return{grid-template-columns:auto 1fr}#wedding.isle-book #isle-title{justify-self:end;margin-right:6px}}
+@media(max-width:385px){#isle-title{letter-spacing:0;font-size:12px}#isle-return{font-size:13px;padding-inline:6px}#isle-return button{padding-inline:2px}#isle-return #to-house{padding-inline:9px 11px;gap:4px}}
 .info .solid{display:inline-block;text-align:center}

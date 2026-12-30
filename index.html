@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="days.css?v=paws-2">
 <script src="island.js?v=road-2" defer></script>
 <script src="transfers.js?v=lagoon-1" defer></script>
-<link rel="stylesheet" href="isle/shell.css?v=4">
+<link rel="stylesheet" href="isle/shell.css?v=5">
 <script src="music.js?v=isle-1" defer></script>
-<script src="arrival.js?v=isle-3" defer></script>
-<script id="isle-router" src="isle/shell.js?v=3" defer></script>
+<script src="arrival.js?v=isle-4" defer></script>
+<script id="isle-router" src="isle/shell.js?v=4" defer></script>
 <script src="images.js?v=reef-2" defer></script>
 <script src="board.js?v=lagoon-4" defer></script>
 <script src="album.js?v=breeze-1" defer></script>
@@ -142,7 +142,7 @@
 </section>
 <div id="wedding" hidden inert>
  <div id="isle-return" hidden>
-  <button type="button" id="to-house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3 21 11 M5.5 9v11h5v-6h3v6h5V9"/></svg>返回小屋</button>
+  <button type="button" id="to-house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回小岛</button>
   <span id="isle-title"></span><button id="to-book" type="button">整封邀请</button>
  </div>
  <div id="isle-window" hidden>
@@ -198,7 +198,14 @@
    </svg>
    <div class="voyage-status">
     <p role="status"><span id="voyage-line">正在乘风登岛</span><span class="sea-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
-    <button id="isle-retry" type="button" hidden>重新登岛</button>
+    <div class="voyage-tips">
+     <span>加载有点慢？试试打开常用的 VPN</span>
+     <span>用电脑看，小岛更好看哦～</span>
+    </div>
+    <div class="voyage-actions">
+     <button id="isle-retry" type="button" hidden>重新登岛</button>
+     <a id="isle-fallback" href="?view=classic" hidden>打开网页版邀请函 <span aria-hidden="true">→</span></a>
+    </div>
    </div>
   </div>
  </div>

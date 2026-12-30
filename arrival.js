@@ -62,29 +62,53 @@
   go.textContent=busy?'正在核对…':'登岛　→'
   say(info,msg,err)
  }
- // A cached ticket can be verified before the deferred scene script arrives.
- // Keep the loader in front even when that request needs a second try.
+ // Share the retry budget across the entry script and the 3D view. Never
+ // replay login or form requests. A late event cannot restart an old attempt.
+ const retry=by('isle-retry'),fallback=by('isle-fallback'),line=by('voyage-line')
+ const maxRetries=3
+ let timer,turn=0,reconnects=0
+ function cancel(){clearTimeout(timer);turn++}
+ function stop(){cancel();reconnects=0}
+ function run(connect,firstWait=20000){
+  function attempt(){
+   cancel()
+   const current=turn,deadline=reconnects?15000:firstWait
+   const earliest=performance.now()+Math.min(deadline,6000)
+   retry.hidden=fallback.hidden=true
+   line.nextElementSibling.hidden=false
+   line.textContent=reconnects?'正在重连 · '+reconnects+' / '+maxRetries:'正在乘风登岛'
+   const failed=()=>{
+    if(current!==turn)return
+    cancel()
+    // Space out explicit network errors. Slow connections get the full timeout.
+    timer=setTimeout(()=>{
+     if(reconnects<maxRetries){reconnects++;attempt();return}
+     line.textContent='暂时没能登岛'
+     line.nextElementSibling.hidden=true
+     retry.hidden=fallback.hidden=false
+    },Math.max(0,earliest-performance.now()))
+   }
+   timer=setTimeout(failed,deadline)
+   connect(reconnects,failed)
+  }
+  retry.onclick=()=>{stop();attempt()}
+  attempt()
+ }
+ window.islandLoader={run,stop}
+ window.addEventListener('island:close',stop)
  function prepareIsland(){
   const src=by('isle-router')?.src,params=new URLSearchParams(location.search)
   if(!src||window.isleHost||params.has('check')||params.get('view')==='classic'||params.get('channel')==='desk')return
   shell.classList.add('isle-on')
   by('isle-window').hidden=false
-  const retry=by('isle-retry')
-  const delayed=()=>{
-   if(window.isleHost||shell.hidden)return
-   by('voyage-line').textContent='海岛还在加载中'
-   retry.hidden=false
-  }
-  retry.onclick=()=>location.reload()
-  setTimeout(delayed,20000)
-  function recover(){
-   if(window.isleHost||shell.hidden)return
+  let first=true
+  run((n,failed)=>{
+   if(first){first=false;return} // The page already requested the original script.
    const script=document.createElement('script')
-   script.src=src+'&retry=1'
-   script.onerror=delayed
+   script.src=src+'&retry='+n
+   script.onerror=failed
    document.head.append(script)
-  }
-  setTimeout(recover,1200)
+  },1200)
  }
  function open(pass){
   ticket=pass

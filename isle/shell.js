@@ -5,42 +5,43 @@
  if(window.isleHost||params.get('channel')==='desk'||params.has('check')||params.get('view')==='classic')return
  const by=id=>document.getElementById(id)
  const site=by('wedding'),area=by('isle-window'),bar=by('isle-return'),wait=by('isle-wait')
- const retry=by('isle-retry'),line=by('voyage-line')
+ const loader=window.islandLoader
  if(!site||!area||!bar||!window.weddingRequest)return
  const names={stay:'婚礼邀请',roam:'玩转海南',board:'岛上见闻',rsvp:'填写回执',notes:'留一句话'}
  const music=document.querySelector('.mast .music-toggle')
  const valid=key=>Object.prototype.hasOwnProperty.call(names,key)
- let frame=null,controls=null,timeout=0,section='',book=false,active=false
+ let frame=null,controls=null,section='',book=false,active=false
  const playing=()=>controls?.music(music?.classList.contains('music-on')?'playing':music?.classList.contains('music-loading')?'loading':'idle')
  if(music)new MutationObserver(playing).observe(music,{attributes:true,attributeFilter:['class']})
  const pause=()=>controls?.pause(area.hidden||document.hidden||!!site.querySelector('dialog[open]'))
  document.addEventListener('visibilitychange',pause)
+ function discard(){
+   frame?.remove()
+   frame=controls=null
+ }
  function mount(){
    if(frame)return
    wait.hidden=false
-   retry.hidden=true
-   line.textContent='正在乘风登岛'
-   frame=document.createElement('iframe')
-   frame.inert=true
-   frame.title='三月，海棠湾见 · 互动海岛'
-   frame.id='isle-frame'
-   frame.allow='autoplay; fullscreen'
-   frame.src='isle/view.html?v=1'
-   const current=frame
-   const delayed=()=>{
-     if(current!==frame||wait.hidden)return
-     line.textContent='海岛还在加载中'
-     retry.hidden=false
-   }
-   frame.onerror=delayed
-   timeout=setTimeout(delayed,20000)
-   area.prepend(frame)
+   loader.run((n,failed)=>{
+     discard()
+     const current=frame=document.createElement('iframe')
+     current.inert=true
+     current.title='三月，海棠湾见 · 互动海岛'
+     current.id='isle-frame'
+     current.allow='autoplay; fullscreen'
+     current.src='isle/view.html?v=1'+(n?'&retry='+n:'')
+     current.onerror=failed
+     // Browsers can fire load even for an error document. The view normally
+     // calls ready() from its deferred script, before this event.
+     current.onload=()=>{if(current===frame&&!controls)failed()}
+     area.prepend(current)
+   })
  }
  function reveal(current){
    if(!active||frame!==current)return
-   clearTimeout(timeout)
+   loader.stop()
    current.inert=false
-   if(document.activeElement===retry)current.focus({preventScroll:true})
+   if(wait.contains(document.activeElement))current.focus({preventScroll:true})
    wait.hidden=true
  }
  function clear(){
@@ -59,6 +60,7 @@
      site.classList.add('isle-on')
      mount()
    }else{
+     if(!wait.hidden){loader.stop();discard()}
      site.classList.add(book?'isle-book':'isle-single')
      if(valid(key)){
        section=key
@@ -121,12 +123,6 @@
  }
  by('to-house').onclick=()=>open('isle',true)
  by('to-book').onclick=()=>open('top')
- retry.onclick=()=>{
-   clearTimeout(timeout)
-   frame?.remove()
-   frame=controls=null
-   mount()
- }
  // Let the day-note script handle its own history and modal transitions.
  site.addEventListener('click',e=>{
    const link=e.target.closest('a[href^="#"]')
@@ -142,10 +138,8 @@
  window.addEventListener('island:open',enter)
  window.addEventListener('island:close',()=>{
    active=false
-   clearTimeout(timeout)
    controls?.pause(true)
-   frame?.remove()
-   frame=controls=null
+   discard()
    area.hidden=bar.hidden=true
    clear()
  })
