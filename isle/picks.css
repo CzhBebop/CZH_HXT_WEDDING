@@ -1,0 +1,23 @@
+#isle-picks{grid-column:1/-1;min-width:0;border-top:1px solid #bdccc5;padding-top:18px}
+.picks-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.picks-line h3{font:clamp(17px,1.45vw,21px)/1.5 var(--song);letter-spacing:.04em}
+.picks-line span{font:29px/1 var(--script);color:#a0533e;transform:rotate(-5deg)}
+.picks-line small{margin-left:auto;font-size:13px;color:var(--dim)}
+.picks-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.15vw,20px)}
+.picks-row button{display:block;padding:clamp(4px,.45vw,7px);background:#fffef9;box-shadow:0 3px 10px #123f4417;transform:rotate(-1deg)}
+.picks-row button:nth-child(even){transform:rotate(1deg)}
+.picks-row img{width:100%;aspect-ratio:1;object-position:center 84%;font-size:12px}
+.picks-row button:nth-child(4) img{object-fit:contain;object-position:center;background:#e7edea}
+.picks-row button:last-child img{object-position:72% center}
+#picks-view{color:var(--paper);background:#102f35;width:min(95vw,1000px);max-width:96vw;max-height:96vh;max-height:96dvh;padding:0 0 12px}
+#picks-view::backdrop{background:#06222aea}
+#picks-view a{margin-left:auto;display:grid;align-items:center;min-height:44px;padding-inline:14px;color:var(--lemon)}
+#picks-view .close{position:static;width:48px}
+.picks-photo{height:clamp(144px,96vh - 145px,74vh);height:clamp(144px,96dvh - 145px,74dvh);background:#0c252b;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;touch-action:pan-y pinch-zoom}
+.picks-photo img{width:100%;height:100%;min-height:0;object-fit:contain;-webkit-touch-callout:default}
+.picks-photo button{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#picks-view small{color:var(--lemon)}
+#picks-view p{font:17px/1.6 var(--song)}
+@media(max-width:700px){.picks-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){.picks-line span{display:none}.picks-line{gap:6px}.picks-line small{font-size:12px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.picks-row button{transition:transform .2s}.picks-row button:hover{transform:translateY(-3px) rotate(0)}}

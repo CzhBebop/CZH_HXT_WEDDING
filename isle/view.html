@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5b6a3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>海棠湾小屋 · 喳喳的小鱼干 · 陈子豪 & 黄馨恬</title>
+<link rel="stylesheet" href="view.css?v=1">
+</head>
+<body>
+<main id="app">
+<div id="world" aria-label="海棠湾小屋三维场景">
+ <img id="back" draggable="false" alt="海边小屋与栈桥">
+ <canvas id="stage" tabindex="0" aria-label="拖动环顾，双指缩放。用方向键或 WASD 移动，按空格回到全景。"></canvas>
+</div>
+<button id="kitSprite" aria-label="摸摸喳喳" hidden><span></span><i>♥</i><i>♥</i><i>♥</i></button>
+<div id="lightnotes" aria-hidden="true" hidden><i>♫</i><i>♪</i><i>♪</i></div>
+<div id="tint"></div>
+<div id="pins"></div>
+<header>
+ <button id="brand" aria-label="查看整封邀请">
+  <i class="seal"><svg aria-hidden="true" viewBox="0 0 64 58"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 36a16 16 0 0132 0M4 37h56M12 44h40M21 51h22M32 2v11M16 6l5 10M4 19l8 5M48 6l-5 10M60 19l-8 5M1 30l7 1M63 30l-7 1M24 7l1 5M40 7l-1 5M10 13l5 5M54 13l-5 5"/></g></svg></i>
+  <span><b>陈子豪 <em>&amp;</em> 黄馨恬</b><small>HAITANG BAY · 2027.03.01</small></span>
+ </button>
+ <div class="row">
+ <button id="music" class="orb" title="播放音乐" aria-label="播放音乐"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+ <button id="eye" class="orb" title="隐藏互动提示" aria-label="隐藏互动提示" data-icon="eye"></button>
+ <button id="nav" aria-label="打开岛上指南" data-icon="grid"><span>岛上指南</span></button>
+ </div>
+</header>
+<div id="placard"><span id="greet">Meet us in Hainan</span><div id="cue"></div></div>
+<button id="listen" aria-label="播放音乐"><i aria-hidden="true"></i><span lang="en">Over the Rainbow</span><b></b></button>
+<section id="petCare" hidden aria-label="陪喳喳玩">
+ <div class="petRow">
+  <button id="shake" type="button">
+   <svg viewBox="0 0 28 28" aria-hidden="true"><g fill="#f9bd8e" stroke="#7b4b3d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M6.6 13.8c-.4-2.2.8-4.8 2.2-6.6 1.6-2.1 3.6-2.7 5.7-2.7 3.9 0 6.4 3.6 6.6 6.5.1 1.6-.4 3-1.5 4.4l-.9 2.5-8.3.2-.7-2.2c-1.7-.3-2.7-1.1-3.1-2.1Z" fill="#65453c"/><path d="M4 15.4c2 0 4.4 1.8 6.5 2.1l5.9-.6c3-.3 4.6 1.6 2.8 2.4l-6.8 1 7.3-.7 4.3-4.3c1.8-1.4 3.1.2 1.9 1.7l-4.4 5c-2.7 2.9-8.7 1.9-13 .4L4 21.6Z"/><path d="m1.6 15.3 4.3.2-.9 7-3.3-.2" fill="#6daea7" stroke="#236764"/><g stroke="none" fill="#fdc4ab"><ellipse cx="10.1" cy="9.8" rx="1.11" ry="1.5"/><ellipse cx="13.7" cy="8" rx="1.19" ry="1.5"/><ellipse cx="17.4" cy="9.3" rx="1.12" ry="1.48"/><path d="M11 12.9c1-2.7 4-3.1 5.4-.2 1.4 2.7-.9 2.6-2.4 2-1.7.6-4.3.9-3-1.8Z"/></g></g></svg>
+   握手
+  </button>
+  <button id="feed" type="button" aria-describedby="treatCount nextTreat">
+   <svg viewBox="0 0 28 28" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" transform="rotate(-15 14 14)"><path d="M2 14Q9 3 20 12l6-4-1.1 6 1.1 6-6-4Q9 25 2 14Z" fill="#f2ac5a" stroke="#9c5328" stroke-width="1.35"/><circle cx="7.8" cy="13.3" r="1.1" fill="#5e3427" stroke="none"/><path d="M11 11.4q2.2 2.3 0 5m4-4.6q2.1 2.2 0 4" stroke="#bd662e" stroke-width="1.3"/></g></svg>
+   喂零食
+  </button>
+ </div>
+ <div class="petMeter" role="status"><span id="treatCount"></span><i></i><span id="nextTreat"></span></div>
+</section>
+<div id="instructions" role="status"></div>
+<nav id="views" aria-label="选择视角">
+ <button data-id="0" data-icon="isle" aria-pressed="true">看全岛</button>
+ <button data-id="1" data-icon="home">进小屋</button>
+ <button data-id="2" data-icon="sea">去看海</button>
+ <button data-id="3" data-icon="heart">到花门</button>
+ <button id="pet" data-id="4" data-icon="paw" title="摸摸暹罗猫喳喳"><span>摸喳喳</span></button>
+</nav>
+<div id="ease" class="row">
+ <button id="help" class="orb" data-icon="help" aria-label="如何探索" title="如何探索"></button>
+ <span id="mode">海棠湾</span>
+</div>
+<div id="zoom">
+ <button id="plus" class="orb" data-icon="plus" aria-label="放大"></button>
+ <button id="minus" class="orb" data-icon="minus" aria-label="缩小"></button>
+ <button id="reset" class="orb" data-icon="reset" aria-label="回到全景" title="回到全景"></button>
+</div>
+<div id="dpad" hidden><button id="forward" data-icon="arrow" aria-label="向前走"></button><button id="reverse" data-icon="arrow" aria-label="向后走"></button></div>
+<noscript>请启用 JavaScript，或打开整封邀请。</noscript>
+</main>
+<dialog id="guide"><div class="sheet">
+ <div class="head"><span>CH 0301 &nbsp; / &nbsp; HAINAN</span><button data-icon="x" class="orb dismiss" aria-label="关闭指南"></button></div>
+ <h1>海棠湾小屋</h1>
+ <p id="how"></p>
+ <div id="links"><button data-key="kitty" data-icon="paw"><span>摸摸喳喳<small>找找我们的小暹罗</small></span></button></div>
+ <div id="extras"><button data-key="gate">退出海岛</button><button data-key="top">整封邀请</button><button data-key="credits">照片出处</button></div>
+ <div class="note">陈子豪 &amp; 黄馨恬　·　三月，海棠湾见。</div>
+</div></dialog>
+<script defer src="three.min.js?v=1"></script>
+<script defer src="world.js?v=1"></script>
+<script defer src="gram.js?v=1"></script>
+<script defer src="kitty.js?v=1"></script>
+<script defer src="scene.js?v=1"></script>
+<script defer src="treats.js?v=1"></script>
+<script defer src="view.js?v=1"></script>
+</body>
+</html>

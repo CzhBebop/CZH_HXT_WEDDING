@@ -1,0 +1,128 @@
+// The original invitation owns the guest ticket, music, forms and uploads.
+;(() => {
+ 'use strict'
+ const params=new URLSearchParams(location.search)
+ if(window!==window.top||params.get('channel')==='desk'||params.has('check')||params.get('view')==='classic')return
+ const by=id=>document.getElementById(id)
+ const site=by('wedding'),area=by('isle-window'),bar=by('isle-return'),wait=by('isle-wait')
+ if(!site||!area||!bar||!window.weddingRequest)return
+ const names={stay:'婚礼邀请',roam:'玩转海南',board:'岛上见闻',rsvp:'填写回执',notes:'留一句话'}
+ const music=document.querySelector('.mast .music-toggle')
+ const valid=key=>Object.prototype.hasOwnProperty.call(names,key)
+ let frame=null,controls=null,timeout=0,section='',book=false,active=false
+ const playing=()=>controls?.music(music?.classList.contains('music-on')?'playing':music?.classList.contains('music-loading')?'loading':'idle')
+ if(music)new MutationObserver(playing).observe(music,{attributes:true,attributeFilter:['class']})
+ const pause=()=>controls?.pause(area.hidden||document.hidden||!!site.querySelector('dialog[open]'))
+ document.addEventListener('visibilitychange',pause)
+ function mount(){
+   if(frame)return
+   wait.hidden=false
+   frame=document.createElement('iframe')
+   frame.title='三月，海棠湾见 · 互动海岛'
+   frame.id='isle-frame'
+   frame.allow='autoplay; fullscreen'
+   frame.src='isle/view.html?v=1'
+   area.prepend(frame)
+   timeout=setTimeout(()=>{
+     if(!controls&&frame){
+       wait.querySelector('small').textContent='小屋还在加载，可以先读邀请。'
+       if(!area.hidden)open('top',true)
+     }
+   },16000)
+ }
+ function clear(){
+   site.classList.remove('isle-on','isle-single','isle-book')
+   if(section)by(section)?.classList.remove('isle-selected')
+   section=''
+ }
+ function render(key,full=false){
+   if(!active)return
+   clear()
+   const scene=key==='isle'
+   book=full||key==='top'
+   area.hidden=!scene
+   bar.hidden=scene
+   if(scene){
+     site.classList.add('isle-on')
+     mount()
+   }else{
+     site.classList.add(book?'isle-book':'isle-single')
+     if(valid(key)){
+       section=key
+       by(key).classList.add('isle-selected')
+     }
+     by('to-book').hidden=book
+     by('isle-title').textContent=book?'海棠湾 · 2027.03.01':names[key]
+     by('to-house').focus({preventScroll:true})
+   }
+   pause()
+   if(book&&section)by(section).scrollIntoView({block:'start',behavior:'instant'})
+   else window.scrollTo({top:0,behavior:'instant'})
+ }
+ function open(key,replace=false){
+   if(!active)return
+   if(key==='gate')return by('exit-island').click()
+   if(key==='letter'||key==='credits'){
+     const btn=document.querySelector(key==='letter'?'[data-letter]':'[data-open="photos"]')
+     btn?.click()
+     pause()
+     return
+   }
+   if(key==='sunday'||key==='monday'){location.hash=key;return}
+   if(key!=='top'&&key!=='isle'&&!valid(key))return
+   history[replace?'replaceState':'pushState']({isleBook:key==='top'},'',key==='isle'?location.pathname+location.search:'#'+key)
+   render(key)
+ }
+ function route(){
+   if(!active)return
+   const id=location.hash.slice(1)
+   if(id==='sunday'||id==='monday'){
+     if(section!=='stay')render('stay',book)
+     return
+   }
+   if(!id||id==='isle')return render('isle')
+   render(valid(id)?id:'top',!!history.state?.isleBook)
+ }
+ for(const id of ['letter','photos','day-note']){
+   by(id)?.addEventListener('close',()=>{if(active)pause()})
+ }
+ window.isleHost={
+   open,ready(c){
+     if(!frame||!active)return
+     clearTimeout(timeout)
+     controls=c
+     wait.hidden=true
+     playing()
+     pause()
+   },
+   gesture(){window.dispatchEvent(new Event('isle:gesture'))},
+   toggleMusic(){music?.click()},
+   treats(fields){return window.weddingRequest('/guest/treats',fields)}
+ }
+ by('to-house').onclick=()=>open('isle',true)
+ by('to-book').onclick=()=>open('top')
+ by('isle-skip').onclick=()=>open('top')
+ // Let the day-note script handle its own history and modal transitions.
+ site.addEventListener('click',e=>{
+   const link=e.target.closest('a[href^="#"]')
+   if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+   const key=link.hash.slice(1)
+   if(!valid(key)&&key!=='top')return
+   e.preventDefault()
+   history.pushState({isleBook:book||key==='top'},'',link.hash)
+   render(key,book)
+ })
+ window.addEventListener('hashchange',route)
+ function enter(){active=true;route()}
+ window.addEventListener('island:open',enter)
+ window.addEventListener('island:close',()=>{
+   active=false
+   clearTimeout(timeout)
+   controls?.pause(true)
+   frame?.remove()
+   frame=controls=null
+   area.hidden=bar.hidden=true
+   clear()
+ })
+ if(!site.hidden)enter()
+})()

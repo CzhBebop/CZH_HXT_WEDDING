@@ -252,6 +252,11 @@
     unlock()
     if (state === 'ready') play()
   }
+  window.addEventListener('isle:gesture', () => {
+    if (!wanted) return
+    unlock()
+    if (state === 'ready') play()
+  })
   entry.addEventListener('submit', gesture, true)
   wedding.addEventListener('click', gesture, true)
   wedding.addEventListener('touchend', gesture, {capture:true, passive:true})

@@ -21,13 +21,17 @@
 <link rel="stylesheet" href="days.css?v=paws-2">
 <script src="island.js?v=road-2" defer></script>
 <script src="transfers.js?v=lagoon-1" defer></script>
-<script src="arrival.js?v=reef-1" defer></script>
+<script src="arrival.js?v=isle-1" defer></script>
 <script src="images.js?v=reef-2" defer></script>
 <script src="board.js?v=lagoon-4" defer></script>
 <script src="album.js?v=breeze-1" defer></script>
-<script src="music.js?v=breeze-1" defer></script>
+<script src="music.js?v=isle-1" defer></script>
 <script src="bottles.js?v=glass-1" defer></script>
 <script src="days.js?v=paws-2" defer></script>
+<link rel="stylesheet" href="isle/shell.css?v=1">
+<link rel="stylesheet" href="isle/picks.css?v=1">
+<script src="isle/picks.js?v=1" defer></script>
+<script src="isle/shell.js?v=1" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -137,6 +141,14 @@
  </div>
 </section>
 <div id="wedding" hidden inert>
+ <div id="isle-return" hidden>
+  <button type="button" id="to-house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3 21 11 M5.5 9v11h5v-6h3v6h5V9"/></svg>返回小屋</button>
+  <span id="isle-title"></span><button id="to-book" type="button">整封邀请</button>
+ </div>
+ <div id="isle-window" hidden>
+  <div id="isle-wait"><div><svg aria-hidden="true"><use href="#sun"/></svg><b>三月，海棠湾见。</b><small>正在打开海边的小屋…</small>
+  <button type="button" id="isle-skip">先看整封邀请</button></div></div>
+ </div>
 <header id="top">
  <div class="mast">
   <a class="brand" href="#top" aria-label="陈子豪与黄馨恬，回到首页"><svg aria-hidden="true"><use href="#sun"/></svg>C<span>&amp;</span>H</a>
@@ -232,7 +244,7 @@
    <p class="note">喜欢哪张就点开下载吧。照片经过压缩，想要原图，可以找照片下方署名的摄影师哦。</p>
    <p class="ib-network" id="ib-network">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8a16 16 0 0 1 20 0M5.5 12a10.5 10.5 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
-    <span>用了VPN的同学放心下载。照片通过国内节点上传和下载。VPN 设为「智能路由」时，通常不占 VPN 流量哟~</span>
+    <span>用了VPN的同学放心下载。来宾照片通过国内节点上传和下载。VPN 设为「智能路由」时，通常不占 VPN 流量哟~</span>
    </p>
   </div>
   <div class="ib-actions">

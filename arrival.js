@@ -9,7 +9,7 @@
  const appBusy=e=>!e.gateway&&e.status===503
  async function rawTransport(path,fields={},policy='origin'){
   const probe=path==='/guest/health'
-  const read=reads.has(path)||(path==='/guest/messages'&&fields.key===undefined)
+  const read=reads.has(path)||((path==='/guest/messages'||path==='/guest/treats')&&fields.key===undefined)
   // On a cold login, choose the reachable host with an anonymous read first.
   // Regular reads go directly to their endpoint without a blocking health check.
   if(!read&&!connected&&path!=='/desk/logout'){
@@ -42,6 +42,8 @@
    }
   }
  }
+ // Prefer the same domestic host as the existing gallery. Keep the other for failover.
+ if(!connected&&weddingApiHosts[1]?.includes('.tcloudbasegateway.cn/'))activeHost=1
  const transport=window.mediaTransport?window.mediaTransport(rawTransport):rawTransport
  window.callApi=transport
  if(window!==window.top && new URLSearchParams(location.search).get('channel')==='desk'){
