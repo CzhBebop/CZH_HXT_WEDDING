@@ -110,7 +110,7 @@ function start(){
  $$('[data-key]').forEach(b=>b.onclick=()=>openPanel(b.dataset.key,b.classList.contains('pin')))
  $('.dismiss').onclick=()=>guide.close()
  $('#nav').onclick=$('#help').onclick=()=>{
-  $('#how').textContent=(live?'拖动看四周，滚轮或双指缩放。选「进小屋」或「去看海」后，按住上下箭头前进、后退，电脑也可以用 WASD 行走。靠近喳喳后，在它脸上轻轻滑动，它会跟着你的手蹭一蹭。':'当前为轻量模式。可切换四个视角，放大后拖动查看细节。支持 WebGL 的浏览器还可以自由转动和行走。')+'点标签打开邀请，点留声机切换音乐，点喳喳可以摸摸它、握手或喂零食。投喂不限次数，人数按浏览器去重，每天北京时间零点重新统计。已探索 '+visited.size+' / 10 处。'
+  $('#how').textContent='已探索 '+visited.size+' / 10 处。'
   guide.showModal();guide.scrollTop=0
  }
  $('#eye').onclick=()=>{
