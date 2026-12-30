@@ -5,6 +5,7 @@
  if(window!==window.top||params.get('channel')==='desk'||params.has('check')||params.get('view')==='classic')return
  const by=id=>document.getElementById(id)
  const site=by('wedding'),area=by('isle-window'),bar=by('isle-return'),wait=by('isle-wait')
+ const retry=by('isle-retry'),line=by('voyage-line')
  if(!site||!area||!bar||!window.weddingRequest)return
  const names={stay:'婚礼邀请',roam:'玩转海南',board:'岛上见闻',rsvp:'填写回执',notes:'留一句话'}
  const music=document.querySelector('.mast .music-toggle')
@@ -17,18 +18,30 @@
  function mount(){
    if(frame)return
    wait.hidden=false
+   retry.hidden=true
+   line.textContent='正在乘风登岛'
    frame=document.createElement('iframe')
+   frame.inert=true
    frame.title='三月，海棠湾见 · 互动海岛'
    frame.id='isle-frame'
    frame.allow='autoplay; fullscreen'
    frame.src='isle/view.html?v=1'
+   const current=frame
+   const delayed=()=>{
+     if(current!==frame||wait.hidden)return
+     line.textContent='海岛还在加载中'
+     retry.hidden=false
+   }
+   frame.onerror=delayed
+   timeout=setTimeout(delayed,20000)
    area.prepend(frame)
-   timeout=setTimeout(()=>{
-     if(!controls&&frame){
-       wait.querySelector('small').textContent='小屋还在加载，可以先读邀请。'
-       if(!area.hidden)open('top',true)
-     }
-   },16000)
+ }
+ function reveal(current){
+   if(!active||frame!==current)return
+   clearTimeout(timeout)
+   current.inert=false
+   if(document.activeElement===retry)current.focus({preventScroll:true})
+   wait.hidden=true
  }
  function clear(){
    site.classList.remove('isle-on','isle-single','isle-book')
@@ -89,11 +102,15 @@
  window.isleHost={
    open,ready(c){
      if(!frame||!active)return
-     clearTimeout(timeout)
      controls=c
-     wait.hidden=true
      playing()
      pause()
+     const current=frame,back=current.contentDocument.getElementById('back')
+     const painted=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(current)))
+     if(!back||back.hidden||back.naturalWidth)return painted()
+     if(back.complete)return current.onerror()
+     back.addEventListener('load',painted,{once:true})
+     back.addEventListener('error',current.onerror,{once:true})
    },
    gesture(){window.dispatchEvent(new Event('isle:gesture'))},
    toggleMusic(){music?.click()},
@@ -101,7 +118,12 @@
  }
  by('to-house').onclick=()=>open('isle',true)
  by('to-book').onclick=()=>open('top')
- by('isle-skip').onclick=()=>open('top')
+ retry.onclick=()=>{
+   clearTimeout(timeout)
+   frame?.remove()
+   frame=controls=null
+   mount()
+ }
  // Let the day-note script handle its own history and modal transitions.
  site.addEventListener('click',e=>{
    const link=e.target.closest('a[href^="#"]')

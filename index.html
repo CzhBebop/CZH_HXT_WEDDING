@@ -28,10 +28,10 @@
 <script src="music.js?v=isle-1" defer></script>
 <script src="bottles.js?v=glass-1" defer></script>
 <script src="days.js?v=paws-2" defer></script>
-<link rel="stylesheet" href="isle/shell.css?v=2">
+<link rel="stylesheet" href="isle/shell.css?v=3">
 <link rel="stylesheet" href="isle/picks.css?v=1">
 <script src="isle/picks.js?v=1" defer></script>
-<script src="isle/shell.js?v=1" defer></script>
+<script src="isle/shell.js?v=2" defer></script>
 </head>
 <body>
 <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -146,8 +146,61 @@
   <span id="isle-title"></span><button id="to-book" type="button">整封邀请</button>
  </div>
  <div id="isle-window" hidden>
-  <div id="isle-wait"><div><svg aria-hidden="true"><use href="#sun"/></svg><b>三月，海棠湾见。</b><small>正在打开海边的小屋…</small>
-  <button type="button" id="isle-skip">先看整封邀请</button></div></div>
+  <div id="isle-wait">
+   <div class="voyage-title"><span>HAITANG BAY　·　01 MAR 2027</span><b>三月，海棠湾见。</b></div>
+   <svg class="bay" aria-hidden="true" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <radialGradient id="bay-light"><stop stop-color="#fff6b6"/><stop offset="1" stop-color="#ffdeae" stop-opacity="0"/></radialGradient>
+     <radialGradient id="bay-flare" cy="0" r="1" gradientTransform="scale(.5 1) translate(.5 0)"><stop stop-color="#ffedaf" stop-opacity=".96"/><stop offset="1" stop-color="#fff1be" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="580" cy="166" r="132" fill="url(#bay-light)"/>
+    <circle cx="580" cy="166" r="33" fill="#ffffdc"/>
+    <path fill="#caacac" opacity=".5" d="M-999 200v-16L-25 175Q42 140 100 158c60 16 72 7 116 16s59 12 115 26zM620 200q40-20 74-18c68 5 70-41 163-26l943 13v31Z"/>
+    <path fill="#829ea1" d="M-999 201v-25L-63 182Q36 138 105 172c20 10 19 8 48 11s57 8 79 18ZM631 200q31-9 51-10c65-3 82-29 146-16s71-13 123-14l849 15v25Z"/>
+    <g transform="translate(174 181)">
+     <path fill="#ffffdf" d="M-7 12l3-32h8l3 32z"/><path fill="#e28261" d="M-5-11H5l.5 6h-11zM-6 1H6l.5 6h-13z"/>
+     <path fill="#3f6266" d="M-7-22H7v3H-7zM-5-22v-8l5-5 5 5v8z"/><path fill="#fff8bd" d="M-3-28h6v6h-6z"/>
+     <path fill="#537d7a" d="M-92 23l34-5 5-4 18-2 11-5 17 1 7 3 14-2 19 5 4 4 38 5Z"/>
+    </g>
+    <path d="M461 200h238v166H461Z" fill="url(#bay-flare)"/>
+    <g stroke-linecap="round" stroke-width="2.4">
+     <path class="sun-trail" stroke="#fffbd0" d="M559 202h38m-1 4h20m-72 1h37m-15 6h42m-64 6h19m14 2h52m-66 8h41m-61 5h22m23 5h18m-42 6h21m18 8h33m-87 3h21m24 9h20m-63 9h16m7 14h24m-63 15h22"/>
+     <path stroke="#fff" opacity=".6" d="M280 204h55m-166 7h50m17 11h47m351-12h45m-6 9h103M0 237h158m44-2h21m239-18h41m-213 57h18m278 38h43"/>
+     <g class="sea-drift">
+      <path stroke="#fffadc" opacity=".8" d="M19 217h81m269-5h29m-254 31h68m32 19h24m-191 14h68m534-28h62m-196 25h25m108 35h37m-580-6h98M702 274h93m-514 44h39"/>
+      <path stroke="#3e999c" opacity=".39" d="M-20 250h144m108-36h40m17 26h52m130-12h60m73 33h77m-453 23h70m443 6h143M318 301h70m40-12h43m-348 45h61"/>
+     </g>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <g class="gulls" stroke="#496c71" stroke-width="2.1">
+      <path d="M495 109q9-1 14 6 2-8 12-12M537 91q7 0 10 5 3-5 9-6M471 96q5-1 8 3 2-5 8-6"/>
+     </g>
+     <g class="gust" stroke="#fffdf3" stroke-width="2.4">
+      <path d="M205 127h62c22 0 21-25 5-22-10 2-8 11-3 11M243 135h71c18 0 16-19 6-18M267 143h31q15 0 7 10-7 6-9-1"/>
+     </g>
+    </g>
+    <g transform="translate(400 249)">
+     <g class="sailboat">
+      <path fill="#56534d" d="M-6-124h3V1h-3z"/>
+      <path class="pennant" fill="#e66b50" d="M-6-123q-11 5-32 1 15 12 32 10z"/>
+      <path fill="#fffcef" d="M-9-106Q-57-58-68-21l59 5Z"/>
+      <path fill="#ffdfae" d="M-9-106Q-39-75-65-21l-7-1q11-37 63-84Z"/>
+      <path fill="#fff9e9" d="M0-102Q51-68 62-26L0-16Z"/>
+      <path fill="#ffcf97" d="M0-102Q43-60 52-24l10-2Q54-66 0-102Z"/>
+      <text x="-29" y="-38" font-family="Georgia,serif" font-size="14" fill="#1d5861" text-anchor="middle">C&amp;H</text>
+      <path fill="#53787a" d="M-37-7l7-7h35l14 8z"/>
+      <path fill="#164c59" d="M-72-9Q0-2 81-14L61 3H-53Z"/><path fill="#f1a26b" d="M-74-12Q0-5 83-17l-3 4Q0-1-71-8Z"/>
+      <circle cx="39" cy="-4" r="2" fill="#ffebb5"/><circle cx="49" cy="-5" r="2" fill="#ffebb5"/>
+     </g>
+     <path fill="#fffbdf" d="M-118 1q34 2 71-1T53 0q35 2 59-2-11 9-103 6T-118 1Z"/>
+     <path class="sea-drift" opacity=".48" stroke="#215868" stroke-linecap="round" stroke-width="3" d="M-57 8h103m-64 7h55m-80 6H5m-5 6h25"/>
+    </g>
+   </svg>
+   <div class="voyage-status">
+    <p role="status"><span id="voyage-line">正在乘风登岛</span><span class="sea-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <button id="isle-retry" type="button" hidden>重新登岛</button>
+   </div>
+  </div>
  </div>
 <header id="top">
  <div class="mast">
@@ -528,7 +581,7 @@
     <section>
      <svg aria-hidden="true"><use href="#day-plane"/></svg>
      <h4>落地三亚</h4>
-     <p>三亚凤凰国际机场距酒店约 <b>44.4 公里</b>，车程约 <b>40–50 分钟</b>。航班定了告诉我们，我们会尽量安排接机，提前和你确认。</p>
+     <p>三亚凤凰国际机场距酒店约 <b>44.4 公里</b>，车程约 <b>40–50 分钟</b>。我们会尽量安排接机，提前和你确认。</p>
     </section>
     <section>
      <svg aria-hidden="true"><use href="#day-key"/></svg>
@@ -538,12 +591,12 @@
     <section>
      <svg aria-hidden="true"><use href="#day-sea"/></svg>
      <h4>在椰林里划桨板</h4>
-     <p>凭房卡可以在酒店的河道泳池体验桨板。入住时，顺便问问前台怎么预约。</p>
+     <p>凭房卡可以在酒店的河道泳池体验桨板。</p>
     </section>
     <section>
      <svg aria-hidden="true"><use href="#day-tote"/></svg>
      <h4>隔壁就是免税城</h4>
-     <p>酒店有专属通道直达 <a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=cdf三亚国际免税城&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看 cdf 三亚国际免税城">三亚国际免税城 ↗</a>。记得带房卡，访客请先问问前台。</p>
+     <p>酒店有专属通道直达 <a class="day-map" target="_blank" rel="noreferrer" href="https://uri.amap.com/search?keyword=cdf三亚国际免税城&amp;city=三亚市&amp;view=map&amp;src=ch0301" aria-label="在高德地图查看 cdf 三亚国际免税城">三亚国际免税城 ↗</a>。记得带房卡。</p>
     </section>
     <section>
      <svg aria-hidden="true"><use href="#day-supper"/></svg>
