@@ -24,7 +24,9 @@
   for(let attempt=0;attempt<2;attempt++){
    const index=attempt?1-first:first
    try{
-    const result=await sendRequest(weddingApiHosts[index],path,fields,policy,probe?7800:read?10000:20000)
+    // Leave room for the first domestic connection on slow networks. Keep failover and writes unchanged.
+    const probeWait=!connected&&index===1&&window===window.top?16000:7800
+    const result=await sendRequest(weddingApiHosts[index],path,fields,policy,probe?probeWait:read?10000:20000)
     if(probe&&(!result.ok||result.database!==true||result.app!=='CH0301')){
      throw Object.assign(Error('未能确认数据库连接。'),{status:502})
     }
