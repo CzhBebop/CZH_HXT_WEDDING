@@ -57,19 +57,68 @@ function text(r){
 }
 heads.forEach(k=>el('labels').append(node('th',k)))
 let forms=[],posts=[]
+let clearRevision='',clearing=false
+const clearButton=el('clear-rsvps'),check=el('clear-check'),outcome=el('clear-status')
+function clearNotice(message='',error=false){
+ outcome.textContent=message
+ outcome.classList.toggle('error',error)
+}
+function lockClear(){
+ if(check.open)check.close()
+ clearButton.disabled=true
+ clearRevision=''
+}
+clearButton.onclick=()=>{
+ if(!active()||clearing||clearButton.disabled||!forms.length||!clearRevision)return
+ const message='将永久删除全部 '+forms.length+' 份回执和对应的婚后旅行问卷，包括筛选后未显示的回执。'
+ el('clear-scope').textContent=message
+ if(check.showModal)check.showModal()
+ else if(window.confirm(message+'\n'+el('clear-note').textContent))clearAll()
+}
+el('clear-cancel').onclick=()=>check.close()
+el('clear-confirm').onclick=()=>{if(check.open)clearAll()}
+async function clearAll(){
+ if(!active()||clearing||clearButton.disabled||!clearRevision||!forms.length)return
+ const current=session,revision=clearRevision,count=forms.length
+ clearing=true
+ lockClear()
+ el('reload').disabled=el('export').disabled=true
+ clearNotice('正在清空回执…')
+ try{
+  const data=await callApi('/desk/clear-rsvps',{token,revision,confirm:'清空回执'})
+  if(!active(current))return
+  if(!data.ok||data.removed!==count)throw Error()
+  forms=[]
+  for(const id of ['find','att','trip'])el(id).value=''
+  stats();charts();tripCharts();rows()
+  clearNotice('已清空 '+count+' 份回执及对应问卷。照片和留言均已保留。')
+ }catch(err){
+  if(!active(current)||unauthorized(err))return
+  clearNotice(err.status===409?'回执有变化，本次未清空。请刷新名单后再确认。':'未能确认清空结果，请先刷新名单核对。',true)
+  clearing=false
+  el('reload').disabled=false
+  return
+ }
+ clearing=false
+ await load()
+}
 const people=list=>list.reduce((n,r)=>n+1+r.companions.length,0)
 function capacity(storage){
  const box=el('capacity')
  box.hidden=true
  box.replaceChildren()
  if(!storage)return
- const {usedMB,photoMB,limitMB,paused,external,migrated,total,queued}=storage
+ const {usedMB,photoMB,limitMB,paused,external,migrated,total,queued,privateCount}=storage
  if(![usedMB,photoMB,limitMB].every(n=>Number.isFinite(n)&&n>=0)||!limitMB)return
- const usage='数据库已用 '+usedMB.toFixed(1)+' / '+limitMB+' MB'
+ const usage='数据库总占用 '+usedMB.toFixed(1)+' / '+limitMB+' MB'
  if(external){
+  const counts=Number.isSafeInteger(total)&&Number.isSafeInteger(privateCount)&&total>=privateCount
+    ? '照片墙 '+(total-privateCount)+' 张 · 私密回执 '+privateCount+' 张' : ''
   const progress=Number.isSafeInteger(migrated)&&Number.isSafeInteger(total)&&total>0
-   ? '　已迁至云存储 '+migrated+' / '+total+' 张' : ''
-  box.append(node('small',usage+'　照片文件共 '+photoMB.toFixed(1)+' MB'+progress))
+   ? '已存入云存储 '+migrated+' / '+total+' 张' : ''
+  for(const item of [usage+'（含系统数据）','照片及缩略图 '+photoMB.toFixed(1)+' MB',counts,progress]){
+   if(item)box.append(node('small',item))
+  }
   if(Number.isSafeInteger(queued)&&queued>0)box.append(node('strong','　待清理 '+queued+' 项'))
  }else{
   box.append(node('small',usage+'，其中照片约 '+photoMB.toFixed(1)+' MB。'))
@@ -139,6 +188,7 @@ function board(){
  })
 }
 function clearSession(reason=''){
+ lockClear();clearNotice();clearing=false;
  window.dispatchEvent(new Event('desk:clear'));
  ++session;
  ++loadVersion;
@@ -184,7 +234,9 @@ function unauthorized(err){
  return false;
 }
 async function load(){
- if(!active())return;
+ if(!active()||clearing)return;
+ lockClear();
+ if(outcome.classList.contains('error')||forms.length)clearNotice();
  const current=session,version=++loadVersion;
  el('reload').disabled=el('export').disabled=true;
  el('status').classList.remove('error');
@@ -194,6 +246,10 @@ async function load(){
   if(!active(current)||version!==loadVersion)return;
   if(!Array.isArray(data.forms)||!Array.isArray(data.posts))throw Error();
   forms=data.forms;posts=data.posts;
+  if(forms.length&&/^[a-f0-9]{64}$/.test(data.clearRevision)){
+   clearRevision=data.clearRevision;
+   clearButton.disabled=false;
+  }
   stats();charts();tripCharts();rows();board();capacity(data.storage);
   el('unlock').hidden=true;
   el('dashboard').hidden=false;

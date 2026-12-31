@@ -5,7 +5,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta name="theme-color" content="#12484c">
 <title>婚礼回执管理 · 海棠湾</title>
-<link href="desk.css?v=trip-1" rel="stylesheet"><link href="panel.css?v=1" rel="stylesheet"></head>
+<link href="desk.css?v=reset-1" rel="stylesheet"><link href="panel.css?v=1" rel="stylesheet"></head>
 <body><main>
 <section id="unlock">
  <small>CH0301　 /　 HAITANG BAY</small>
@@ -39,7 +39,23 @@
  <div id="trip-charts"></div>
 </details>
 <section><div class="head"><h2>宾客名单</h2><div class="my"><input id="find" autocomplete="off" placeholder="姓名、地点、项目或车型" aria-label="搜索回执"><select id="att" aria-label="出席情况"><option value="">全部出席状态</option><option value="yes">确定参加</option><option value="maybe">待定</option><option value="no">无法参加</option></select></div></div>
-<small id="count"></small><div class="scroller"><table><thead><tr id="labels"></tr></thead><tbody id="records"></tbody></table></div></section>
+<div class="head list-tools">
+ <small id="count"></small>
+ <button type="button" id="clear-rsvps" aria-haspopup="dialog" disabled>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></svg>清空回执
+ </button>
+</div>
+<p id="clear-status" role="status"></p>
+<dialog id="clear-check" aria-labelledby="clear-title" aria-describedby="clear-scope clear-note">
+ <h2 id="clear-title">确认清空全部回执？</h2>
+ <p id="clear-scope"></p>
+ <p id="clear-note">照片、留言和喳喳的投喂记录都会保留。清空后无法撤销，如需留底，请先导出 CSV。</p>
+ <div class="my">
+  <button id="clear-cancel" type="button" autofocus>取消</button>
+  <button id="clear-confirm" type="button">确认清空</button>
+ </div>
+</dialog>
+<div class="scroller"><table><thead><tr id="labels"></tr></thead><tbody id="records"></tbody></table></div></section>
 <section id="photo-desk" aria-labelledby="pd-title">
   <div class="pd-head">
     <h2 id="pd-title">照片管理</h2>
@@ -106,4 +122,4 @@
 <footer>每份回执代表一组宾客，人数包含填写人和同伴。同一设备修改会更新原回执，换设备再次提交可能重复，请留意同名记录。导出的表格含个人信息，请妥善保管。时间均为北京时间。</footer>
 </div></div></main>
 <iframe id="desk-wire" hidden tabindex="-1" aria-hidden="true" title="婚礼服务连接" src="../?channel=desk&amp;v=reef-1"></iframe>
-<script src="desk.js?v=trip-1"></script><script src="panel.js?v=party-2"></script></body></html>
+<script src="desk.js?v=reset-1"></script><script src="panel.js?v=reset-1"></script></body></html>

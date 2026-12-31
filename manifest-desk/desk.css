@@ -38,6 +38,7 @@ button.main:not(:disabled):hover{background:#226266}
 #posts .row small{font-size:13px}
 #posts p{white-space:pre-wrap}
 #status{font-size:14px}
+#capacity{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:4px}
 #logout{margin-inline-start:auto}
 .stats>div{display:grid;gap:5px}
 .stats strong{font-variant-numeric:tabular-nums}
@@ -55,6 +56,20 @@ th,td:first-child{z-index:1}
 th:first-child,td:first-child{position:sticky;left:0;min-width:92px;max-width:155px;white-space:normal;overflow-wrap:anywhere}
 th:first-child{z-index:2}
 td:first-child{background:white}
+.list-tools{margin-top:12px;gap:8px}
+.list-tools #count{margin:0}
+#clear-rsvps{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:42px;padding:7px 13px;color:#983923;border-color:#e2c4bb}
+#clear-rsvps:enabled:hover{background:#fff5f0;border-color:#983923}
+#clear-rsvps:disabled{color:#526460;border-color:#bccac7}
+#clear-check{width:min(92vw,420px);padding:clamp(18px,5vw,26px);border:0;border-radius:14px;color:inherit;box-shadow:0 18px 64px #06242526}
+#clear-check::backdrop{background:#09262da6}
+#clear-check p{margin-top:12px}
+#clear-note,#clear-status{font-size:14px;color:#496866}
+#clear-check .my{justify-content:flex-end;margin-top:22px}
+#clear-check button{min-height:44px}
+#clear-confirm{background:#96371f;color:white;border-color:#96371f}
+#clear-status:not(:empty){margin-top:10px}
+#clear-status.error{color:#96371f}
 @media(max-width:710px){
  #trip-plan{padding:0 15px}
  #trip-count{display:block;margin:4px 0 0}

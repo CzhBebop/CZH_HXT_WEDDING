@@ -93,8 +93,9 @@ function storage(counts){
   for(const [title,bytes,max] of [['照片墙',counts.boardBytes,external?5120:300],['私密回执',counts.portraitBytes,external?2048:200]]){
     if(!Number.isFinite(bytes)||bytes<0)continue;
     const used=bytes/1048576;
-    const amount=used>0&&used<0.1?'<0.1':Number(used.toFixed(1));
-    const display=external?amount+' MiB / '+(max/1024)+' GiB':amount+' / '+max+' MiB';
+    const shown=external?bytes/1000000:used;
+    const amount=shown>0&&shown<0.1?'<0.1':Number(shown.toFixed(1));
+    const display=external?amount+' MB / '+(max/1024)+' GiB':amount+' / '+max+' MiB';
     box.append(element('small',title+'已用 '+display,used>=max*.9?'pd-full':''));
   }
 }
