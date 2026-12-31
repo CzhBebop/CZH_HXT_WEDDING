@@ -19,6 +19,18 @@
    frame?.remove()
    frame=controls=null
  }
+ // Count the island document, its CSS/scripts, scene setup, backdrop and
+ // first paint. Observe the browser's own downloads, including cache hits.
+ const resources=doc=>[...doc.querySelectorAll('link[rel="stylesheet"],script[src]')]
+ function downloaded(){
+   const doc=frame?.contentDocument
+   if(controls||!doc||doc.readyState==='loading'||!doc.getElementById('app'))return
+   const files=resources(doc)
+   const entries=doc.defaultView.performance.getEntriesByType?.('resource')||[]
+   const loaded=new Set(entries.filter(e=>!e.responseStatus||e.responseStatus<400).map(e=>e.name))
+   const count=files.filter(el=>loaded.has(el.src||el.href)).length
+   loader.progress(Math.round(100*(1+count)/(files.length+4)))
+ }
  function mount(){
    if(frame)return
    wait.hidden=false
@@ -29,17 +41,16 @@
      current.title='三月，海棠湾见 · 互动海岛'
      current.id='isle-frame'
      current.allow='autoplay; fullscreen'
-     current.src='isle/view.html?v=1'+(n?'&retry='+n:'')
+     current.src='isle/view.html?v=2'+(n?'&retry='+n:'')
      current.onerror=failed
      // Browsers can fire load even for an error document. The view normally
      // calls ready() from its deferred script, before this event.
      current.onload=()=>{if(current===frame&&!controls)failed()}
      area.prepend(current)
-   })
+   },20000,downloaded)
  }
  function reveal(current){
    if(!active||frame!==current)return
-   loader.stop()
    current.inert=false
    if(wait.contains(document.activeElement))current.focus({preventScroll:true})
    wait.hidden=true
@@ -105,13 +116,25 @@
    by(id)?.addEventListener('close',()=>{if(active)pause()})
  }
  window.isleHost={
-   open,ready(c){
+   open,ready(c,sky){
      if(!frame||!active)return
      controls=c
      playing()
      pause()
      const current=frame,back=current.contentDocument.getElementById('back')
-     const painted=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(current)))
+     const total=resources(current.contentDocument).length+4
+     loader.progress(Math.round(100*(total-2)/total))
+     const painted=()=>{
+       if(frame!==current)return
+       loader.progress(Math.round(100*(total-1)/total))
+       requestAnimationFrame(()=>requestAnimationFrame(()=>{
+         if(frame!==current)return
+         loader.stop()
+         loader.progress(100)
+         setTimeout(()=>reveal(current),160)
+       }))
+     }
+     if(back?.hidden&&sky)return sky.then(painted)
      if(!back||back.hidden||back.naturalWidth)return painted()
      if(back.complete)return current.onerror()
      back.addEventListener('load',painted,{once:true})

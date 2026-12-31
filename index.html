@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="days.css?v=paws-2">
 <script src="island.js?v=road-2" defer></script>
 <script src="transfers.js?v=lagoon-1" defer></script>
-<link rel="stylesheet" href="isle/shell.css?v=5">
+<link rel="stylesheet" href="isle/shell.css?v=6">
 <script src="music.js?v=isle-1" defer></script>
-<script src="arrival.js?v=isle-4" defer></script>
-<script id="isle-router" src="isle/shell.js?v=4" defer></script>
+<script src="arrival.js?v=isle-5" defer></script>
+<script id="isle-router" src="isle/shell.js?v=5" defer></script>
 <script src="images.js?v=reef-2" defer></script>
 <script src="board.js?v=lagoon-4" defer></script>
 <script src="album.js?v=breeze-1" defer></script>
@@ -198,6 +198,13 @@
    </svg>
    <div class="voyage-status">
     <p role="status"><span id="voyage-line">正在乘风登岛</span><span class="sea-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+    <div id="sea-progress" role="progressbar" aria-label="小岛首屏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+     <div class="wind-track"><div class="wind-fill">
+      <svg aria-hidden="true" viewBox="0 0 48 30" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+       <path d="M3 10h21a4 4 0 1 0-4-4M0 15h38a6 6 0 1 0-6-6M10 20h20a4 4 0 1 1-4 4"/>
+      </svg>
+     </div></div>
+    </div>
     <div class="voyage-tips">
      <span>加载有点慢？试试打开常用的 VPN</span>
      <span>用电脑看，小岛更好看哦～</span>
@@ -394,8 +401,6 @@
    <fieldset id="going">
     <label class="row">同伴姓名 <small>选填</small><input name="friends" maxlength="320" placeholder="独自来可留空，多人请用顿号隔开" autocomplete="off"></label>
     <label class="row">从哪里出发？<input name="departure" placeholder="城市或机场即可，无需填写详细住址" maxlength="70" required></label>
-    <fieldset class="row"><legend>婚礼后能请到年假，一起玩海南吗？</legend>
-    <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
     <fieldset id="portrait" class="row" hidden disabled>
      <legend>每人留一张帅照，好吗？ <small>选填</small></legend>
      <p>最好是全身照，婚礼当天会用到。至于做什么，先让我们保个密。</p>
@@ -420,6 +425,8 @@
      <p class="note">JPG、PNG、WebP、HEIC、HEIF。原图每张可选 20 MB 以内。</p>
     </fieldset>
 
+    <fieldset class="row"><legend>婚礼后能请到年假，一起玩海南吗？</legend>
+    <div class="choices"><label><input type="radio" name="leave" value="yes" required><span>能一起玩</span></label><label><input type="radio" name="leave" value="maybe"><span>还在协调</span></label><label><input type="radio" name="leave" value="no"><span>不同行</span></label></div></fieldset>
     <fieldset id="vacation" hidden disabled>
      <fieldset class="row"><legend>大概能再留几天？</legend><div class="choices" id="days"></div></fieldset>
      <fieldset class="row"><legend>你最想玩什么？ <small id="pick-count">可选 1–3 项</small></legend><div class="choices" id="picks"><label><input type="checkbox" name="activities" value="退潮赶海"><span>退潮赶海</span></label></div>

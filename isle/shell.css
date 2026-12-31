@@ -8,6 +8,14 @@
 .voyage-title span{display:block;font:500 clamp(10px,1.3vw,12px)/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.23em;margin-bottom:clamp(9px,1.8vh,19px)}
 .voyage-title b{font-weight:500;margin-right:-.55em}
 .voyage-status{top:82%;font-size:clamp(15px,2.5vw,17px);letter-spacing:.13em;color:#fffef0;text-shadow:0 1px 4px #06434b99}
+#sea-progress{display:flex;align-items:center;gap:15px;width:min(74vw,320px);margin:9px auto 0;color:#ffefae}
+#sea-progress::after{content:attr(aria-valuenow) "%";width:4ch;text-align:right;font:600 14px/1.6 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+.wind-track,.wind-fill{height:3px;border-radius:4px}
+.wind-track{flex:1;background:#e3fffa57}
+.wind-fill{position:relative;width:var(--loaded,0%);background:linear-gradient(90deg,#fffbe8,currentColor);transition:width .24s ease-out}
+.wind-fill svg{position:absolute;width:42px;top:50%;right:-9px;transform:translateY(-50%);filter:drop-shadow(0 1px 2px #15494f55)}
+#sea-progress[aria-valuenow="0"] .wind-fill{transition:none}
+#sea-progress[aria-valuenow="100"] .wind-fill{transition-duration:.14s}
 .voyage-tips{margin:9px auto 0;display:grid;overflow:hidden;font-size:clamp(13px,2vw,14px);line-height:1.8;letter-spacing:.04em;color:#f2fffc}
 .voyage-tips span{grid-area:1/1;animation:sea-tip 9s ease-in-out infinite}
 .voyage-tips span+span{animation-delay:-4.5s}
@@ -44,6 +52,7 @@
  .voyage-title{top:16%;font-size:clamp(19px,5vh,26px)}
  .voyage-title span{margin-bottom:4px}
  .voyage-status{top:80%;font-size:14px}
+ #sea-progress{margin-top:3px}
  .voyage-tips{margin-top:2px;line-height:1.5}
  .voyage-actions>*{margin-top:4px}
 }

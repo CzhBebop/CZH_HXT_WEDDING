@@ -65,16 +65,23 @@
  // Share the retry budget across the entry script and the 3D view. Never
  // replay login or form requests. A late event cannot restart an old attempt.
  const retry=by('isle-retry'),fallback=by('isle-fallback'),line=by('voyage-line')
- const maxRetries=3
- let timer,turn=0,reconnects=0
- function cancel(){clearTimeout(timer);turn++}
+ const meter=by('sea-progress'),maxRetries=3
+ let timer,sampler,turn=0,reconnects=0
+ function progress(value){
+  if(meter.getAttribute('aria-valuenow')===String(value))return
+  meter.setAttribute('aria-valuenow',value)
+  meter.style.setProperty('--loaded',value+'%')
+ }
+ function cancel(){clearTimeout(timer);clearInterval(sampler);turn++}
  function stop(){cancel();reconnects=0}
- function run(connect,firstWait=20000){
+ function run(connect,firstWait=20000,sample){
   function attempt(){
    cancel()
    const current=turn,deadline=reconnects?15000:firstWait
    const earliest=performance.now()+Math.min(deadline,6000)
    retry.hidden=fallback.hidden=true
+   meter.hidden=false
+   progress(0)
    line.nextElementSibling.hidden=false
    line.textContent=reconnects?'正在重连 · '+reconnects+' / '+maxRetries:'正在乘风登岛'
    const failed=()=>{
@@ -84,17 +91,19 @@
     timer=setTimeout(()=>{
      if(reconnects<maxRetries){reconnects++;attempt();return}
      line.textContent='暂时没能登岛'
+     meter.hidden=true
      line.nextElementSibling.hidden=true
      retry.hidden=fallback.hidden=false
     },Math.max(0,earliest-performance.now()))
    }
    timer=setTimeout(failed,deadline)
+   if(sample)sampler=setInterval(sample,120)
    connect(reconnects,failed)
   }
   retry.onclick=()=>{stop();attempt()}
   attempt()
  }
- window.islandLoader={run,stop}
+ window.islandLoader={run,stop,progress}
  window.addEventListener('island:close',stop)
  function prepareIsland(){
   const src=by('isle-router')?.src,params=new URLSearchParams(location.search)

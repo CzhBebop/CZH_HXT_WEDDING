@@ -119,7 +119,7 @@ function start(){
   b.innerHTML=icon(pins.hidden?'off':'eye');b.title=pins.hidden?'显示互动提示':'隐藏互动提示';b.setAttribute('aria-label',b.title)
   $('#placard').hidden=$('#instructions').hidden=pins.hidden;arrange()
  }
- let live=false,renderer,scene,elapsed=0,petAt=-10,pendingPet=false
+ let live=false,renderer,scene,sky,elapsed=0,petAt=-10,pendingPet=false
  const kittyButton=$('#kitSprite'),lightnotes=$('#lightnotes')
  let stroking=null,patCount=0,manner=0
  function followHand(e,press=false){
@@ -160,7 +160,19 @@ function start(){
   let ctx=stage.getContext('webgl2',opts)||stage.getContext('webgl',opts)
   if(ctx){
    renderer=new T.WebGLRenderer({...opts,canvas:stage,context:ctx})
-   scene=buildScene(T,renderer,f=>{const m=ldr.load(textures[f],()=>{dirty=true});m.colorSpace=T.SRGBColorSpace;return m})
+   // The sky and photo board share one texture. Let the other photos load
+   // in the background without holding up the first view.
+   let sunset
+   sky=new Promise(done=>{
+    sunset=ldr.load(textures['evening.webp'],()=>{dirty=true;done()},undefined,done)
+    sunset.colorSpace=T.SRGBColorSpace
+   })
+   scene=buildScene(T,renderer,f=>{
+    if(f==='evening.webp')return sunset
+    const m=ldr.load(textures[f],()=>{dirty=true})
+    m.colorSpace=T.SRGBColorSpace
+    return m
+   })
    live=true
   }
  }catch(e){console.warn('使用轻量视角',e)}
@@ -599,7 +611,7 @@ function start(){
        }
      }
    }
- })
+ },sky)
 }
 if(parent!==window&&parent.isleHost)start()
 else if(window===top) location.replace('../')
